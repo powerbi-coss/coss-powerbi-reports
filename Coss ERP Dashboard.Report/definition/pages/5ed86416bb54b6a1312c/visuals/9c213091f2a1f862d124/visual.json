@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "9c213091f2a1f862d124",
   "position": {
     "x": 57.3879142300195,
@@ -148,10 +148,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "BC_ItemLedgerEntries"
+                    "Entity": "BC_PostedPurchaseReceiptLines"
                   }
                 },
-                "Property": "itemNo"
+                "Property": "COSS_Buy_from_Vendor_Name"
               }
             },
             "direction": "Ascending"
@@ -272,7 +272,15 @@
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.44808647004558D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "BC_ItemLedgerEntries.itemNo"
           }

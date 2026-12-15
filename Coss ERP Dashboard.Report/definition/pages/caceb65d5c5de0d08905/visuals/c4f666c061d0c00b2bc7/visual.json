@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "c4f666c061d0c00b2bc7",
   "position": {
     "x": 15.95725734639359,
@@ -65,7 +65,7 @@
               },
               "queryRef": "BC_PostedPurchaseReceiptLinesforSM.Posted_Date.Variation.Date Hierarchy.Quarter",
               "nativeQueryRef": "Posted_Date Quarter",
-              "active": true
+              "active": false
             },
             {
               "field": {
@@ -123,67 +123,6 @@
         }
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Values"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "BC_PostedPurchaseReceiptLinesforSM.Posted_Date.Variation.Date Hierarchy.Year"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LocalDateTable_80dfb969-2ab7-4418-b04e-0139192e49a2"
-                    }
-                  },
-                  "Property": "Year"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "BC_PostedPurchaseReceiptLinesforSM.Posted_Date.Variation.Date Hierarchy.Quarter"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "BC_PostedPurchaseReceiptLinesforSM.Posted_Date.Variation.Date Hierarchy.Month"
-            ],
-            "isCollapsed": true
-          },
-          {
-            "queryRefs": [
-              "BC_PostedPurchaseReceiptLinesforSM.Posted_Date.Variation.Date Hierarchy.Day"
-            ],
-            "isCollapsed": true
-          }
-        ],
-        "root": {
-          "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "2026L"
-                  }
-                }
-              ],
-              "isToggled": true
-            }
-          ]
-        }
-      }
-    ],
     "objects": {
       "data": [
         {

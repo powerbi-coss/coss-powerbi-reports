@@ -1,17 +1,6 @@
 table PBI_PhantomWOs
 	lineageTag: 5060503e-e07a-4317-801c-0cd3bef1c58b
 
-	measure 'topline color' =
-			
-			VAR line = SELECTEDVALUE ( 'PBI_PhantomWOs'[LineNumber] )
-			RETURN
-			    IF (
-			        ISBLANK ( line ),
-			        BLANK (),
-			        IF ( CONTAINSSTRING ( line, "." ), "#FFFFFF", "#CEE3E6" )
-			    )
-		lineageTag: 662a4e3c-2234-4478-846d-86a6dcb7a976
-
 	column WO
 		dataType: string
 		lineageTag: 8c3edfef-8f01-4d05-8101-917fa6d3815d
@@ -25,9 +14,6 @@ table PBI_PhantomWOs
 		lineageTag: af277adc-03e9-481d-8b8e-2ad0e2fe03ef
 		summarizeBy: none
 		sourceColumn: LineNumber
-		sortByColumn: LineSort
-
-		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -175,12 +161,48 @@ table PBI_PhantomWOs
 
 		annotation SummarizationSetBy = Automatic
 
-	column LineSort
+	column 'LineNumber - Copy.1'
 		dataType: int64
 		formatString: 0
-		lineageTag: 5438dc16-ae55-40c5-8108-b7db451f52f3
+		lineageTag: f1e685a9-53c6-4058-b6fb-fc2277377133
 		summarizeBy: sum
-		sourceColumn: LineSort
+		sourceColumn: LineNumber - Copy.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LineNumber - Copy.2'
+		dataType: int64
+		formatString: 0
+		lineageTag: afd99bb6-edcb-4c8b-be74-533a5defe781
+		summarizeBy: sum
+		sourceColumn: LineNumber - Copy.2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LineNumber - Copy.3'
+		dataType: int64
+		formatString: 0
+		lineageTag: edc92096-f423-4276-be6c-8def7a08c220
+		summarizeBy: sum
+		sourceColumn: LineNumber - Copy.3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LineNumber - Copy.4'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fd3613d-c6aa-45cd-b6c2-ff5d97ed96d3
+		summarizeBy: sum
+		sourceColumn: LineNumber - Copy.4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LineNumber - Copy.5'
+		dataType: int64
+		formatString: 0
+		lineageTag: bdb20198-8c17-4b1d-a5f0-93ae2b33c9b8
+		summarizeBy: sum
+		sourceColumn: LineNumber - Copy.5
 
 		annotation SummarizationSetBy = Automatic
 
@@ -193,17 +215,11 @@ table PBI_PhantomWOs
 				    dbo_PBI_WoEstCompGroupedPhantom = Source{[Schema="dbo",Item="PBI_PhantomWOs"]}[Data],
 				    #"Cleaned Text" = Table.TransformColumns(dbo_PBI_WoEstCompGroupedPhantom,{{"Description", Text.Clean, type text}}),
 				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Description", Text.Trim, type text}}),
-				    #"Added LineSort" = Table.AddColumn(#"Trimmed Text", "LineSort", each
-				        if [LineNumber] = null or Text.Trim([LineNumber]) = "" then null
-				        else
-				            let
-				                p = List.Transform(Text.Split(Text.Trim([LineNumber]), "."), Number.From),
-				                q = p & List.Repeat({0}, 5 - List.Count(p))
-				            in
-				                q{0} * 1000000000000 + q{1} * 1000000000 + q{2} * 1000000 + q{3} * 1000 + q{4},
-				        Int64.Type)
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Trimmed Text", "LineNumber", "LineNumber - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "LineNumber - Copy", Splitter.SplitTextByDelimiter(".", QuoteStyle.Csv), {"LineNumber - Copy.1", "LineNumber - Copy.2", "LineNumber - Copy.3", "LineNumber - Copy.4", "LineNumber - Copy.5"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"LineNumber - Copy.1", Int64.Type}, {"LineNumber - Copy.2", Int64.Type}, {"LineNumber - Copy.3", Int64.Type}, {"LineNumber - Copy.4", Int64.Type}, {"LineNumber - Copy.5", Int64.Type}})
 				in
-				    #"Added LineSort"
+				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 

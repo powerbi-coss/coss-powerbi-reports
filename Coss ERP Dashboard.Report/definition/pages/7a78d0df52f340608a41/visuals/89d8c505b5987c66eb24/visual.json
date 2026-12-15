@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "89d8c505b5987c66eb24",
   "position": {
     "x": 16.497346474601972,
@@ -60,38 +60,12 @@
                       "Hierarchy": "Date Hierarchy"
                     }
                   },
-                  "Level": "Quarter"
-                }
-              },
-              "queryRef": "PBI_WOCompletions.Transaction Date.Variation.Date Hierarchy.Quarter",
-              "nativeQueryRef": "Transaction Date Quarter",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_WOCompletions"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Transaction Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
                   "Level": "Month"
                 }
               },
               "queryRef": "PBI_WOCompletions.Transaction Date.Variation.Date Hierarchy.Month",
               "nativeQueryRef": "Transaction Date Month",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -139,7 +113,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "LocalDateTable_a32abe39-0f7d-4f5b-8671-c2d0c780eaaa"
+                      "Entity": "LocalDateTable_4e1758ab-7691-4398-90ea-a9801fdb75a2"
                     }
                   },
                   "Property": "Year"
@@ -150,16 +124,10 @@
           },
           {
             "queryRefs": [
-              "PBI_WOCompletions.Transaction Date.Variation.Date Hierarchy.Quarter"
+              "PBI_WOCompletions.Transaction Date.Variation.Date Hierarchy.Month"
             ],
             "isCollapsed": true,
             "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "PBI_WOCompletions.Transaction Date.Variation.Date Hierarchy.Month"
-            ],
-            "isCollapsed": true
           },
           {
             "queryRefs": [

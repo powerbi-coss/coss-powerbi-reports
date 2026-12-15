@@ -5,12 +5,13 @@
   "options": {
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
-      "d552f890d03969e0e9e5",
-      "69a2c6f073088c1aba00",
-      "8a36364e83f0e7e397a3",
-      "6049be99c38c5e452e98",
       "c6716521bbafa6771eb3",
-      "09ff9fe6a3c091851f4e"
+      "6049be99c38c5e452e98",
+      "8a36364e83f0e7e397a3",
+      "25dcbc9e40f11c97017a",
+      "72f369ee584f8676579f",
+      "efcc8bddfa17656ef897",
+      "c7e00998eaa8daa26d61"
     ],
     "suppressActiveSection": true,
     "suppressData": true
@@ -20,442 +21,94 @@
     "activeSection": "ReportSectionbb0b0bc1bddc34a2db37",
     "sections": {
       "ReportSectionbb0b0bc1bddc34a2db37": {
-        "visualContainers": {
-          "7fa9ebdcbed379d592c0": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "cb48aeb006e0373ca067": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "1ef5dc07c255ee12023e": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
-            }
-          },
-          "bb6978310a21e71849a0": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "380c4e1f65c320078bb3": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "f22a896281b11300c819": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "672c56852638bd7e57b2",
-                  "type": "Advanced",
-                  "expression": {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Year"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "88f7c16cfa45bc4c3457",
-                  "type": "Categorical",
-                  "expression": {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Quarter"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "24eb60336601f8fa7f6d",
-                  "type": "Categorical",
-                  "expression": {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Month"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "8e37513c44b3cd6890ed",
-                  "type": "Advanced",
-                  "expression": {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Day"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
+        "filters": {
+          "byName": {
+            "4719ad4fc2a43640f831": {
+              "name": "4719ad4fc2a43640f831",
+              "type": "Categorical",
+              "filter": {
+                "Version": 2,
+                "From": [
                   {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Year"
-                    }
-                  },
-                  {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Quarter"
-                    }
-                  },
-                  {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Month"
-                    }
-                  },
-                  {
-                    "HierarchyLevel": {
-                      "Expression": {
-                        "Hierarchy": {
-                          "Expression": {
-                            "PropertyVariationSource": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Date"
-                                }
-                              },
-                              "Name": "Variation",
-                              "Property": "Date"
-                            }
-                          },
-                          "Hierarchy": "Date Hierarchy"
-                        }
-                      },
-                      "Level": "Day"
-                    }
+                    "Name": "p",
+                    "Entity": "PBI_WorkOrderHeader",
+                    "Type": 0
                   }
-                ]
-              },
-              "expansionStates": [
-                {
-                  "roles": [
-                    "Values"
-                  ],
-                  "levels": [
-                    {
-                      "queryRefs": [
-                        "Date.Date.Variation.Date Hierarchy.Year"
-                      ],
-                      "isCollapsed": true,
-                      "identityKeys": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "LocalDateTable_e1bac661-cfb3-431d-92b7-0ced5aefd237"
-                              }
-                            },
-                            "Property": "Year"
-                          }
-                        }
-                      ],
-                      "isPinned": true
-                    },
-                    {
-                      "queryRefs": [
-                        "Date.Date.Variation.Date Hierarchy.Quarter"
-                      ],
-                      "isCollapsed": true,
-                      "identityKeys": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "LocalDateTable_e1bac661-cfb3-431d-92b7-0ced5aefd237"
-                              }
-                            },
-                            "Property": "Quarter"
-                          }
-                        }
-                      ],
-                      "isPinned": true
-                    },
-                    {
-                      "queryRefs": [
-                        "Date.Date.Variation.Date Hierarchy.Month"
-                      ],
-                      "isCollapsed": true,
-                      "identityKeys": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "LocalDateTable_e1bac661-cfb3-431d-92b7-0ced5aefd237"
-                              }
-                            },
-                            "Property": "Month"
-                          }
-                        }
-                      ],
-                      "isPinned": true
-                    },
-                    {
-                      "queryRefs": [
-                        "Date.Date.Variation.Date Hierarchy.Day"
-                      ],
-                      "isCollapsed": true,
-                      "isPinned": true
-                    }
-                  ],
-                  "root": {
-                    "identityValues": null,
-                    "children": [
-                      {
-                        "identityValues": [
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
                           {
-                            "Literal": {
-                              "Value": "2025L"
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "p"
+                                }
+                              },
+                              "Property": "WO State"
                             }
                           }
                         ],
-                        "isToggled": true,
-                        "children": [
-                          {
-                            "identityValues": [
-                              {
-                                "Literal": {
-                                  "Value": "'Qtr 3'"
-                                }
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Active'"
                               }
-                            ],
-                            "isToggled": true,
-                            "children": [
-                              {
-                                "identityValues": [
-                                  {
-                                    "Literal": {
-                                      "Value": "'July'"
-                                    }
-                                  }
-                                ],
-                                "isToggled": true
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Planned'"
                               }
-                            ]
-                          }
+                            }
+                          ]
                         ]
                       }
-                    ]
-                  }
-                }
-              ]
-            }
-          },
-          "41b5651b9e42a9080c28": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "6bbda94251f289a623bd",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "WO State"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "ad4833459ce42e943569",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "WO Status"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "WO State"
                     }
                   }
                 ]
-              }
+              },
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WorkOrderHeader"
+                    }
+                  },
+                  "Property": "WO State"
+                }
+              },
+              "howCreated": 1
             }
           },
+          "byExpr": [
+            {
+              "name": "c96faa54d2ed8f4d4b05",
+              "type": "Categorical",
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WorkOrderHeader"
+                    }
+                  },
+                  "Property": "Last Completion Date"
+                }
+              },
+              "howCreated": 1
+            }
+          ]
+        },
+        "visualContainers": {
           "01c0ff3d85767938b974": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "70712eab82f5005257ca",
+                  "name": "a193f0f63c035e3c0752",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -506,163 +159,10 @@
               }
             }
           },
-          "0d19bd4d720065331a00": {
+          "08334b950dd41683db32": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {}
-            }
-          },
-          "6420dfb7cec58a7c9256": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "e2f4289ba903084a005d": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "9de64d89e0b8a6d3162a": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "9b3ae431811342ac1b4d": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "d7294ca9ac37a82e240d": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "90d7070f20156d6a015f",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "Part Number"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "Part Number"
-                    }
-                  }
-                ]
-              },
-              "expansionStates": [
-                {
-                  "roles": [
-                    "Values"
-                  ],
-                  "levels": [
-                    {
-                      "queryRefs": [
-                        "Work Order.Part Number"
-                      ],
-                      "isCollapsed": true,
-                      "isPinned": true
-                    }
-                  ],
-                  "root": {
-                    "identityValues": null
-                  }
-                }
-              ]
-            }
-          },
-          "7b492c2039940b204482": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "e2bf05b70fbbed401f1e",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "Customer Name"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "Customer Name"
-                    }
-                  }
-                ]
-              }
             }
           },
           "09fb78180530004e77b1": {
@@ -671,13 +171,89 @@
               "objects": {}
             }
           },
-          "4a4b8c367cc1cde4d745": {
+          "0d19bd4d720065331a00": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {}
             }
           },
-          "69a2c6f073088c1aba00": {
+          "0fd232c0bc8d882054ec": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "13076410d298a273179c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Due Date"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Due Date"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Due Date"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "1ef5dc07c255ee12023e": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "25dcbc9e40f11c97017a": {
             "filters": {
               "byName": {
                 "Filtera5a500e95789a65450b5": {
@@ -737,7 +313,7 @@
               },
               "byExpr": [
                 {
-                  "name": "f05e91887f0e68443b9d",
+                  "name": "b26ca7f905e5c03212d6",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -752,7 +328,52 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "a0118b095f918ca2a872",
+                  "name": "4c3a7e72a2a666d7db65",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Customer Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "08e958a8062626244dce",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Custumer PO Number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d7ee00b5b255ba35e3eb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WOStatusRpt"
+                        }
+                      },
+                      "Property": "ParentSaleOrdNum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "072b2db499cdd00a5053",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -767,7 +388,59 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "987652ef5b209c77a25f",
+                  "name": "83eca3f077456a45c6d7",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "p",
+                        "Entity": "PBI_WorkOrderHeader",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "Contains": {
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "p"
+                                      }
+                                    },
+                                    "Property": "Part Type"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "'GAN'"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Part Type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d4e284e533082aac5c9c",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -782,7 +455,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "171de955cba4fb3d66ae",
+                  "name": "9864095735384e07e327",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -791,13 +464,28 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "WO Status"
+                      "Property": "Create Date"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "8ac2ad44aca91382dfb0",
+                  "name": "4f70b188d70b420ca308",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Due Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "59e45b9e0cc4aec30d07",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -817,7 +505,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "874e52d28fba898151a8",
+                  "name": "abfeb7d529a690028900",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -837,7 +525,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "003642c98cb5e3777d5e",
+                  "name": "6035ca2ed71538d956a6",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -846,28 +534,13 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "Due Date"
+                      "Property": "PROFILE"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "16a9bbfca000b5bea119",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "The Measures"
-                        }
-                      },
-                      "Property": "#Days Late WO"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "b2d50d0cd9c9a97f3a8f",
+                  "name": "c0a6e3511684017740e3",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -876,13 +549,13 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "Last Operation Scanned"
+                      "Property": "RIP Thickness"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "3fea03e72558606e943f",
+                  "name": "8b5faa31956aca6ae254",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -891,13 +564,28 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "Last Date Operation Scanned"
+                      "Property": "RIP Width"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "9a66beaa3472c50b3b63",
+                  "name": "d2405ad88ad79c0c43b5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Species"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2fcb7f458167874d2154",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -910,316 +598,68 @@
                     }
                   },
                   "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "tableEx",
-              "objects": {},
-              "orderBy": [
+                },
                 {
-                  "Direction": 2,
-                  "Expression": {
+                  "name": "37f97c5e429b61d91e91",
+                  "type": "Categorical",
+                  "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "Last Date Operation Scanned"
+                      "Property": "WO Status"
                     }
-                  }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4283f3c49060b0528560",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Last Completion Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b666e5427910259113a5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Moulder Operation"
+                    }
+                  },
+                  "howCreated": 0
                 }
-              ],
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
               "display": {
                 "mode": "hidden"
               }
             }
           },
-          "08334b950dd41683db32": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "b751e7d302c506532bc8": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "def52b3f532dd4abe16c": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "d552f890d03969e0e9e5": {
+          "41b5651b9e42a9080c28": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "6fea740c41bf17f361ba",
+                  "name": "d8e229202e6a9c9755e1",
                   "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "Started"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "80622f8bcbff4f3f28fe",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "Completed"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "a041bb4e50f4118b9cd8",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "WO"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "d7a760c69fd334149e77",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "LineNumber"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "7b2ba9055aa9e9d1c1de",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "Item"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "9da70a65793ee23d88c7",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "PONum"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "6f62cc3ca903627ecad2",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "Operation Currently Working"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "a3d6b0e5cbe5717a152d",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_WOStatusRpt"
-                            }
-                          },
-                          "Property": "Qty Completed"
-                        }
-                      },
-                      "Function": 0
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "1ec5d7331bb912ac31b1",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_WOStatusRpt"
-                            }
-                          },
-                          "Property": "Required Qty"
-                        }
-                      },
-                      "Function": 0
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "158ff2482671575a0dee",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_WOStatusRpt"
-                            }
-                          },
-                          "Property": "LineItem Qty"
-                        }
-                      },
-                      "Function": 0
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "47f1acd01cd7f0c66586",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "The Measures"
-                        }
-                      },
-                      "Property": "Item Completed %"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "tableEx",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WOStatusRpt"
-                        }
-                      },
-                      "Property": "LineNumber"
-                    }
-                  }
-                }
-              ],
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "b0b55165d6c765a0a2d7": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "fad9118f961875404072": {
-            "filters": {
-              "byName": {
-                "7100f67ae90e858c93ca": {
-                  "name": "7100f67ae90e858c93ca",
-                  "type": "Categorical",
-                  "filter": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "p",
-                        "Entity": "PBI_WorkOrderHeader",
-                        "Type": 0
-                      }
-                    ],
-                    "Where": [
-                      {
-                        "Condition": {
-                          "In": {
-                            "Expressions": [
-                              {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "p"
-                                    }
-                                  },
-                                  "Property": "WO State"
-                                }
-                              }
-                            ],
-                            "Values": [
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'Active'"
-                                  }
-                                }
-                              ],
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'Planned'"
-                                  }
-                                }
-                              ]
-                            ]
-                          }
-                        }
-                      }
-                    ]
-                  },
                   "expression": {
                     "Column": {
                       "Expression": {
@@ -1230,47 +670,10 @@
                       "Property": "WO State"
                     }
                   },
-                  "howCreated": 1
-                }
-              },
-              "byExpr": [
-                {
-                  "name": "9507d9cd9549cbeec10d",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "The Measures"
-                        }
-                      },
-                      "Property": "#Total Work Order Header"
-                    }
-                  },
                   "howCreated": 0
                 },
                 {
-                  "name": "8dc43d24e3fc30c4d827",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_WorkOrderHeader"
-                            }
-                          },
-                          "Property": "Order Quantity"
-                        }
-                      },
-                      "Function": 0
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "5ed3117dacddbed99a4d",
+                  "name": "186fae3419dbeaa48571",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -1287,19 +690,466 @@
               ]
             },
             "singleVisual": {
-              "visualType": "donutChart",
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "WO State"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4a4b8c367cc1cde4d745": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "5e1c756cf979cb85522a": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "6049be99c38c5e452e98": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6420dfb7cec58a7c9256": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "72f369ee584f8676579f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "885ecb1491ca0625ed18",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Species"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Species"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "7b492c2039940b204482": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3ff3689841c60d91289b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Customer Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Customer Name"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7fa9ebdcbed379d592c0": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8a36364e83f0e7e397a3": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "96a0053752d8048c8eaa": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8a99939fb7a30c30e51a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "InActive Days"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "InActive Days"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9b3ae431811342ac1b4d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "9de64d89e0b8a6d3162a": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "9fe9e2131102051a71c3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c5fe3ee000d2db800cbd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Days Since Last Scan"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "p",
+                                "Entity": "PBI_WorkOrderHeader",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "Comparison": {
+                                    "ComparisonKind": 2,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "p"
+                                          }
+                                        },
+                                        "Property": "Days Since Last Scan"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "0D"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "numericStart": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "0D"
+                            }
+                          }
+                        },
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Days Since Last Scan"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b0b55165d6c765a0a2d7": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "b5847f44b35e9d0dbb55": {
+            "filters": {
+              "byName": {
+                "9fd02c06213d601c6752": {
+                  "name": "9fd02c06213d601c6752",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "p1",
+                        "Entity": "PBI_WorkOrderHeader",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "p1"
+                                      }
+                                    },
+                                    "Property": "InActive Days"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "null"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "InActive Days"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              },
+              "byExpr": [
+                {
+                  "name": "8cb312d4069160090430",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_WorkOrderHeader"
+                            }
+                          },
+                          "Property": "Work Order"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
               "objects": {},
               "orderBy": [
                 {
-                  "Direction": 2,
+                  "Direction": 1,
                   "Expression": {
-                    "Measure": {
+                    "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "The Measures"
+                          "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "#Total Work Order Header"
+                      "Property": "InActive Days"
                     }
                   }
                 }
@@ -1313,60 +1163,16 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "WO Status"
+                      "Property": "InActive Days"
                     }
                   }
                 ]
               }
             }
           },
-          "e8ec5b55462b12885516": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "61443c2444744d0061e2",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
-                        }
-                      },
-                      "Property": "Part Number"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
+          "b751e7d302c506532bc8": {
             "singleVisual": {
-              "visualType": "textSlicer",
-              "objects": {}
-            }
-          },
-          "d8743694f775630608d2": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "e10d4d0fa34e4cd1a408",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CompanyNameTable"
-                        }
-                      },
-                      "Property": "WOPageTitle"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "cardVisual",
+              "visualType": "textbox",
               "objects": {}
             }
           },
@@ -1374,7 +1180,37 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "43b5dc865f8ec836ad5a",
+                  "name": "8b95a2d13a11b004769b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "The Measures"
+                        }
+                      },
+                      "Property": "#Total Work Order Header"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "048799d1ecc8a1a01866",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "The Measures"
+                        }
+                      },
+                      "Property": "#Completed Work Order"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e41ac95b191ac8095b92",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1389,22 +1225,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "52f2c8515361c65855ae",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "The Measures"
-                        }
-                      },
-                      "Property": "#Avg. Shipping Performance"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "33f3efc3bd45c1f93dca",
+                  "name": "6921e4080b371a1d152c",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1419,7 +1240,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "1513486bd989e57f939d",
+                  "name": "c4a42ba969d3e24e9e48",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1428,13 +1249,13 @@
                           "Entity": "The Measures"
                         }
                       },
-                      "Property": "#Total Work Order Header"
+                      "Property": "#Avg. Shipping Performance"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "273024985fa880095cab",
+                  "name": "677aaf766dd95cc28d87",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1449,7 +1270,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "59da1473cc4feaa9a3c2",
+                  "name": "3c9f956b40c80c77ab81",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1483,6 +1304,30 @@
                   }
                 }
               ]
+            }
+          },
+          "bb6978310a21e71849a0": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "bd8f34ae32748f4fd54d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "c6716521bbafa6771eb3": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "cb48aeb006e0373ca067": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
             }
           },
           "ce6a2409e4dc898b9132": {
@@ -1737,6 +1582,135 @@
               }
             }
           },
+          "d7294ca9ac37a82e240d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a801eeb6d4d6a6020157",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Part Number"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Part Number"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Work Order.Part Number"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": []
+                  }
+                }
+              ]
+            }
+          },
+          "d8743694f775630608d2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "218c41e178107479b9b3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CompanyNameTable"
+                        }
+                      },
+                      "Property": "WOPageTitle"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "d9e5ef608ab3161c6674": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "68b0fc820e956386ae3a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DashboardVersion"
+                            }
+                          },
+                          "Property": "Dashboard_Version"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
           "db92dc1f06d597a5a1b7": {
             "filters": {
               "byName": {
@@ -1804,22 +1778,22 @@
               },
               "byExpr": [
                 {
-                  "name": "ac06927aa4b22cba3dc4",
-                  "type": "Advanced",
+                  "name": "820c5bb5a96020ce6c30",
+                  "type": "Categorical",
                   "expression": {
-                    "Measure": {
+                    "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "The Measures"
+                          "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "#Total Work Order Header"
+                      "Property": "Part Type"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "e79673c2ebeca90644f2",
+                  "name": "7919a89eb286b46b15ae",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -1839,16 +1813,16 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "9d8956f10e9eaeba644b",
-                  "type": "Categorical",
+                  "name": "3ed02eec9d02aa224347",
+                  "type": "Advanced",
                   "expression": {
-                    "Column": {
+                    "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
+                          "Entity": "The Measures"
                         }
                       },
-                      "Property": "Part Type"
+                      "Property": "#Total Work Order Header"
                     }
                   },
                   "howCreated": 0
@@ -1887,6 +1861,49 @@
                   }
                 ]
               }
+            }
+          },
+          "dea8cf6191e6bec38ca8": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "def52b3f532dd4abe16c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "e2f4289ba903084a005d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "e8ec5b55462b12885516": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3630449a2e65b4b21e69",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "Part Number"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {}
             }
           },
           "ef27e71fccdab27d55a0": {
@@ -1948,7 +1965,7 @@
               },
               "byExpr": [
                 {
-                  "name": "8f42246ed86be6876be9",
+                  "name": "27c5035f06dc7e89e9d7",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -2008,12 +2025,12 @@
               }
             }
           },
-          "9fe9e2131102051a71c3": {
+          "efcc8bddfa17656ef897": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "5220547fd2bc5de34acd",
-                  "type": "Advanced",
+                  "name": "e5afd2bc900aa06b0eed",
+                  "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
@@ -2021,7 +2038,7 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "Days Since Last Scan"
+                      "Property": "PROFILE"
                     }
                   },
                   "howCreated": 0
@@ -2032,62 +2049,13 @@
               "visualType": "slicer",
               "objects": {
                 "merge": {
-                  "general": [
-                    {
-                      "properties": {
-                        "filter": {
-                          "filter": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "p",
-                                "Entity": "PBI_WorkOrderHeader",
-                                "Type": 0
-                              }
-                            ],
-                            "Where": [
-                              {
-                                "Condition": {
-                                  "Comparison": {
-                                    "ComparisonKind": 2,
-                                    "Left": {
-                                      "Column": {
-                                        "Expression": {
-                                          "SourceRef": {
-                                            "Source": "p"
-                                          }
-                                        },
-                                        "Property": "Days Since Last Scan"
-                                      }
-                                    },
-                                    "Right": {
-                                      "Literal": {
-                                        "Value": "0D"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  ],
                   "data": [
                     {
                       "properties": {
-                        "numericStart": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "0D"
-                            }
-                          }
-                        },
                         "mode": {
                           "expr": {
                             "Literal": {
-                              "Value": "'Between'"
+                              "Value": "'Basic'"
                             }
                           }
                         }
@@ -2105,27 +2073,30 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "Days Since Last Scan"
+                      "Property": "PROFILE"
                     }
                   }
                 ]
+              },
+              "display": {
+                "mode": "hidden"
               }
             }
           },
-          "96a0053752d8048c8eaa": {
+          "f22a896281b11300c819": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "f3bf0ac651928be06c0e",
-                  "type": "Advanced",
+                  "name": "fd94e547133735a653cd",
+                  "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
+                          "Entity": "Date"
                         }
                       },
-                      "Property": "InActive Days"
+                      "Property": "Date"
                     }
                   },
                   "howCreated": 0
@@ -2151,33 +2122,54 @@
                   ]
                 }
               },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Date"
+                    }
+                  }
+                }
+              ],
               "activeProjections": {
                 "Values": [
                   {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
+                          "Entity": "Date"
                         }
                       },
-                      "Property": "InActive Days"
+                      "Property": "Date"
                     }
                   }
                 ]
               }
             }
           },
-          "b5847f44b35e9d0dbb55": {
+          "fa3022b21584c96da08e": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "fad9118f961875404072": {
             "filters": {
               "byName": {
-                "9fd02c06213d601c6752": {
-                  "name": "9fd02c06213d601c6752",
-                  "type": "Advanced",
+                "7100f67ae90e858c93ca": {
+                  "name": "7100f67ae90e858c93ca",
+                  "type": "Categorical",
                   "filter": {
                     "Version": 2,
                     "From": [
                       {
-                        "Name": "p1",
+                        "Name": "p",
                         "Entity": "PBI_WorkOrderHeader",
                         "Type": 0
                       }
@@ -2185,27 +2177,35 @@
                     "Where": [
                       {
                         "Condition": {
-                          "Not": {
-                            "Expression": {
-                              "Comparison": {
-                                "ComparisonKind": 0,
-                                "Left": {
-                                  "Column": {
-                                    "Expression": {
-                                      "SourceRef": {
-                                        "Source": "p1"
-                                      }
-                                    },
-                                    "Property": "InActive Days"
-                                  }
-                                },
-                                "Right": {
-                                  "Literal": {
-                                    "Value": "null"
-                                  }
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "p"
+                                    }
+                                  },
+                                  "Property": "WO State"
                                 }
                               }
-                            }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Active'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Planned'"
+                                  }
+                                }
+                              ]
+                            ]
                           }
                         }
                       }
@@ -2218,15 +2218,30 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "InActive Days"
+                      "Property": "WO State"
                     }
                   },
-                  "howCreated": 0
+                  "howCreated": 1
                 }
               },
               "byExpr": [
                 {
-                  "name": "a7160c7c34cddf910e88",
+                  "name": "076e7c953431b2e6a003",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WorkOrderHeader"
+                        }
+                      },
+                      "Property": "WO Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6c03aa4c25ac469adebc",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -2237,10 +2252,25 @@
                               "Entity": "PBI_WorkOrderHeader"
                             }
                           },
-                          "Property": "Work Order"
+                          "Property": "Order Quantity"
                         }
                       },
-                      "Function": 5
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c83b1e9ce645a3c71000",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "The Measures"
+                        }
+                      },
+                      "Property": "#Total Work Order Header"
                     }
                   },
                   "howCreated": 0
@@ -2248,19 +2278,19 @@
               ]
             },
             "singleVisual": {
-              "visualType": "lineChart",
+              "visualType": "donutChart",
               "objects": {},
               "orderBy": [
                 {
-                  "Direction": 1,
+                  "Direction": 2,
                   "Expression": {
-                    "Column": {
+                    "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "PBI_WorkOrderHeader"
+                          "Entity": "The Measures"
                         }
                       },
-                      "Property": "InActive Days"
+                      "Property": "#Total Work Order Header"
                     }
                   }
                 }
@@ -2274,52 +2304,10 @@
                           "Entity": "PBI_WorkOrderHeader"
                         }
                       },
-                      "Property": "InActive Days"
+                      "Property": "WO Status"
                     }
                   }
                 ]
-              }
-            }
-          },
-          "5e1c756cf979cb85522a": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "bd8f34ae32748f4fd54d": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "c6716521bbafa6771eb3": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "6049be99c38c5e452e98": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "dea8cf6191e6bec38ca8": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "8a36364e83f0e7e397a3": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
               }
             }
           }

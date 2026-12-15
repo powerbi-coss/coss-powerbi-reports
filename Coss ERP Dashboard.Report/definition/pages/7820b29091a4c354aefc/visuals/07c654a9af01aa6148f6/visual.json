@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "07c654a9af01aa6148f6",
   "position": {
-    "x": 51.446945337620576,
-    "y": 315.88424437299034,
-    "z": 12000,
-    "height": 369.38906752411572,
-    "width": 1218.2636655948552,
+    "x": 51.428571428571431,
+    "y": 246.50246305418719,
+    "z": 14000,
+    "height": 438.91625615763547,
+    "width": 1218.3251231527095,
     "tabOrder": 4000
   },
   "visual": {
@@ -260,21 +260,16 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "PBI_WOStatusRpt"
-                      }
-                    },
-                    "Property": "Qty Completed"
+                  "SourceRef": {
+                    "Entity": "PBI_WOStatusRpt"
                   }
                 },
-                "Function": 0
+                "Property": "LineNumber"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -1173,48 +1168,6 @@
               }
             },
             "Property": "Started"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c53d9c00de96adb2a26f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "BC_ItemOnHand"
-              }
-            },
-            "Property": "Qty On Hand"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "1eb7ecdafaaaf6afc8da",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "PONum"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5939ae5b581e959538bf",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "BC_PurchaseOrder (2)"
-              }
-            },
-            "Property": "PartNo"
           }
         },
         "type": "Categorical"

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "5a8970473d07d0e39c72",
   "position": {
     "x": 49.6551724137931,
@@ -291,7 +291,7 @@
                 "Property": "Quotation"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -598,13 +598,6 @@
                   }
                 }
               }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
@@ -628,20 +621,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "columnAdjustment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'growToFit'"
-                }
-              }
-            },
-            "defaultColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
                 }
               }
             }
@@ -692,7 +671,15 @@
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "158.17728946632167D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_QuotationHeader.Customer Name"
           }
@@ -867,5 +854,6 @@
         "isLockedInViewMode": true
       }
     ]
-  }
+  },
+  "isHidden": true
 }

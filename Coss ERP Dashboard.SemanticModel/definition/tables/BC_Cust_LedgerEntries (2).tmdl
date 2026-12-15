@@ -1,0 +1,30 @@
+table 'BC_Cust_LedgerEntries (2)'
+	lineageTag: 24e17462-eeec-4d7c-b3b6-c59c46b9a981
+
+	column Document_No
+		dataType: string
+		lineageTag: e33b2b0c-bd32-4ebb-9a7e-ec46cc181dbb
+		summarizeBy: none
+		sourceColumn: Document_No
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'BC_Cust_LedgerEntries (2)' = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="Cust_LedgerEntries",Signature="table"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(Table,{"Document_No"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

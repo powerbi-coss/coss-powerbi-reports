@@ -61,21 +61,6 @@ table PBI_WOStatusRpt
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Phantom Qty' =
-			COALESCE(
-			CALCULATE(SUM(PBI_WOStatusRpt[LineItem Qty]),PBI_WOStatusRpt[LineItemType] = "Phantom"),BLANK())
-		lineageTag: ad7124d2-c6d8-4d15-ac2c-ab997b07dadb
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Qty Com for Material' = ```
-			
-			    SUM(PBI_WOStatusRpt[Qty Completed])
-			```
-		lineageTag: 51ecd8b2-0a26-42c5-8728-92de42504b93
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column Level
 		dataType: string
 		lineageTag: 94c89039-633c-4349-846d-8a01eff08138
@@ -121,9 +106,6 @@ table PBI_WOStatusRpt
 		lineageTag: 75262ce3-8f4e-4595-adeb-8c2babc373a7
 		summarizeBy: none
 		sourceColumn: LineNumber
-		sortByColumn: LineSort
-
-		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -722,7 +704,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom DrawName'
 		dataType: string
-		lineageTag: ccf6aa66-437f-4e40-831d-9c3c45c3e96a
+		lineageTag: 55a662bc-bcf0-4ed0-85f1-64fc425d5727
 		summarizeBy: none
 		sourceColumn: Phantom DrawName
 
@@ -730,7 +712,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom Revision'
 		dataType: string
-		lineageTag: f2d6a0dc-3b73-43f4-835d-9b4b1ff1037f
+		lineageTag: 14da6322-9ce1-4923-b1c1-a2d942fced10
 		summarizeBy: none
 		sourceColumn: Phantom Revision
 
@@ -738,7 +720,7 @@ table PBI_WOStatusRpt
 
 	column 'Alocated Qty'
 		dataType: double
-		lineageTag: 00bc2543-e5d3-44cc-adf3-2a23b7e886b7
+		lineageTag: b1aad692-a09d-4ae4-b283-bb963077cf6a
 		summarizeBy: sum
 		sourceColumn: Alocated Qty
 
@@ -748,7 +730,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom SaleOrdNum'
 		dataType: string
-		lineageTag: 6b516694-4f92-4d77-abdd-ae1e0389e8da
+		lineageTag: ce96931a-94a6-4cca-8edb-af0eb272f476
 		summarizeBy: none
 		sourceColumn: Phantom SaleOrdNum
 
@@ -756,7 +738,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom SaleOrdLineNum'
 		dataType: string
-		lineageTag: cd712eb5-dec0-4682-ba29-6e2fafa78ee9
+		lineageTag: 1b27f50b-f8d8-4881-a848-0e1283cb84b3
 		summarizeBy: none
 		sourceColumn: Phantom SaleOrdLineNum
 
@@ -764,7 +746,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom SaleOrdLineIdent'
 		dataType: string
-		lineageTag: 2e6dec96-5274-4615-a091-1394e22d3704
+		lineageTag: 88d72588-4f00-4c6e-a610-a2c9b7a6aa33
 		summarizeBy: none
 		sourceColumn: Phantom SaleOrdLineIdent
 
@@ -773,34 +755,34 @@ table PBI_WOStatusRpt
 	column 'Phantom Planned Start Date'
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: f674f669-fdea-4741-97d3-e306ef0e1f93
+		lineageTag: 20f6b64b-c851-4be7-bd9a-951e5b189638
 		summarizeBy: none
 		sourceColumn: Phantom Planned Start Date
 
 		variation Variation
 			isDefault
-			relationship: 1e66e38f-e5a9-44b1-9d92-4da58f67fb48
-			defaultHierarchy: LocalDateTable_e84ade0c-9351-45aa-a41f-931e6c0af1ef.'Date Hierarchy'
+			relationship: 657c163c-e087-4735-b6a7-1f6c31e280ce
+			defaultHierarchy: LocalDateTable_87dbf4bb-f8b1-4b8e-9530-a34a707237c7.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Phantom Planned End Date'
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 85dd9558-0de8-4e27-a827-1f80615105fc
+		lineageTag: 60d0750a-b1ba-4eb1-baa9-f83bb458b019
 		summarizeBy: none
 		sourceColumn: Phantom Planned End Date
 
 		variation Variation
 			isDefault
-			relationship: 35d79f54-1ecb-45ba-bce8-5addb8974683
-			defaultHierarchy: LocalDateTable_a40d6efd-7395-4e25-8c63-e6345e4132b9.'Date Hierarchy'
+			relationship: 8c779759-1761-4c32-99e8-0c5c5769b60d
+			defaultHierarchy: LocalDateTable_47e5ab5e-5f40-42f5-abbc-072d4512de9e.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Phantom SourceBOMNumber'
 		dataType: string
-		lineageTag: 0221c2fe-91aa-4833-8e57-7379f4d463c9
+		lineageTag: 11feea6e-0101-44e1-bac1-17cc49e3124a
 		summarizeBy: none
 		sourceColumn: Phantom SourceBOMNumber
 
@@ -808,7 +790,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom Location'
 		dataType: string
-		lineageTag: cadca5b2-8053-49f6-b1f4-d51cf52cde80
+		lineageTag: ec228ad5-183f-4b72-8baa-7b5fbf9201b7
 		summarizeBy: none
 		sourceColumn: Phantom Location
 
@@ -816,7 +798,7 @@ table PBI_WOStatusRpt
 
 	column 'Phantom Status'
 		dataType: string
-		lineageTag: a5b5c413-09d4-4e99-93be-383fea1b7d66
+		lineageTag: 0522f25f-5fc2-4e5e-8d1d-2b80786e209b
 		summarizeBy: none
 		sourceColumn: Phantom Status
 
@@ -824,7 +806,7 @@ table PBI_WOStatusRpt
 
 	column 'Quote PONum'
 		dataType: string
-		lineageTag: eb183977-7e7c-4a39-a2d6-5d0572f76485
+		lineageTag: 5ecb24b2-c9f1-442d-b15a-24923ea0b4b5
 		summarizeBy: none
 		sourceColumn: Quote PONum
 
@@ -832,7 +814,7 @@ table PBI_WOStatusRpt
 
 	column 'Open WO Note'
 		dataType: string
-		lineageTag: 0313613e-4998-4df0-b31a-6c896d613602
+		lineageTag: c7968792-e0ae-4d20-ae79-bf2cec605fce
 		summarizeBy: none
 		sourceColumn: Open WO Note
 
@@ -840,63 +822,9 @@ table PBI_WOStatusRpt
 
 	column 'Open Line Note'
 		dataType: string
-		lineageTag: 53d6a6f7-a534-45a2-aa64-76ca810ed26e
+		lineageTag: 93b2a8e4-3f26-4ae9-b1a9-aebaa40b520f
 		summarizeBy: none
 		sourceColumn: Open Line Note
-
-		annotation SummarizationSetBy = Automatic
-
-	column WO-Line
-		dataType: string
-		lineageTag: 55b04aeb-58f7-48f4-814e-80929011e2f8
-		summarizeBy: none
-		sourceColumn: WO-Line
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Inventory Part#' =
-			
-			IF (
-			    PBI_WOStatusRpt[LineItemType] = "Inventory",
-			    PBI_WOStatusRpt[Item],
-			    BLANK()
-			)
-		lineageTag: a5e0c085-b00d-4a5c-9612-439d9773606c
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Phantom  Dwg #' =
-			
-			IF (
-			    PBI_WOStatusRpt[LineItemType] = "Phantom",
-			    PBI_WOStatusRpt[Item],
-			    BLANK()
-			)
-		lineageTag: a1d48be5-b920-433f-a533-97a02499b7dc
-		summarizeBy: none
-
-		annotation SummarizationSetBy = Automatic
-
-	column LineSort
-		dataType: int64
-		formatString: 0
-		lineageTag: bcd784e8-5fe8-4769-9839-b043e33f3384
-		summarizeBy: sum
-		sourceColumn: LineSort
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Row Status' =
-			
-			SWITCH(
-			    TRUE(),
-			    [Completed %] = 1, "Completed - Green",
-			    CALCULATE(SUM(BC_ItemOnHand[Qty On Hand])) >= CALCULATE(SUM(PBI_WOStatusRpt[Required Qty])), "Incomplete - Yellow",
-			    "Missing Parts - Red"
-			)
-		lineageTag: 06d41885-3956-4b3c-a532-5574f9088ea0
-		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
@@ -908,8 +836,7 @@ table PBI_WOStatusRpt
 				    Source = Sql.Database(Server, Database),
 				    dbo_PBI_WOStatusRpt = Source{[Schema="dbo",Item="PBI_WOStatusRpt"]}[Data],
 				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_WOStatusRpt,{{"Item Desc", Text.Trim, type text}}),
-				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text","",null,Replacer.ReplaceValue,{"Item"}),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"LastCompletionDate", type date}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Trimmed Text",{{"LastCompletionDate", type date}}),
 				    #"Trimmed Text1" = Table.TransformColumns(#"Changed Type",{{"Line Desc", Text.Trim, type text}}),
 				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text1",{{"Line Desc", Text.Clean, type text}}),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Cleaned Text",{{"WODueDate", type date}, {"PlanStartDate", type date}}),
@@ -917,32 +844,19 @@ table PBI_WOStatusRpt
 				    #"Trimmed Text2" = Table.TransformColumns(#"Sorted Rows",{{"WO", Text.Trim, type text}, {"Item", Text.Trim, type text}}),
 				    #"Sorted Rows1" = Table.Sort(#"Trimmed Text2",{{"WO", Order.Ascending}}),
 				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows1", "Index", 1, 1, Int64.Type),
-				    #"Sorted Rows3" = Table.Sort(#"Added Index",{{"LineNumber", Order.Ascending}}),
-				    #"Merged Queries" = Table.NestedJoin(#"Sorted Rows3", {"Item"}, BC_Items_Qty, {"Part_#"}, "BC_Items_Qty", JoinKind.LeftOuter),
-				    #"Sorted Rows4" = Table.Sort(#"Merged Queries",{{"Index", Order.Ascending}}),
-				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Sorted Rows4", "BC_Items_Qty", {"Item_Category_Code", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Shelf_No"}, {"Item_Category_Code", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Shelf_No"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Added Index", {"Item"}, BC_Items_Qty, {"Part_#"}, "BC_Items_Qty", JoinKind.LeftOuter),
+				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Merged Queries", "BC_Items_Qty", {"Item_Category_Code", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Shelf_No"}, {"Item_Category_Code", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Shelf_No"}),
 				    #"Sorted Rows2" = Table.Sort(#"Expanded BC_Items_Qty",{{"Index", Order.Ascending}}),
 				    #"Duplicated Column" = Table.DuplicateColumn(#"Sorted Rows2", "LineNumber", "LineNumber - Copy"),
-				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "LineNumber - Copy", Splitter.SplitTextByEachDelimiter({"."}, QuoteStyle.Csv, false), {"LineNumber.1", "LineNumber.2"}),
+				    #"Converted to Text" = Table.TransformColumnTypes(#"Duplicated Column",{{"LineNumber - Copy", type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Converted to Text", "LineNumber - Copy", Splitter.SplitTextByEachDelimiter({"."}, QuoteStyle.Csv, false), {"LineNumber.1", "LineNumber.2"}),
 				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"LineNumber.1", Int64.Type}, {"LineNumber.2", type number}}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type2",{"LineNumber.2"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"LineNumber.1", "LineNumberSort"}}),
 				    #"Trimmed Text3" = Table.TransformColumns(#"Renamed Columns",{{"PONum", Text.Trim, type text}}),
-				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text3",{{"PONum", Text.Clean, type text}}),
-				    #"Duplicated Column1" = Table.DuplicateColumn(#"Cleaned Text1", "WO", "WO - Copy"),
-				    #"Duplicated Column2" = Table.DuplicateColumn(#"Duplicated Column1", "LineNumber", "LineNumber - Copy"),
-				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column2",{"WO - Copy", "LineNumber - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"WO-Line"),
-				    #"Added LineSort" = Table.AddColumn(#"Merged Columns", "LineSort", each
-				        if [LineNumber] = null or Text.Trim([LineNumber]) = "" then null
-				        else
-				            let
-				                p = List.Transform(Text.Split(Text.Trim([LineNumber]), "."), Number.From),
-				                q = p & List.Repeat({0}, 5 - List.Count(p))
-				            in
-				                q{0} * 1000000000000 + q{1} * 1000000000 + q{2} * 1000000 + q{3} * 1000 + q{4},
-				        Int64.Type)
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text3",{{"PONum", Text.Clean, type text}})
 				in
-				    #"Added LineSort"
+				    #"Cleaned Text1"
 
 	annotation PBI_ResultType = Table
 

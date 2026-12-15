@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "ef27e71fccdab27d55a0",
   "position": {
     "x": 50,
@@ -7,10 +7,10 @@
     "z": 16000,
     "height": 232.5,
     "width": 600,
-    "tabOrder": 19000
+    "tabOrder": 17000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "PBI_WorkOrderHeader"
                     }
                   },
-                  "Property": "Days Since Last Scan"
+                  "Property": "Species"
                 }
               },
-              "queryRef": "PBI_WorkOrderHeader.Days Since Last Scan",
-              "nativeQueryRef": "Days Since Last Scan",
+              "queryRef": "PBI_WorkOrderHeader.Species",
+              "nativeQueryRef": "Species",
               "active": true
             }
           ]
@@ -211,7 +211,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'WO Last Scan'"
+                  "Value": "'WO by Species'"
                 }
               }
             },
@@ -300,83 +300,18 @@
                   "Value": "'113477de07b542a687c9'"
                 }
               }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Default'"
+                }
+              }
             }
           }
         }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4e66c6c56db44c109d91",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WorkOrderHeader"
-              }
-            },
-            "Property": "Days Since Last Scan"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "p1",
-              "Entity": "PBI_WorkOrderHeader",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Not": {
-                  "Expression": {
-                    "Comparison": {
-                      "ComparisonKind": 0,
-                      "Left": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "p1"
-                            }
-                          },
-                          "Property": "Days Since Last Scan"
-                        }
-                      },
-                      "Right": {
-                        "Literal": {
-                          "Value": "null"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "isLockedInViewMode": true,
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

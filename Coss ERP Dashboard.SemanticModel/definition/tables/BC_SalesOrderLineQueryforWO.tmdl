@@ -580,11 +580,11 @@ table BC_SalesOrderLineQueryforWO
 
 		annotation SummarizationSetBy = Automatic
 
-	column Project
+	column cossShortcutDimensionTenId
 		dataType: string
 		lineageTag: caef14e5-c423-4074-b0f6-916840c824df
 		summarizeBy: none
-		sourceColumn: Project
+		sourceColumn: cossShortcutDimensionTenId
 
 		annotation SummarizationSetBy = Automatic
 
@@ -775,17 +775,9 @@ table BC_SalesOrderLineQueryforWO
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Header.Status'
-		dataType: string
-		lineageTag: 3d62a213-f430-499f-84db-f3be3a036567
-		summarizeBy: none
-		sourceColumn: Header.Status
-
-		annotation SummarizationSetBy = Automatic
-
 	column deliveryStatus
 		dataType: string
-		lineageTag: 43e9ea8b-6a8b-4839-b699-14992c5fab39
+		lineageTag: f07381b4-ddbe-477e-8f07-be9699b3e0cd
 		summarizeBy: none
 		sourceColumn: deliveryStatus
 
@@ -794,7 +786,7 @@ table BC_SalesOrderLineQueryforWO
 	column delayDays
 		dataType: int64
 		formatString: 0
-		lineageTag: 9349e413-60cf-47a9-a75d-06ce5bdf8d6a
+		lineageTag: 5395d6f3-09db-4b7e-8619-08c324535b04
 		summarizeBy: sum
 		sourceColumn: delayDays
 
@@ -802,7 +794,7 @@ table BC_SalesOrderLineQueryforWO
 
 	column SalesOrderHeaderLastNote
 		dataType: string
-		lineageTag: 219558b1-bde3-4631-a57a-679a020f45f6
+		lineageTag: edd6549d-7f9f-445f-b53a-8079d8db33bd
 		summarizeBy: none
 		sourceColumn: SalesOrderHeaderLastNote
 
@@ -810,9 +802,25 @@ table BC_SalesOrderLineQueryforWO
 
 	column SalesOrderLineLastComment
 		dataType: string
-		lineageTag: f34d9389-9298-4467-957c-3c634d8e0d6a
+		lineageTag: 13cdcd0f-f87f-49e4-a838-6f7498a915f0
 		summarizeBy: none
 		sourceColumn: SalesOrderLineLastComment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.Salesperson_Code'
+		dataType: string
+		lineageTag: 1746c94b-0b3d-4a40-91a7-153185b0a11b
+		summarizeBy: none
+		sourceColumn: Header.Salesperson_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.Status'
+		dataType: string
+		lineageTag: e3f43566-e9c2-4946-abe2-a19402a4aba4
+		summarizeBy: none
+		sourceColumn: Header.Status
 
 		annotation SummarizationSetBy = Automatic
 
@@ -829,7 +837,7 @@ table BC_SalesOrderLineQueryforWO
 				    #"Renamed Columns1" = Table.RenameColumns(Table,{{"Type", "FilteredTypeField"}, {"DocumentNo", "Document_No"}, {"LineNo", "Line_No"}, {"PartNo", "Part_#"}, {"QtyToShip", "Qty_to_Ship"}, {"PromisedDeliveryDate", "Promised_Delivery_Date"}, {"ShipmentDate", "Shipment_Date"}}),
 				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns1", each ([FilteredTypeField] = "Item")),
 				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"Document_No"}, BC_SalesOrder, {"number"}, "BC_SalesOrder", JoinKind.LeftOuter),
-				    #"Expanded BC_SalesOrder" = Table.ExpandTableColumn(#"Merged Queries", "BC_SalesOrder", {"customerName", "orderDate", "requestedDeliveryDate", "externalDocumentNumber", "Status", "shipToCity", "shipToState", "shipToPostCode"}, {"Header.customerName", "Header.orderDate", "Header.requestedDeliveryDate", "Header.externalDocumentNumber", "Header.Status", "Header.shipToCity", "Header.shipToState", "Header.shipToPostCode"}),
+				    #"Expanded BC_SalesOrder" = Table.ExpandTableColumn(#"Merged Queries", "BC_SalesOrder", {"customerName", "orderDate", "requestedDeliveryDate", "externalDocumentNumber", "Salesperson_Code", "Status", "shipToCity", "shipToState", "shipToPostCode"}, {"Header.customerName", "Header.orderDate", "Header.requestedDeliveryDate", "Header.externalDocumentNumber", "Header.Salesperson_Code", "Header.Status", "Header.shipToCity", "Header.shipToState", "Header.shipToPostCode"}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded BC_SalesOrder",{{"Line_No", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Planned_Delivery_Date", "Planned Delivery Date"}, {"Planned_Shipment_Date", "Planned Shipment Date"}}),
 				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Open Amount", each ([Quantity]-[Quantity_Shipped])*[Unit_Price]),
@@ -842,10 +850,9 @@ table BC_SalesOrderLineQueryforWO
 				        #"Merged Queries1" = Table.NestedJoin(#"Changed Type1", {"SO-Line WO"}, PBI_WorkOrderHeader, {"SalesOrder-Line"}, "PBI_WorkOrderHeader", JoinKind.LeftOuter),
 				    #"Added Index" = Table.AddIndexColumn(#"Merged Queries1", "Index", 1, 1, Int64.Type),
 				    #"Expanded PBI_WorkOrderHeader" = Table.ExpandTableColumn(#"Added Index", "PBI_WorkOrderHeader", {"Work Order", "Completed Quantity", "Last Completion Date", "Operation Currently Working", "Inspection Required"}, {"Work Order", "Completed Quantity", "Last Completion Date", "Operation Currently Working", "Inspection Required"}),
-				    #"Removed Duplicates1" = Table.Distinct(#"Expanded PBI_WorkOrderHeader", {"SO-Line WO"}),
-				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Duplicates1",{{"cossShortcutDimensionTenId", "Project"}})
+				    #"Removed Duplicates1" = Table.Distinct(#"Expanded PBI_WorkOrderHeader", {"SO-Line WO"})
 				in
-				    #"Renamed Columns2"
+				    #"Removed Duplicates1"
 
 	annotation PBI_NavigationStepName = Navigation
 

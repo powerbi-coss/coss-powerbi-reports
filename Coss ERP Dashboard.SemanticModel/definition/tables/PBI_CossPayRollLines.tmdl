@@ -255,14 +255,6 @@ table PBI_CossPayRollLines
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Assigned Employee Group'
-		dataType: string
-		lineageTag: 2878909d-0fc5-46ba-a02c-ad4de8c65b2f
-		summarizeBy: none
-		sourceColumn: Assigned Employee Group
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Employee Group'
 		dataType: string
 		lineageTag: 9076344c-ad5c-4e57-b0f1-07b94b80e947
@@ -369,22 +361,6 @@ table PBI_CossPayRollLines
 
 		annotation SummarizationSetBy = Automatic
 
-	column Division
-		dataType: string
-		lineageTag: 978c60e8-ae34-471c-b0ce-ae43d33343b0
-		summarizeBy: none
-		sourceColumn: Division
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Employee Location'
-		dataType: string
-		lineageTag: 532df469-3d2a-4a5f-a8f2-ae67ae517a1f
-		summarizeBy: none
-		sourceColumn: Employee Location
-
-		annotation SummarizationSetBy = Automatic
-
 	column Index
 		dataType: int64
 		formatString: 0
@@ -399,6 +375,30 @@ table PBI_CossPayRollLines
 		lineageTag: 3db4b48d-daae-46f6-bffd-1aeeda958c8c
 		summarizeBy: none
 		sourceColumn: Payroll ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned Employee Group'
+		dataType: string
+		lineageTag: 7968f523-f7c3-4388-a0a6-c5d0cd636037
+		summarizeBy: none
+		sourceColumn: Assigned Employee Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: c7cca0ee-f4e2-4f96-b665-d5b083a3b3b2
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Location'
+		dataType: string
+		lineageTag: 60c987a1-b514-4169-9223-e0c7d9214abe
+		summarizeBy: none
+		sourceColumn: Employee Location
 
 		annotation SummarizationSetBy = Automatic
 

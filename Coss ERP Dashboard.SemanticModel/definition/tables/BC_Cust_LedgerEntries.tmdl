@@ -279,10 +279,9 @@ table BC_Cust_LedgerEntries
 				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
 				    Company = Envirnoment{[Name=BC_Company]}[Data],
 				    WebServices = Company{[Name="WebServices"]}[Data],
-				    Table = WebServices{[Name="Cust_LedgerEntries",Signature="table"]}[Data],
-				    #"Filtered Rows" = Table.SelectRows(Table, each ([Document_Type] <> "Payment") and ([Source_Code] = "SALES"))
+				    Table = WebServices{[Name="Cust_LedgerEntries",Signature="table"]}[Data]
 				in
-				    #"Filtered Rows"
+				    Table
 
 	annotation PBI_NavigationStepName = Navigation
 

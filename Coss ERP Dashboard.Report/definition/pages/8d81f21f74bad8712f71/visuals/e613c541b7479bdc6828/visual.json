@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "e613c541b7479bdc6828",
   "position": {
     "x": 407.77693415368503,
@@ -20,42 +20,43 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLotLocation"
+                      "Entity": "BC_Item_LOT_BIN"
                     }
                   },
                   "Property": "lotNo"
                 }
               },
-              "queryRef": "BC_OnHandByLotLocation.lotNo",
-              "nativeQueryRef": "lotNo"
+              "queryRef": "BC_Item_LOT_BIN.lotNo",
+              "nativeQueryRef": "Lot Number",
+              "displayName": "Lot Number"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLotLocation"
+                      "Entity": "BC_Item_LOT_BIN"
                     }
                   },
                   "Property": "itemNo"
                 }
               },
-              "queryRef": "BC_OnHandByLotLocation.itemNo",
-              "nativeQueryRef": "itemNo1"
+              "queryRef": "BC_Item_LOT_BIN.itemNo",
+              "nativeQueryRef": "itemNo"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLotLocation"
+                      "Entity": "BC_Item_LOT_BIN"
                     }
                   },
-                  "Property": "description"
+                  "Property": "Description"
                 }
               },
-              "queryRef": "BC_OnHandByLotLocation.description",
-              "nativeQueryRef": "description"
+              "queryRef": "BC_Item_LOT_BIN.Description",
+              "nativeQueryRef": "Description"
             },
             {
               "field": {
@@ -64,21 +65,53 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "BC_OnHandByLotLocation"
+                          "Entity": "BC_Item_LOT_BIN"
                         }
                       },
-                      "Property": "quantityBase"
+                      "Property": "qtyBase"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(BC_OnHandByLotLocation.quantityBase)",
+              "queryRef": "Sum(BC_Item_LOT_BIN.qtyBase)",
               "nativeQueryRef": "Qty. Base",
               "displayName": "Qty. Base"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_Item_LOT_BIN"
+                    }
+                  },
+                  "Property": "binCode"
+                }
+              },
+              "queryRef": "BC_Item_LOT_BIN.binCode",
+              "nativeQueryRef": "BIN",
+              "displayName": "BIN"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BC_Item_LOT_BIN"
+                  }
+                },
+                "Property": "itemNo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -163,6 +196,22 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "97D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_Item_LOT_BIN.binCode"
           }
         }
       ]

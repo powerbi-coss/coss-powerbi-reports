@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "4535a48c3025cb76c549",
   "position": {
     "x": 53.864894795127356,
@@ -44,6 +44,21 @@
               "queryRef": "BC_SalesOrderLineQueryforWO.Header.customerName",
               "nativeQueryRef": "Customer Name",
               "displayName": "Customer Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQueryforWO"
+                    }
+                  },
+                  "Property": "Header.Salesperson_Code"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQueryforWO.Header.Salesperson_Code",
+              "nativeQueryRef": "Salesperson_Code",
+              "displayName": "Salesperson_Code"
             },
             {
               "field": {
@@ -347,7 +362,7 @@
                     "Entity": "BC_SalesOrderLineQueryforWO"
                   }
                 },
-                "Property": "Line_No"
+                "Property": "Header.externalDocumentNumber"
               }
             },
             "direction": "Ascending"

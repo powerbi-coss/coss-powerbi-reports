@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "fdb6bdb5629e652e6752",
   "position": {
-    "x": 15.750615258408532,
-    "y": 137.55537325676784,
+    "x": 15.526914329037149,
+    "y": 316.04028254762738,
     "z": 5500,
-    "height": 64.052502050861364,
-    "width": 234.1591468416735,
+    "height": 64.048521607278232,
+    "width": 233.87414708112206,
     "tabOrder": 0
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PBI_PhantomWOs"
+                      "Entity": "PBI_WOTranHist"
                     }
                   },
-                  "Property": "DrawNumber"
+                  "Property": "Location"
                 }
               },
-              "queryRef": "PBI_PhantomWOs.DrawNumber",
-              "nativeQueryRef": "DrawNumber",
+              "queryRef": "PBI_WOTranHist.Location",
+              "nativeQueryRef": "Location",
               "active": true
             }
           ]

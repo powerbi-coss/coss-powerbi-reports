@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "db92dc1f06d597a5a1b7",
   "position": {
     "x": 656.47058823529414,
@@ -7,7 +7,7 @@
     "z": 15000,
     "height": 252.94117647058823,
     "width": 307.05882352941177,
-    "tabOrder": 18000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "pieChart",
@@ -23,11 +23,11 @@
                       "Entity": "PBI_WorkOrderHeader"
                     }
                   },
-                  "Property": "Part Type"
+                  "Property": "Moulder Operation"
                 }
               },
-              "queryRef": "PBI_WorkOrderHeader.Part Type",
-              "nativeQueryRef": "Part Type",
+              "queryRef": "PBI_WorkOrderHeader.Moulder Operation",
+              "nativeQueryRef": "Moulder Operation",
               "active": true
             }
           ]
@@ -358,7 +358,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Open WO by Part Type'"
+                  "Value": "'Open WO by Moulder'"
                 }
               }
             },
@@ -401,71 +401,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7100f67ae90e858c93ca",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WorkOrderHeader"
-              }
-            },
-            "Property": "WO State"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "p",
-              "Entity": "PBI_WorkOrderHeader",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "p"
-                          }
-                        },
-                        "Property": "WO State"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Active'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Planned'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User",
-        "isLockedInViewMode": true
-      }
-    ]
   }
 }

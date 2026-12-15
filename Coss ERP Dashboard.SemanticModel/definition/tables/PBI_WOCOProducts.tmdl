@@ -1,0 +1,186 @@
+table PBI_WOCOProducts
+	lineageTag: e756d38b-42a8-4519-89b8-7690333d0242
+
+	column WOIdent
+		dataType: string
+		lineageTag: 7673a34d-46df-4248-ad14-5bb29a1a5bab
+		summarizeBy: none
+		sourceColumn: WOIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrder
+		dataType: string
+		lineageTag: cf0b9542-a670-4bc6-82b3-4b38758258d1
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdItemIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cf4290b-7e54-4ef7-b513-18ce59064790
+		summarizeBy: sum
+		sourceColumn: COProdItemIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdDescription
+		dataType: string
+		lineageTag: f8bed422-5351-4ff0-b07a-a76624301402
+		summarizeBy: none
+		sourceColumn: COProdDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdComment
+		dataType: string
+		lineageTag: 172923cc-5da1-4a9b-9a7f-cdaade81c2ac
+		summarizeBy: none
+		sourceColumn: COProdComment
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdBCItemNo
+		dataType: string
+		lineageTag: 0ce5f5a7-a5ae-48b0-9b3a-426f04881fcc
+		summarizeBy: none
+		sourceColumn: COProdBCItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdBCPart#
+		dataType: string
+		lineageTag: e35509f8-b724-433b-8105-43dbf6112ac7
+		summarizeBy: none
+		sourceColumn: COProdBCPart#
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdWOPartNumber
+		dataType: string
+		lineageTag: a67b797b-8704-416b-ab86-1bc05164193b
+		summarizeBy: none
+		sourceColumn: COProdWOPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdDrawName
+		dataType: string
+		lineageTag: 6b43a5d7-cf07-40d2-b7ea-0322b4536078
+		summarizeBy: none
+		sourceColumn: COProdDrawName
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdDrawNumber
+		dataType: string
+		lineageTag: 5792ab79-96d3-4283-ae4f-19606a51008e
+		summarizeBy: none
+		sourceColumn: COProdDrawNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdQtyType
+		dataType: string
+		lineageTag: ed9a0e94-3974-49e5-aa6d-5237496f4c0a
+		summarizeBy: none
+		sourceColumn: COProdQtyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdQuantity
+		dataType: double
+		lineageTag: 16de23fb-c6d3-4369-a7b9-30341f66ba88
+		summarizeBy: sum
+		sourceColumn: COProdQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COProdUOMId
+		dataType: string
+		lineageTag: fcee9d6d-32cc-4f12-aa8a-67997f220ec3
+		summarizeBy: none
+		sourceColumn: COProdUOMId
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdQtyBaseUOM
+		dataType: string
+		lineageTag: 23124f52-3b5b-4747-825e-4ca386abf5c5
+		summarizeBy: none
+		sourceColumn: COProdQtyBaseUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdBaseUOMId
+		dataType: string
+		lineageTag: 92b1971e-d0ec-45ab-bac6-4730bb4f9c91
+		summarizeBy: none
+		sourceColumn: COProdBaseUOMId
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdCostRatio
+		dataType: double
+		lineageTag: 38c04f29-7c76-4623-a01e-c45c796e59be
+		summarizeBy: sum
+		sourceColumn: COProdCostRatio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COProdTotalOrdQty
+		dataType: double
+		lineageTag: 6d410d1d-37b0-4f15-836f-5cbe6800bfea
+		summarizeBy: sum
+		sourceColumn: COProdTotalOrdQty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COProdComplQty
+		dataType: double
+		lineageTag: 6d69f408-05b9-4d77-a598-8545608078ce
+		summarizeBy: sum
+		sourceColumn: COProdComplQty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COProdTotalOrdQtyBaseUOM
+		dataType: string
+		lineageTag: 1d0f8fe8-7839-487e-8478-66fec0d6246e
+		summarizeBy: none
+		sourceColumn: COProdTotalOrdQtyBaseUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COProdComplQtyBaseUOM
+		dataType: string
+		lineageTag: feaf3f82-ed43-46a3-adc0-3917242bb3ac
+		summarizeBy: none
+		sourceColumn: COProdComplQtyBaseUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOCOProducts = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    WOCoProducts = Source{[Schema = "dbo", Item = "PBI_WOCoProducts"]}[Data]
+				in
+				    WOCoProducts
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

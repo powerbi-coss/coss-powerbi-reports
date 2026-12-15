@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "0f2a16ca18503e5ce487",
   "position": {
     "x": 16.524329692154915,
@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PBI_ManInvAnalysis (2)"
+                      "Entity": "PBI_ManInvAnalysis"
                     }
                   },
-                  "Property": "BC_Items_Qty.Part_#"
+                  "Property": "WorkOrder"
                 }
               },
-              "queryRef": "PBI_ManInvAnalysis (2).BC_Items_Qty.Part_#",
-              "nativeQueryRef": "Part No.",
+              "queryRef": "PBI_ManInvAnalysis.WorkOrder",
+              "nativeQueryRef": "Work Order",
               "active": true,
-              "displayName": "Part No."
+              "displayName": "Work Order"
             }
           ]
         }
@@ -43,7 +43,7 @@
         "levels": [
           {
             "queryRefs": [
-              "PBI_ManInvAnalysis (2).BC_Items_Qty.Part_#"
+              "PBI_ManInvAnalysis.WorkOrder"
             ],
             "isCollapsed": true,
             "isPinned": true

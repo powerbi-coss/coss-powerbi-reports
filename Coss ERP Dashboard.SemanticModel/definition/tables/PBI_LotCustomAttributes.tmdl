@@ -17,19 +17,51 @@ table PBI_LotCustomAttributes
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Overall Length'
+	column 'Heat #'
 		dataType: string
-		lineageTag: a42cca34-2b2e-4e32-a5cd-2d754790a7de
+		lineageTag: 606ca3e3-afe1-41ed-860e-03e257bc3691
 		summarizeBy: none
-		sourceColumn: Overall Length
+		sourceColumn: Heat #
 
 		annotation SummarizationSetBy = Automatic
 
-	column Width
+	column 'Min Yield'
 		dataType: string
-		lineageTag: 11db23d6-49c7-4629-8834-7048847f2644
+		lineageTag: b54807a1-32b0-4c56-b637-11b798d607ae
 		summarizeBy: none
-		sourceColumn: Width
+		sourceColumn: Min Yield
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Original Length'
+		dataType: string
+		lineageTag: a870d753-3d83-4a4e-91a3-4020e9bd9d69
+		summarizeBy: none
+		sourceColumn: Original Length
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Length'
+		dataType: string
+		lineageTag: e15e2ecb-fe2e-4ad7-9f7a-d5cd867dee27
+		summarizeBy: none
+		sourceColumn: Current Length
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Min Tensile'
+		dataType: string
+		lineageTag: ac3f386f-b302-4783-a1ff-c63e687a0ae7
+		summarizeBy: none
+		sourceColumn: Min Tensile
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zero Lot Cost'
+		dataType: string
+		lineageTag: 79fd47fb-5589-4610-b865-bc16e623c118
+		summarizeBy: none
+		sourceColumn: Zero Lot Cost
 
 		annotation SummarizationSetBy = Automatic
 

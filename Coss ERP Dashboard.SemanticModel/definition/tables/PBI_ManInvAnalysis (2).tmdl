@@ -9,22 +9,6 @@ table 'PBI_ManInvAnalysis (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Planned Start Date'
-		dataType: dateTime
-		formatString: Long Date
-		lineageTag: 634e414d-c5ad-41dc-8424-e70c175a1a99
-		summarizeBy: none
-		sourceColumn: Planned Start Date
-
-		variation Variation
-			isDefault
-			relationship: 3cca507b-474b-4402-af13-585d4eb9a40d
-			defaultHierarchy: LocalDateTable_bc1e3a57-e16c-402c-98ec-57ebdf2dee62.'Date Hierarchy'
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column Qty_On_WO
 		dataType: double
 		lineageTag: fd771479-873e-4282-badc-6124a326da77
@@ -146,6 +130,22 @@ table 'PBI_ManInvAnalysis (2)'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Planned Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13c643ba-7c22-4cb6-9df8-26c73712ae3b
+		summarizeBy: none
+		sourceColumn: Planned Start Date
+
+		variation Variation
+			isDefault
+			relationship: 04db862d-e468-4144-a9db-a1fe58275309
+			defaultHierarchy: LocalDateTable_a1c3cc75-00d7-4cfe-88fe-bc5bc70a05c1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition 'PBI_ManInvAnalysis (2)' = m
 		mode: import
 		queryGroup: SQL-Query-WO
@@ -155,10 +155,8 @@ table 'PBI_ManInvAnalysis (2)'
 				    dbo_PBI_ManInvAnalysis = Source{[Schema="dbo",Item="PBI_ManInvAnalysis"]}[Data],
 				    #"Duplicated Column2" = Table.DuplicateColumn(dbo_PBI_ManInvAnalysis, "WO Planned Start Date", "WO Planned Start Date - Copy"),
 				    #"Renamed Columns6" = Table.RenameColumns(#"Duplicated Column2",{{"WO Planned Start Date - Copy", "Planned Start Date"}}),
-				    #"Split Column by Delimiter" = Table.SplitColumn(#"Renamed Columns6", "Planned Start Date", Splitter.SplitTextByDelimiter(" ", QuoteStyle.Csv), {"Planned Start Date.1", "Planned Start Date.2", "Planned Start Date.3"}),
-				    #"Removed Columns2" = Table.RemoveColumns(#"Split Column by Delimiter",{"Planned Start Date.2", "Planned Start Date.3"}),
-				    #"Renamed Columns7" = Table.RenameColumns(#"Removed Columns2",{{"Planned Start Date.1", "Planned Start Date"}}),
-				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns7",{{"Planned Start Date", type date}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Renamed Columns6",{{"Planned Start Date", type date}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type3",{{"Planned Start Date", type date}}),
 				    #"Trimmed Text4" = Table.TransformColumns(#"Changed Type2",{{"InvItemIdNumber", Text.Trim, type text}, {"InvItemPartNumber", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"WorkOrder", Text.Trim, type text}}),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Trimmed Text4",{{"Date", type date}}),
 				    #"Sorted Rows1" = Table.Sort(#"Changed Type1",{{"Qty Completed/Used", Order.Descending}}),

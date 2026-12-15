@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "7e958b09d5dfc63123e8",
   "position": {
     "x": 44.681724845995888,
@@ -42,6 +42,20 @@
               },
               "queryRef": "PBI_WorkOrderHeader.Manufacturing Location",
               "nativeQueryRef": "Manufacturing Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WorkOrderHeader"
+                    }
+                  },
+                  "Property": "Item Description"
+                }
+              },
+              "queryRef": "PBI_WorkOrderHeader.Item Description",
+              "nativeQueryRef": "Item Description"
             },
             {
               "field": {
@@ -107,11 +121,25 @@
                       "Entity": "PBI_PhantomWOs"
                     }
                   },
-                  "Property": "Phantom Status"
+                  "Property": "DrawName"
                 }
               },
-              "queryRef": "PBI_PhantomWOs.Phantom Status",
-              "nativeQueryRef": "Phantom Status"
+              "queryRef": "PBI_PhantomWOs.DrawName",
+              "nativeQueryRef": "DrawName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_PhantomWOs"
+                    }
+                  },
+                  "Property": "Phantom Location"
+                }
+              },
+              "queryRef": "PBI_PhantomWOs.Phantom Location",
+              "nativeQueryRef": "Phantom Location"
             },
             {
               "field": {
@@ -130,8 +158,26 @@
                 }
               },
               "queryRef": "Sum(PBI_PhantomWOs.Quantity)",
-              "nativeQueryRef": "Quantity",
-              "displayName": "Quantity"
+              "nativeQueryRef": "Sum of Quantity"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_PhantomWOs"
+                        }
+                      },
+                      "Property": "AlocQty"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_PhantomWOs.AlocQty)",
+              "nativeQueryRef": "Sum of AlocQty"
             }
           ]
         }
@@ -143,10 +189,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "PBI_WorkOrderHeader"
+                    "Entity": "PBI_PhantomWOs"
                   }
                 },
-                "Property": "Manufacturing Location"
+                "Property": "LineNumber"
               }
             },
             "direction": "Ascending"
@@ -204,254 +250,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
                     }
                   }
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_PhantomWOs.WO"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_WorkOrderHeader.Manufacturing Location"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_WorkOrderHeader.Item Number"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_WorkOrderHeader.Part Number"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_PhantomWOs.LineNumber"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_PhantomWOs.Description"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "PBI_PhantomWOs.Phantom Status"
-          }
-        },
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "PBI_PhantomWOs"
-                        }
-                      },
-                      "Property": "topline color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Sum(PBI_PhantomWOs.Quantity)"
           }
         }
       ],
@@ -474,13 +279,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "columnAdjustment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'growToFit'"
                 }
               }
             }
@@ -560,13 +358,29 @@
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.27836003051326D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_PhantomWOs.WO"
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.11909500861078D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_WorkOrderHeader.Manufacturing Location"
           }
@@ -590,13 +404,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "121.88720107962213D"
+                  "Value": "58.8891044373771D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "PBI_PhantomWOs.Phantom Status"
+            "metadata": "Sum(PBI_PhantomWOs.AlocQty)"
           }
         }
       ]

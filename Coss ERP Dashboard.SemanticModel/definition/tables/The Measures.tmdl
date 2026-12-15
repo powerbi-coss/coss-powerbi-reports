@@ -1256,8 +1256,8 @@ table 'The Measures'
 			SWITCH(
 			    TRUE(),
 			    [Completed %] = 1, "#B7DB9C",
-			    CALCULATE(SUM(BC_ItemOnHand[Qty On Hand])) >= CALCULATE(SUM(PBI_WOStatusRpt[Required Qty])), "#FFE699",
-			    "#D9534F"
+			    SUM(BC_ItemOnHand[Qty On Hand]) >= SUM(PBI_WOStatusRpt[Required Qty]), "#F8CBAD",
+			    BLANK()
 			)
 		lineageTag: c8bea255-6dfe-4aa2-93f7-8efa0faf2afd
 

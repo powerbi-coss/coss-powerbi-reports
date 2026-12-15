@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "41b5651b9e42a9080c28",
   "position": {
-    "x": 17.733990147783253,
-    "y": 439.29482204235489,
+    "x": 5.6140350877192979,
+    "y": 379.65274718407773,
     "z": 8000,
-    "height": 64.729064039408868,
-    "width": 232.3152709359606,
+    "height": 65.122807017543863,
+    "width": 232.42105263157896,
     "tabOrder": 8000
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "Work Order.WO Status",
               "nativeQueryRef": "WO Status",
-              "active": false
+              "active": true
             }
           ]
         }
@@ -52,6 +52,55 @@
         "isDefaultSort": true
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Values"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Work Order.WO State"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WorkOrderHeader"
+                    }
+                  },
+                  "Property": "WO State"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Work Order.WO Status"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Active'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
     "objects": {
       "data": [
         {

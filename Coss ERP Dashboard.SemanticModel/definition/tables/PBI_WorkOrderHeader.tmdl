@@ -503,14 +503,6 @@ table PBI_WorkOrderHeader
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Man Loc'
-		dataType: string
-		lineageTag: a8da104b-b4b7-4547-b948-423bf548424b
-		summarizeBy: none
-		sourceColumn: Man Loc
-
-		annotation SummarizationSetBy = Automatic
-
 	column Specification
 		dataType: string
 		lineageTag: 8011a8ac-537f-4461-9796-9be76c1ef5f3
@@ -551,6 +543,62 @@ table PBI_WorkOrderHeader
 
 		annotation SummarizationSetBy = Automatic
 
+	column Comment
+		dataType: string
+		lineageTag: 7c5315e2-1438-4555-896b-6c600f0e7b70
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROFILE
+		dataType: string
+		lineageTag: b2ac848e-e0b3-491a-9e55-61216c84535c
+		summarizeBy: none
+		sourceColumn: PROFILE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RIP Thickness'
+		dataType: string
+		lineageTag: 34d55e1e-6d73-4e06-bccb-7be14a966ab8
+		summarizeBy: none
+		sourceColumn: RIP Thickness
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RIP Width'
+		dataType: string
+		lineageTag: 8c2b28b3-c02a-4602-b25c-d0a2bd2be7fb
+		summarizeBy: none
+		sourceColumn: RIP Width
+
+		annotation SummarizationSetBy = Automatic
+
+	column Species
+		dataType: string
+		lineageTag: 0ff69c92-2073-4b33-bedf-17b66114eaf4
+		summarizeBy: none
+		sourceColumn: Species
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Man Loc'
+		dataType: string
+		lineageTag: cae5be0e-92df-4e27-97d0-0714fd3ace7a
+		summarizeBy: none
+		sourceColumn: Man Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Moulder Operation'
+		dataType: string
+		lineageTag: 441c0f99-94d8-4dbd-b018-bdaaaf578921
+		summarizeBy: none
+		sourceColumn: Moulder Operation
+
+		annotation SummarizationSetBy = Automatic
+
 	hierarchy 'Create Date Hierarchy'
 		lineageTag: e2f08bd2-e40a-4b17-870d-60129b7a5884
 
@@ -584,7 +632,7 @@ table PBI_WorkOrderHeader
 				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type4", "Last Scan Buckets", each if [Days Since Last Scan] >= 29 then "29 and More" else if [Days Since Last Scan] >= 11 then "11-28 Days" else if [Days Since Last Scan] > 0 then "0-10 Days" else null),
 				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Added Conditional Column", {{"Last Scan Buckets", null}}),
 				    #"Uppercased Text" = Table.TransformColumns(#"Replaced Errors",{{"Last Operation Scanned", Text.Upper, type text}}),
-				    #"Added Conditional Column1" = Table.AddColumn(#"Uppercased Text", "Man Loc", each if Text.Contains([Manufacturing Location], "G&G") then "G&G" else [Manufacturing Location]),
+				        #"Added Conditional Column1" = Table.AddColumn(#"Uppercased Text", "Man Loc", each if Text.Contains([Manufacturing Location], "G&G") then "G&G" else [Manufacturing Location]),
 				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"CasePack Size", Int64.Type}})
 				in
 				    #"Changed Type5"

@@ -81,6 +81,22 @@ table BC_SalesOrder
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column Salesperson_Code
+		dataType: string
+		lineageTag: 9a461dd2-d751-431e-b0c4-0e2b669b6ac9
+		summarizeBy: none
+		sourceColumn: Salesperson_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 3ea214e4-aad2-4761-8f30-399187cfb082
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
 	partition BC_SalesOrder = m
 		mode: import
 		queryGroup: 'Business Central'
@@ -93,7 +109,7 @@ table BC_SalesOrder
 				    Table = WebServices{[Name="ERP_SalesOrder",Signature="table"]}[Data],
 				    #"Renamed Columns1" = Table.RenameColumns(Table,{{"Ship_to_City", "shipToCity"}, {"Ship_to_County", "shipToState"}, {"Ship_to_Post_Code", "shipToPostCode"}, {"Requested_Delivery_Date", "requestedDeliveryDate"}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Renamed Columns1",{{"No", "number"}, {"External_Document_No", "externalDocumentNumber"}, {"Order_Date", "orderDate"}, {"Sell_to_Customer_Name", "customerName"}}),
-				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"number", "externalDocumentNumber", "orderDate", "customerName", "shipToCity", "shipToState", "shipToPostCode","requestedDeliveryDate"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"number", "customerName", "orderDate", "requestedDeliveryDate", "externalDocumentNumber", "Salesperson_Code", "Status", "shipToCity", "shipToState", "shipToPostCode"}),
 				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns1", {"number"}),
 				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each [number] <> null and [number] <> "")
 				in

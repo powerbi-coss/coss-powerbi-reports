@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "cb3a1332cb163b189ef0",
   "position": {
     "x": 51.500419111483659,
@@ -334,7 +334,15 @@
       ],
       "columnWidth": [
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112.07080291194885D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_WorkOrderHeader.Part Number"
           }
@@ -471,7 +479,15 @@
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104.38244337147556D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_WOTranHist.WorkCenter"
           }

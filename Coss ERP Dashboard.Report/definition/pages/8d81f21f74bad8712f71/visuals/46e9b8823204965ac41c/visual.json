@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "46e9b8823204965ac41c",
   "position": {
     "x": 51.876947244403716,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLotLocation"
+                      "Entity": "BC_Items_Qty"
                     }
                   },
-                  "Property": "itemCategory"
+                  "Property": "Item_Category_Code"
                 }
               },
-              "queryRef": "BC_OnHandByLotLocation.itemCategory",
-              "nativeQueryRef": "itemCategory",
+              "queryRef": "BC_Items_Qty.Item_Category_Code",
+              "nativeQueryRef": "Item_Category_Code",
               "active": true
             },
             {
@@ -35,33 +35,51 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLotLocation"
+                      "Entity": "BC_Item_LOT_BIN"
                     }
                   },
                   "Property": "partNo"
                 }
               },
-              "queryRef": "BC_OnHandByLotLocation.partNo",
-              "nativeQueryRef": "partNo",
-              "active": false
+              "queryRef": "BC_Item_LOT_BIN.part",
+              "nativeQueryRef": "Part Number",
+              "active": true,
+              "displayName": "Part Number"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLotLocation"
+                      "Entity": "BC_Item_LOT_BIN"
                     }
                   },
                   "Property": "lotNo"
                 }
               },
-              "queryRef": "BC_OnHandByLotLocation.lotNo",
-              "nativeQueryRef": "lotNo1",
-              "active": false
+              "queryRef": "BC_Item_LOT_BIN.lotNo",
+              "nativeQueryRef": "lotNo",
+              "active": true
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BC_Item_LOT_BIN"
+                  }
+                },
+                "Property": "partNo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "expansionStates": [
@@ -72,27 +90,158 @@
         "levels": [
           {
             "queryRefs": [
-              "BC_OnHandByLotLocation.itemCategory"
+              "BC_Items_Qty.Item_Category_Code"
             ],
             "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_Items_Qty"
+                    }
+                  },
+                  "Property": "Item_Category_Code"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "BC_OnHandByLotLocation.partNo"
+              "BC_Item_LOT_BIN.part"
             ],
             "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_Item_LOT_BIN"
+                    }
+                  },
+                  "Property": "partNo"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "BC_OnHandByLotLocation.lotNo"
+              "BC_Item_LOT_BIN.lotNo"
             ],
             "isCollapsed": true,
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'CAPEX'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'FRANKLIN'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'A709-1.00-4X4'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                },
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'A709-1.00-REMINENTS'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'PERCOR'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'GAF1'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'SMST'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'13059 RT .120 .170'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'10'"
+                  }
+                }
+              ],
+              "isToggled": true,
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'CM.4.22.MH'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "objects": {

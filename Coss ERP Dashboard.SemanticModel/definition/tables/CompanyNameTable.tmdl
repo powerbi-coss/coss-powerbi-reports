@@ -144,11 +144,8 @@ table CompanyNameTable
 	measure PrjsummDrillTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Invoices for Project Summary"
 		lineageTag: 1f23c90a-25d3-40f7-84e5-da15e18d91e7
 
-	measure ProcessPlanPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Process Plan Inventory Details"
-		lineageTag: 56107af1-eced-4c4e-a80d-81869c1be66e
-
-	measure MaterialTraceabilityPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Material Traceability Report"
-		lineageTag: 0aa4a69d-fe90-4039-bf07-963b0b95530b
+	measure GangripWOPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Gangrip WO"
+		lineageTag: 500f6aae-4edd-4970-9529-3ec8bdb00244
 
 	column CompanyName
 		dataType: string

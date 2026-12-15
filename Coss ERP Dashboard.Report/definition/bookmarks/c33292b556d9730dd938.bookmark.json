@@ -744,6 +744,61 @@
               "objects": {}
             }
           },
+          "5c465aff429b1ec7d4bc": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0a21a49685231f1e7975",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WOTranHist"
+                        }
+                      },
+                      "Property": "LineItemType"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WOTranHist"
+                        }
+                      },
+                      "Property": "LineItemType"
+                    }
+                  }
+                ]
+              }
+            }
+          },
           "0af5bfc6c68f95b0c827": {
             "filters": {
               "byExpr": [

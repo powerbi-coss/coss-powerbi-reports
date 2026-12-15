@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
   "name": "daa3a1012b41b824a2e0",
   "position": {
-    "x": 385.5862726406101,
-    "y": 397.78836987607241,
+    "x": 385.69162995594712,
+    "y": 398.0969162995595,
     "z": 15000,
-    "height": 279.42802669208771,
-    "width": 405.10962821734984,
+    "height": 279.68281938325993,
+    "width": 404.86343612334804,
     "tabOrder": 15000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_PostedSalesInvoice"
+                      "Entity": "BC_Cust_LedgerEntries"
                     }
                   },
-                  "Property": "Location_Code"
+                  "Property": "Salesperson_Code"
                 }
               },
-              "queryRef": "BC_PostedSalesInvoice.Location_Code",
-              "nativeQueryRef": "Location_Code",
+              "queryRef": "BC_Cust_LedgerEntries.Salesperson_Code",
+              "nativeQueryRef": "Salesperson_Code",
               "active": true
             }
           ]
@@ -313,6 +313,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
             }
           }
         }
@@ -346,7 +353,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue by Division'"
+                  "Value": "'Revenue by Salesperson'"
                 }
               }
             }

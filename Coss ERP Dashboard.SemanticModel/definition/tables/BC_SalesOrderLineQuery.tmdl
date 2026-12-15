@@ -735,7 +735,7 @@ table BC_SalesOrderLineQuery
 
 	column deliveryStatus
 		dataType: string
-		lineageTag: 714bdcc3-17e4-4312-9fc7-a5b6e1e63afa
+		lineageTag: ad919775-4a2d-45be-8f66-71e9c7398187
 		summarizeBy: none
 		sourceColumn: deliveryStatus
 
@@ -744,7 +744,7 @@ table BC_SalesOrderLineQuery
 	column delayDays
 		dataType: int64
 		formatString: 0
-		lineageTag: 94faddc1-9a8f-4cf0-9e4d-fa5c17082af1
+		lineageTag: 39b5eb40-0a62-4bf1-ba3c-5aa5139d67c6
 		summarizeBy: sum
 		sourceColumn: delayDays
 
@@ -752,7 +752,7 @@ table BC_SalesOrderLineQuery
 
 	column SalesOrderHeaderLastNote
 		dataType: string
-		lineageTag: 6cce7d08-5d4d-4fdf-bd11-8870eb8032d3
+		lineageTag: 8f93cc10-3f48-4e34-9b78-49989f32ca6a
 		summarizeBy: none
 		sourceColumn: SalesOrderHeaderLastNote
 
@@ -760,9 +760,17 @@ table BC_SalesOrderLineQuery
 
 	column SalesOrderLineLastComment
 		dataType: string
-		lineageTag: 774ffda1-1745-4b54-a2fc-c729e1df8f7a
+		lineageTag: c8b56b16-3ede-4715-9cd7-8fd0e41d58ff
 		summarizeBy: none
 		sourceColumn: SalesOrderLineLastComment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.Status'
+		dataType: string
+		lineageTag: fbc2bac2-16b1-45ac-9c36-903b650b52f7
+		summarizeBy: none
+		sourceColumn: Header.Status
 
 		annotation SummarizationSetBy = Automatic
 
@@ -780,7 +788,7 @@ table BC_SalesOrderLineQuery
 				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns1", each ([FilteredTypeField] = "Item")),
 				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Description_Link", "UnitOfMeasureCode_Link", "JobNo_Link", "ETag", "cossShortcutDimensionFiveId", "cossShortcutDimensionSixId", "cossShortcutDimensionSevenId", "cossShortcutDimensionEightId", "cossShortcutDimensionNineId", "cossShortcutDimensionTenId", "cossShortcutDimensionElevenId", "cossShortcutDimensionTwelveId", "cossShortcutDimensionThirteenId", "cossShortcutDimensionFourteenId", "cossShortcutDimensionFifteenId", "cossShortcutDimensionSixteenId", "cossShortcutDimensionSeventeenId", "cossShortcutDimensionEighteenId", "cossShortcutDimensionNineteenId", "cossShortcutDimensionTwentyId", "cossSerialNoId", "cossExternalDocumentNoId", "cossClosedId"}),
 				    #"Merged Queries" = Table.NestedJoin(#"Removed Columns", {"Document_No"}, BC_SalesOrder, {"number"}, "BC_SalesOrder", JoinKind.RightOuter),
-				    #"Expanded BC_SalesOrder" = Table.ExpandTableColumn(#"Merged Queries", "BC_SalesOrder", {"externalDocumentNumber", "orderDate", "customerName", "shipToCity", "shipToState", "shipToPostCode", "requestedDeliveryDate", "Salesperson_Code"}, {"Header.externalDocumentNumber", "Header.orderDate", "Header.customerName", "Header.shipToCity", "Header.shipToState", "Header.shipToPostCode", "Header.requestedDeliveryDate", "Header.Salesperson_Code"}),
+				    #"Expanded BC_SalesOrder" = Table.ExpandTableColumn(#"Merged Queries", "BC_SalesOrder", {"customerName", "orderDate", "requestedDeliveryDate", "externalDocumentNumber", "Salesperson_Code", "Status", "shipToCity", "shipToState", "shipToPostCode"}, {"Header.customerName", "Header.orderDate", "Header.requestedDeliveryDate", "Header.externalDocumentNumber", "Header.Salesperson_Code", "Header.Status", "Header.shipToCity", "Header.shipToState", "Header.shipToPostCode"}),
 				    #"Filtered Rows1" = Table.SelectRows(#"Expanded BC_SalesOrder", each [Document_No] <> null and [Document_No] <> ""),
 				    #"Merged Queries1" = Table.NestedJoin(#"Filtered Rows1", {"Part_#"}, BC_Items_Qty, {"Part_#"}, "BC_Items_Qty", JoinKind.LeftOuter),
 				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Merged Queries1", "BC_Items_Qty", {"Description", "Case Pack Size"}, {"BC_Items_Qty.Description", "BC_Items_Qty.Case Pack Size"}),
