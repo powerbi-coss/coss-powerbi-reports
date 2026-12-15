@@ -1,0 +1,41 @@
+table BC_ItemOnHand
+	lineageTag: 0bd8be1b-951a-498c-9de5-de9f07bb6c52
+
+	column partNo
+		dataType: string
+		lineageTag: 5e8993a8-6a40-457d-b6c9-33b56d24f23f
+		summarizeBy: none
+		sourceColumn: partNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty On Hand'
+		dataType: double
+		lineageTag: ccb53a03-4430-48b6-b1f0-255af5a93434
+		summarizeBy: none
+		sourceColumn: Qty On Hand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BC_ItemOnHand = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    COSSItemLotNumbersByBin_table = WebServices{[Name="cossItemLotNumbersByBin",Signature="table"]}[Data],
+				    #"Sorted Rows" = Table.Sort(COSSItemLotNumbersByBin_table,{{"lotNo", Order.Ascending}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Sorted Rows",{"qtyBase", "itemNo","partNo"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"partNo"}, {{"Qty On Hand", each List.Sum([qtyBase]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

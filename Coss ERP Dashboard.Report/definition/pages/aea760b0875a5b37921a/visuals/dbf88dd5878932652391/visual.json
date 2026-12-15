@@ -1,0 +1,1423 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "dbf88dd5878932652391",
+  "position": {
+    "x": 46,
+    "y": 59,
+    "z": 11000,
+    "height": 622,
+    "width": 1234,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "documentType"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.documentType",
+              "nativeQueryRef": "documentType",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.External_Document_No"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.External_Document_No",
+              "nativeQueryRef": "PO No",
+              "active": true,
+              "displayName": "PO No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Customer_No"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Customer_No",
+              "nativeQueryRef": "Customer_No",
+              "active": true,
+              "displayName": "Customer_No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Customer_Name"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Customer_Name",
+              "nativeQueryRef": "Customer_Name",
+              "active": true,
+              "displayName": "Customer_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Document_Date"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Document_Date",
+              "nativeQueryRef": "Invoice Date",
+              "active": true,
+              "displayName": "Invoice Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Document_No"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Document_No",
+              "nativeQueryRef": "Invoice No",
+              "active": true,
+              "displayName": "Invoice No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Amount"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Amount",
+              "nativeQueryRef": "INV Amt",
+              "active": true,
+              "displayName": "INV Amt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "currencyCode"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.currencyCode",
+              "nativeQueryRef": "Curr.",
+              "active": true,
+              "displayName": "Curr."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Amount_LCY"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Amount_LCY",
+              "nativeQueryRef": "INV Amt LCY",
+              "active": true,
+              "displayName": "INV Amt LCY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Vendor_Invoice_Amount"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Vendor_Invoice_Amount",
+              "nativeQueryRef": "Vendor Amount",
+              "active": true,
+              "displayName": "Vendor Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Vendor_Invoice_Amount_LCY"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Vendor_Invoice_Amount_LCY",
+              "nativeQueryRef": "Vendor Amount LCY",
+              "active": true,
+              "displayName": "Vendor Amount LCY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.VAT_Amount_LCY"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.VAT_Amount_LCY",
+              "nativeQueryRef": "Tax Amount LCY",
+              "active": true,
+              "displayName": "Tax Amount LCY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Remaining_Amount"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Remaining_Amount",
+              "nativeQueryRef": "Rem. Amt",
+              "active": true,
+              "displayName": "Rem. Amt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Remaining_Amt_LCY"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Remaining_Amt_LCY",
+              "nativeQueryRef": "Rem. Amt LCY",
+              "active": true,
+              "displayName": "Rem. Amt LCY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Salesperson_Code"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.CL.Salesperson_Code",
+              "nativeQueryRef": "Salesperson",
+              "active": true,
+              "displayName": "Salesperson"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "documentNo"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.documentNo",
+              "nativeQueryRef": "documentNo",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "postingDate"
+                }
+              },
+              "queryRef": "BC_DetailedCustomerLedgerEntries.postingDate",
+              "nativeQueryRef": "Payment date",
+              "active": false,
+              "displayName": "Payment date"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_DetailedCustomerLedgerEntries"
+                        }
+                      },
+                      "Property": "amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_DetailedCustomerLedgerEntries.amount)",
+              "nativeQueryRef": "Sum of amount"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BC_DetailedCustomerLedgerEntries"
+                  }
+                },
+                "Property": "CL.External_Document_No"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.External_Document_No"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.External_Document_No"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Customer_No"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Customer_No"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Customer_Name"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Customer_Name"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Document_Date"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Document_Date"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Document_No"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Document_No"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Amount"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Amount"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.currencyCode"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "currencyCode"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Amount_LCY"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Amount_LCY"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Vendor_Invoice_Amount"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Vendor_Invoice_Amount"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Vendor_Invoice_Amount_LCY"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Vendor_Invoice_Amount_LCY"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.VAT_Amount_LCY"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.VAT_Amount_LCY"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Remaining_Amount"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Remaining_Amount"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Remaining_Amt_LCY"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Remaining_Amt_LCY"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.CL.Salesperson_Code"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "CL.Salesperson_Code"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.documentNo"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "documentNo"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "BC_DetailedCustomerLedgerEntries.postingDate"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_DetailedCustomerLedgerEntries"
+                    }
+                  },
+                  "Property": "postingDate"
+                }
+              }
+            ],
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "222.81280744981353D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_EstimateHeader.Drawing Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88.39381109524605D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_EstimateHeader.RFQ Number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "196.30878220566754D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_EstimateHeader.Customer Name"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "BC_DetailedCustomerLedgerEntries.CL.Customer_Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "54D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_DetailedCustomerLedgerEntries.CL.Salesperson_Code"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "BC_DetailedCustomerLedgerEntries.CL.Document_No"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "158.5258685416888D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_DetailedCustomerLedgerEntries.CL.External_Document_No"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "53.07387922170033D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_DetailedCustomerLedgerEntries.currencyCode"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64.433492204948D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "BC_DetailedCustomerLedgerEntries"
+                          }
+                        },
+                        "Property": "documentType"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Payment'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "repeatRowHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "565ac8f485a35471a017",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "BC_Cust_LedgerEntries.Amount"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "84ca6a8735e4d459de8c",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "BC_Cust_LedgerEntries.Amount_LCY"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "b2dd553772b88e600e27",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "BC_Cust_LedgerEntries.Original_Amt_LCY"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "bc47e34abdd961e2d7a0",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "BC_Cust_LedgerEntries.VAT_Amount_LCY"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "95db68fc8300cd09cc51",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "BC_Cust_LedgerEntries.Vendor_Invoice_Amount"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "993fcc37220338cd08e3",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "currencyCode"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e7ac51c98b6ecbd40420",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Customer_Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2d7c6f5f4cdba35e0305",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Customer_No"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0945a7a114486c92bb4b",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "documentNo"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4c2f9d521d00e16c7270",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "documentType"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BC_DetailedCustomerLedgerEntries",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "b"
+                          }
+                        },
+                        "Property": "documentType"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Credit Memo'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Payment'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "67b4fa08c176ebc243bb",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Amount"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "489c2b7a8c091a9466db",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Amount_LCY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8a1baa90ab029e369e03",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Document_Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "49e06310787288069dae",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Document_No"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c2776f53908ebbb9b6dc",
+        "ordinal": 14,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "postingDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "99989b893e740022386c",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.External_Document_No"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1e45bfb4b021d7e56802",
+        "ordinal": 16,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Remaining_Amount"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4af537a96b487360d6e9",
+        "ordinal": 17,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.VAT_Amount"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "4c23f5bce2a451779c90",
+        "ordinal": 18,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Remaining_Amt_LCY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b0c08cc3a645028acd89",
+        "ordinal": 19,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Vendor_Invoice_Amount_LCY"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "11155e2d860b01dd6032",
+        "ordinal": 20,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Salesperson_Code"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f1e5fb1f6610976b558c",
+        "ordinal": 21,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BC_DetailedCustomerLedgerEntries"
+                  }
+                },
+                "Property": "amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cae98c76c512a160cc90",
+        "ordinal": 22,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.VAT_Amount"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "98accee18373b03c3688",
+        "ordinal": 23,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.VAT_Amount_LCY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "080465f2dac81930d0a2",
+        "ordinal": 24,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Vendor_Invoice_Amount"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5c20ce84102050d59759",
+        "ordinal": 25,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_DetailedCustomerLedgerEntries"
+              }
+            },
+            "Property": "CL.Vendor_Invoice_Amount_LCY"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

@@ -1,0 +1,467 @@
+table PBI_QuotationHeader
+	lineageTag: d3ada02e-f1f8-4288-8ca9-97f42500db3f
+
+	measure '#Value Created Quotation' =
+			
+			CALCULATE(SUm(PBI_QuotationHeader[Subtotal]))
+		lineageTag: 269f664f-07e4-48d0-b489-45f939b92007
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '#Value of Accepted Quotation' =
+			
+			CALCULATE(
+			    sum(PBI_QuotationHeader[Subtotal]),
+			    FILTER(PBI_QuotationHeader, PBI_QuotationHeader[Quotation State] = "Accepted")
+			)
+		lineageTag: 3fdcdaef-477f-47d5-98c0-00bbfcf3cded
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '#Accepted Quotation' =
+			
+			CALCULATE(
+			    COUNTROWS(DISTINCT(PBI_QuotationHeader[Quotation])),
+			    FILTER(PBI_QuotationHeader, PBI_QuotationHeader[Quotation State] = "Accepted")
+			)
+		formatString: 0
+		lineageTag: 02e2b6da-4d50-48be-b8ab-64156fa24e2e
+
+	measure '#Accepted Quotation %' = DIVIDE([#Accepted Quotation],[Total Quotation],0)
+		lineageTag: a1909770-c8bd-4801-a315-4bfe63874b20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '#Quotation Selected Filters' = ```
+			
+			VAR quotationFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_QuotationHeader[Quotation]), PBI_QuotationHeader[Quotation], ", "))
+			VAR quotationCount = COUNTROWS(DISTINCT(PBI_QuotationHeader[Quotation]))
+			VAR quotationAllCount = COUNTROWS(ALL(PBI_QuotationHeader[Quotation]))
+			
+			VAR customerNameFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_QuotationHeader[Customer Name]), PBI_QuotationHeader[Customer Name], ", "))
+			VAR customerNameCount = COUNTROWS(DISTINCT(PBI_QuotationHeader[Customer Name]))
+			VAR customerNameAllCount = COUNTROWS(ALL(PBI_QuotationHeader[Customer Name]))
+			
+			VAR ownerFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_QuotationHeader[Owner]), PBI_QuotationHeader[Owner], ", "))
+			VAR ownerCount = COUNTROWS(DISTINCT(PBI_QuotationHeader[Owner]))
+			VAR ownerAllCount = COUNTROWS(ALL(PBI_QuotationHeader[Owner]))
+			
+			VAR dateMin = MIN('Date'[Date])
+			VAR dateMax = MAX('Date'[Date])
+			VAR dateFilter = IF(
+			    dateMin = dateMax, 
+			    FORMAT(dateMin, "MM/dd/yyyy"), 
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('Date'[Date]))
+			VAR dateAllCount = COUNTROWS(ALL('Date'[Date]))
+			
+			RETURN
+			"Quotation: " & 
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_QuotationHeader[Quotation]), "All Selected",
+			    quotationCount > 10, "Filter selected more than 10 values",
+			    TRUE(), quotationFilter
+			) &
+			" | Customer Name: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_QuotationHeader[Customer Name]), "All Selected",
+			    customerNameCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerNameFilter
+			) &
+			" | Owner: " &
+			SWITCH(
+			    TRUE(),
+			    ownerCount = ownerAllCount, "All Selected",
+			    ownerCount > 3, "Filter selected more than 3 values",
+			    TRUE(), ownerFilter
+			) &
+			" | Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		lineageTag: 644a9463-f810-4409-8226-e66da5679eb2
+
+	measure Measure
+		lineageTag: 9f2e863e-8f84-4100-9890-870eb96570eb
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column ident
+		dataType: string
+		lineageTag: 0d1b8755-df7c-4eb6-9984-a2680f8ebd18
+		summarizeBy: none
+		sourceColumn: ident
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quotation
+		dataType: string
+		lineageTag: 66af3837-3649-4c32-87de-ca11d559be6a
+		summarizeBy: none
+		sourceColumn: Quotation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: eafb53bc-6b1e-4c15-93e5-5ec4265363c2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: ed4e62d0-0a74-4104-9bf1-cbf251d4d8f5
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Number'
+		dataType: string
+		lineageTag: c1b39535-990e-4f9e-8484-209d0428b8a2
+		summarizeBy: none
+		sourceColumn: Customer Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 4f365803-3cfa-4323-8fb9-efbd95c64bc0
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Create Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2f7591b7-51c7-4c51-a45a-5c0b88939653
+		summarizeBy: none
+		sourceColumn: Create Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 36b656bc-7c63-42a7-abf6-8a7e8b192779
+		summarizeBy: none
+		sourceColumn: Target Date
+
+		variation Variation
+			isDefault
+			relationship: 680c7aed-d674-42d7-8678-bfc767f8557c
+			defaultHierarchy: LocalDateTable_8316f2ae-fd4a-46c3-9a55-c4bc92ec70ca.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ab2a4f34-1173-4906-95b3-25a2cbce0998
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Accept Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 56462b05-0746-4f33-b6cb-a581e9d4fbbf
+		summarizeBy: none
+		sourceColumn: Accept Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QuoteTypeIdent
+		dataType: string
+		lineageTag: eba92837-f017-4b65-a6dd-2c5e5c5a9550
+		summarizeBy: none
+		sourceColumn: QuoteTypeIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 20867169-9c98-4479-bf2c-1ac8814db1f5
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadMethodIdent
+		dataType: string
+		lineageTag: 40723cd3-a01c-4391-87a8-231070aaf778
+		summarizeBy: none
+		sourceColumn: LeadMethodIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Method'
+		dataType: string
+		lineageTag: c4a5ff61-78d8-49c2-abbb-675fc7d30ef4
+		summarizeBy: none
+		sourceColumn: Lead Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quotation State'
+		dataType: string
+		lineageTag: 82173440-5496-40b2-b4aa-51cb8609570b
+		summarizeBy: none
+		sourceColumn: Quotation State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quotation Status'
+		dataType: string
+		lineageTag: 0c53473f-1e25-4b17-91f1-03b6db65536b
+		summarizeBy: none
+		sourceColumn: Quotation Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFQ Number'
+		dataType: string
+		lineageTag: ab7f0356-f7e7-4b32-833f-ac6622f8c2df
+		summarizeBy: none
+		sourceColumn: RFQ Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: e19daa49-8a59-44c8-b7c2-0339af5f2bbe
+		summarizeBy: sum
+		sourceColumn: Lead Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Description'
+		dataType: string
+		lineageTag: 3753af8c-9000-4ad9-932c-ce66f934cc21
+		summarizeBy: none
+		sourceColumn: Lead Time Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Send Via'
+		dataType: string
+		lineageTag: 28cca6f7-53f8-4418-ac22-a10c1d429cad
+		summarizeBy: none
+		sourceColumn: Send Via
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Send Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b17e05ac-f419-4665-960d-13487f202911
+		summarizeBy: none
+		sourceColumn: Send Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Send By'
+		dataType: string
+		lineageTag: 6c2d9a8f-75e0-4806-bf9b-6fa264f2311f
+		summarizeBy: none
+		sourceColumn: Send By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Send To'
+		dataType: string
+		lineageTag: 6d3ac5de-75be-4e03-8437-802abe5fe4fb
+		summarizeBy: none
+		sourceColumn: Send To
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocOwnerIdent
+		dataType: string
+		lineageTag: a78c1a79-8d8a-459d-8172-4b2c50ca31b9
+		summarizeBy: none
+		sourceColumn: DocOwnerIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 5108021c-7556-43a5-8b60-f2a827ca39ce
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency ID'
+		dataType: string
+		lineageTag: 3c5846c3-6a26-4ea3-93c0-0afbcf2068c3
+		summarizeBy: none
+		sourceColumn: Currency ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: int64
+		formatString: 0
+		lineageTag: 09d5743c-c166-488e-aac8-9a791b7b5718
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subtotal
+		dataType: double
+		lineageTag: f7434529-41bc-41ad-ae6d-3570e20e3712
+		summarizeBy: sum
+		sourceColumn: Subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount Rate'
+		dataType: int64
+		formatString: 0
+		lineageTag: 382f225a-7ce7-4175-851f-e2d8f140afb6
+		summarizeBy: sum
+		sourceColumn: Discount Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Amount'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d0be04a-7999-424a-974a-50d97fd0d987
+		summarizeBy: sum
+		sourceColumn: Discount Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Tax Amount'
+		dataType: int64
+		formatString: 0
+		lineageTag: 052fe852-50db-4876-b5ec-9767577502fe
+		summarizeBy: sum
+		sourceColumn: Total Tax Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Amount'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a5b28280-d6b9-4b0e-ba75-81647487af46
+		summarizeBy: sum
+		sourceColumn: Total Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Base Currency Total Amount'
+		dataType: double
+		lineageTag: 4b46f461-27ca-4442-a661-64b6060bc1c2
+		summarizeBy: sum
+		sourceColumn: Base Currency Total Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is Printed?'
+		dataType: string
+		lineageTag: 658f7fac-0fa8-4436-9f29-ad668b32a346
+		summarizeBy: none
+		sourceColumn: Is Printed?
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjIdent
+		dataType: string
+		lineageTag: ae57364c-2c56-4e5c-92d3-5a0bf333eec0
+		summarizeBy: none
+		sourceColumn: ProjIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 424469b8-e348-415d-b7ca-bc8d60bef11e
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping City'
+		dataType: string
+		lineageTag: 95560c4f-5814-4a0f-b3c1-afe0f5252ed5
+		summarizeBy: none
+		sourceColumn: Shipping City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping State'
+		dataType: string
+		lineageTag: 8d2ff23a-45d3-446c-bda0-7d806b296287
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Shipping State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping ZIP'
+		dataType: string
+		lineageTag: d4e50e94-f3c9-4773-a660-64adfe56804e
+		summarizeBy: none
+		sourceColumn: Shipping ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Country'
+		dataType: string
+		lineageTag: 67ee5b84-13dc-4c21-8a20-6a72d9f79c27
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Shipping Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_QuotationHeader = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_QuotationHeader = Source{[Schema="dbo",Item="PBI_QuotationHeader"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_PBI_QuotationHeader,{{"Create Date", type date}, {"Target Date", type date}, {"Expiry Date", type date}, {"Accept Date", type date}, {"Send Date", type date}}),
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Changed Type", {{"Create Date", type text}, {"Target Date", type text}, {"Expiry Date", type text}, {"Accept Date", type text}, {"Lead Time", type text}, {"Send Date", type text}, {"Exchange Rate", type text}, {"Subtotal", type text}, {"Discount Rate", type text}, {"Discount Amount", type text}, {"Total Tax Amount", type text}, {"Total Amount", type text}, {"Base Currency Total Amount", type text}}, "en-US"),{{"ident", Text.Trim, type text}, {"Quotation", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"Comment", Text.Trim, type text}, {"Customer Number", Text.Trim, type text}, {"Customer Name", Text.Trim, type text}, {"Create Date", Text.Trim, type text}, {"Target Date", Text.Trim, type text}, {"Expiry Date", Text.Trim, type text}, {"Accept Date", Text.Trim, type text}, {"QuoteTypeIdent", Text.Trim, type text}, {"Type", Text.Trim, type text}, {"LeadMethodIdent", Text.Trim, type text}, {"Lead Method", Text.Trim, type text}, {"Quotation State", Text.Trim, type text}, {"Quotation Status", Text.Trim, type text}, {"RFQ Number", Text.Trim, type text}, {"Lead Time", Text.Trim, type text}, {"Lead Time Description", Text.Trim, type text}, {"Send Via", Text.Trim, type text}, {"Send Date", Text.Trim, type text}, {"Send By", Text.Trim, type text}, {"Send To", Text.Trim, type text}, {"DocOwnerIdent", Text.Trim, type text}, {"Owner", Text.Trim, type text}, {"Currency ID", Text.Trim, type text}, {"Exchange Rate", Text.Trim, type text}, {"Subtotal", Text.Trim, type text}, {"Discount Rate", Text.Trim, type text}, {"Discount Amount", Text.Trim, type text}, {"Total Tax Amount", Text.Trim, type text}, {"Total Amount", Text.Trim, type text}, {"Base Currency Total Amount", Text.Trim, type text}, {"Is Printed?", Text.Trim, type text}, {"ProjIdent", Text.Trim, type text}, {"Project", Text.Trim, type text}, {"Shipping City", Text.Trim, type text}, {"Shipping State", Text.Trim, type text}, {"Shipping ZIP", Text.Trim, type text}, {"Shipping Country", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"ident", Text.Clean, type text}, {"Quotation", Text.Clean, type text}, {"Description", Text.Clean, type text}, {"Comment", Text.Clean, type text}, {"Customer Number", Text.Clean, type text}, {"Customer Name", Text.Clean, type text}, {"Create Date", Text.Clean, type text}, {"Target Date", Text.Clean, type text}, {"Expiry Date", Text.Clean, type text}, {"Accept Date", Text.Clean, type text}, {"QuoteTypeIdent", Text.Clean, type text}, {"Type", Text.Clean, type text}, {"LeadMethodIdent", Text.Clean, type text}, {"Lead Method", Text.Clean, type text}, {"Quotation State", Text.Clean, type text}, {"Quotation Status", Text.Clean, type text}, {"RFQ Number", Text.Clean, type text}, {"Lead Time", Text.Clean, type text}, {"Lead Time Description", Text.Clean, type text}, {"Send Via", Text.Clean, type text}, {"Send Date", Text.Clean, type text}, {"Send By", Text.Clean, type text}, {"Send To", Text.Clean, type text}, {"DocOwnerIdent", Text.Clean, type text}, {"Owner", Text.Clean, type text}, {"Currency ID", Text.Clean, type text}, {"Exchange Rate", Text.Clean, type text}, {"Subtotal", Text.Clean, type text}, {"Discount Rate", Text.Clean, type text}, {"Discount Amount", Text.Clean, type text}, {"Total Tax Amount", Text.Clean, type text}, {"Total Amount", Text.Clean, type text}, {"Base Currency Total Amount", Text.Clean, type text}, {"Is Printed?", Text.Clean, type text}, {"ProjIdent", Text.Clean, type text}, {"Project", Text.Clean, type text}, {"Shipping City", Text.Clean, type text}, {"Shipping State", Text.Clean, type text}, {"Shipping ZIP", Text.Clean, type text}, {"Shipping Country", Text.Clean, type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Cleaned Text",{{"ident", type text}, {"Quotation", type text}, {"Description", type text}, {"Comment", type text}, {"Customer Number", type text}, {"Customer Name", type text}, {"Create Date", type date}, {"Target Date", type date}, {"Expiry Date", type date}, {"Accept Date", type date}, {"QuoteTypeIdent", type text}, {"Type", type text}, {"LeadMethodIdent", type text}, {"Lead Method", type text}, {"Quotation State", type text}, {"Quotation Status", type text}, {"RFQ Number", type text}, {"Lead Time", Int64.Type}, {"Lead Time Description", type text}, {"Send Via", type text}, {"Send Date", type date}, {"Send By", type text}, {"Send To", type text}, {"DocOwnerIdent", type text}, {"Owner", type text}, {"Currency ID", type text}, {"Exchange Rate", Int64.Type}, {"Subtotal", type number}, {"Discount Rate", Int64.Type}, {"Discount Amount", Int64.Type}, {"Total Tax Amount", Int64.Type}, {"Total Amount", type number}, {"Base Currency Total Amount", type number}, {"Is Printed?", type text}, {"ProjIdent", type text}, {"Project", type text}, {"Shipping City", type text}, {"Shipping State", type text}, {"Shipping ZIP", type text}, {"Shipping Country", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

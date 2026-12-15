@@ -1,0 +1,495 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c161d3a1e8e5067a1e88",
+  "position": {
+    "x": 56.338028169014088,
+    "y": 386.47887323943667,
+    "z": 17000,
+    "height": 301.97183098591552,
+    "width": 1200,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.orderDate"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.orderDate",
+              "nativeQueryRef": "SO Date",
+              "displayName": "SO Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Document_No"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Document_No",
+              "nativeQueryRef": "SO Number",
+              "displayName": "SO Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Part_#"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Part_#",
+              "nativeQueryRef": "Part No",
+              "displayName": "Part No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.externalDocumentNumber"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.externalDocumentNumber",
+              "nativeQueryRef": "External Number",
+              "displayName": "External Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Description"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Description",
+              "nativeQueryRef": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Location_Code"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Location_Code",
+              "nativeQueryRef": "Location",
+              "displayName": "Location"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "The Measures"
+                    }
+                  },
+                  "Property": "Late Order"
+                }
+              },
+              "queryRef": "The Measures.Late Order",
+              "nativeQueryRef": "Late Order"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Quantity"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Quantity)",
+              "nativeQueryRef": "Qty",
+              "displayName": "Qty"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Qty_to_Ship"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Qty_to_Ship)",
+              "nativeQueryRef": " Qty to Ship",
+              "displayName": " Qty to Ship"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Quantity_Shipped"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Quantity_Shipped)",
+              "nativeQueryRef": "Qty Shipped",
+              "displayName": "Qty Shipped"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "The Measures"
+                    }
+                  },
+                  "Property": "Remaining Qty"
+                }
+              },
+              "queryRef": "The Measures.Remaining Qty",
+              "nativeQueryRef": "Remaining Qty"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Unit_Price"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Unit_Price)",
+              "nativeQueryRef": "Unit Price",
+              "displayName": "Unit Price"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Open Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Open Amount)",
+              "nativeQueryRef": "Open Amount",
+              "displayName": "Open Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Planned Shipment Date"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Planned_Shipment_Date",
+              "nativeQueryRef": "Planned Shipment Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Total Line Amount"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Total Line Amount",
+              "nativeQueryRef": "Total Line Amount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Total Shipped Amount"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Total Shipped Amount",
+              "nativeQueryRef": "Total Shipped Amount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "totalShippedAmount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.totalShippedAmount)",
+              "nativeQueryRef": "Sum of totalShippedAmount"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "BC_SalesOrderLineQuery"
+                      }
+                    },
+                    "Property": "totalShippedAmount"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Sum(BC_SalesOrderLineQuery.Qty_to_Ship)"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "341.7378832743642D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_SalesOrderLineQuery.Description"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales Orders Details'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

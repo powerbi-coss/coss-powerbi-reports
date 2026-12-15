@@ -1,0 +1,536 @@
+table PBI_ScheduleDetail
+	lineageTag: ee3b1f57-cadb-4734-856f-10ffb9c778cb
+
+	column EnterDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7d53b788-c2ac-4fbd-95ef-c349160b8980
+		summarizeBy: none
+		sourceColumn: EnterDate
+
+		variation Variation
+			isDefault
+			relationship: 65a987ca-eeb7-44f3-b394-a6e01ac3587c
+			defaultHierarchy: LocalDateTable_72fd72d7-182b-472e-bc24-86d12076f8fc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column COSSCustomerName
+		dataType: string
+		lineageTag: feb3c1d4-2bc8-45ee-a9f1-27aa86ebafc2
+		summarizeBy: none
+		sourceColumn: COSSCustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrderNum
+		dataType: string
+		lineageTag: f1813443-1b6e-4aa4-9a97-0e6191f6aa8d
+		summarizeBy: none
+		sourceColumn: WorkOrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvItemIdNumber
+		dataType: string
+		lineageTag: 5dc65ddb-06f5-4810-9507-84189cd1c629
+		summarizeBy: none
+		sourceColumn: InvItemIdNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvItemPartNumber
+		dataType: string
+		lineageTag: 35b58250-40ee-4cbd-9828-f8c88437a621
+		summarizeBy: none
+		sourceColumn: InvItemPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperationUsrDfnId
+		dataType: string
+		lineageTag: da1cd797-1216-421a-a78d-3c381ad0bcff
+		summarizeBy: none
+		sourceColumn: OperationUsrDfnId
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanWorkcenterUsrDfnId
+		dataType: string
+		lineageTag: 35088ab0-41b2-495f-a7cf-03253a423ccd
+		summarizeBy: none
+		sourceColumn: PlanWorkcenterUsrDfnId
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkcenterUsrDfnId
+		dataType: string
+		lineageTag: 3f873279-5a63-4250-803f-f9ca0e6e2bd6
+		summarizeBy: none
+		sourceColumn: WorkcenterUsrDfnId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReqTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 82d23959-bbbb-4a98-ae18-95e5635fc849
+		summarizeBy: sum
+		sourceColumn: ReqTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReqTimeHours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5cf3facc-c561-4ca1-b7f0-0f3219b541ca
+		summarizeBy: sum
+		sourceColumn: ReqTimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanStartTime
+		dataType: dateTime
+		formatString: m/d/yy
+		lineageTag: 071f4405-9604-4828-befb-1b2078f72116
+		summarizeBy: none
+		sourceColumn: PlanStartTime
+
+		variation Variation
+			isDefault
+			relationship: a6b9c9d2-d1f1-4443-8d85-4b8938ddd40d
+			defaultHierarchy: LocalDateTable_49d1f40c-30af-4f34-8e58-944e213c8d9f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column PlanEndTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8fd167f-15be-432e-81b0-929b61e203d4
+		summarizeBy: none
+		sourceColumn: PlanEndTime
+
+		variation Variation
+			isDefault
+			relationship: 39afd633-fdb7-4193-95ae-c0ea54ca4352
+			defaultHierarchy: LocalDateTable_b57d0dd2-8a00-4da6-8eae-b85b0c04b11c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanSchFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 359a8524-5c06-4e2d-a6f5-e55b47a92cc8
+		summarizeBy: none
+		sourceColumn: PlanSchFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanSchReqFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8f055928-d566-4ba1-95fc-2623a8418f89
+		summarizeBy: none
+		sourceColumn: PlanSchReqFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2637c098-6bd5-4ace-9af2-83370a79ace6
+		summarizeBy: sum
+		sourceColumn: SchTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchTimeHours
+		dataType: double
+		lineageTag: bbad826e-9d71-4eb4-a2ed-2e95d12022c2
+		summarizeBy: sum
+		sourceColumn: SchTimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DrawNumber
+		dataType: string
+		lineageTag: 9eedd845-7c84-4f30-a0d3-0b68768f734a
+		summarizeBy: none
+		sourceColumn: DrawNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrawName
+		dataType: string
+		lineageTag: 92d6e3bf-66b4-409b-be56-c644d9132234
+		summarizeBy: none
+		sourceColumn: DrawName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrderStatus
+		dataType: string
+		lineageTag: 59a67ef2-394b-4d25-83be-34d2ff51e3da
+		summarizeBy: none
+		sourceColumn: WorkOrderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrderState
+		dataType: string
+		lineageTag: 7dde5129-991e-4014-a04d-7279c935ef30
+		summarizeBy: none
+		sourceColumn: WorkOrderState
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdNum
+		dataType: string
+		lineageTag: 46574209-ed35-4ad7-9b12-3a7eacb8e0a3
+		summarizeBy: none
+		sourceColumn: SaleOrdNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdLineNum
+		dataType: int64
+		formatString: 0
+		lineageTag: d06247c7-ce3e-401e-8953-2476ef13a9d8
+		summarizeBy: sum
+		sourceColumn: SaleOrdLineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjNumber
+		dataType: string
+		lineageTag: bc8ac018-e7dd-4a63-a82e-b7db213cd14b
+		summarizeBy: none
+		sourceColumn: ProjNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column UOMId
+		dataType: string
+		lineageTag: 36b3dceb-1b9a-4e11-b554-ee833c171fea
+		summarizeBy: none
+		sourceColumn: UOMId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revision
+		dataType: string
+		lineageTag: ff3053c4-78d9-49d1-a635-758f121db586
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustPoNum
+		dataType: string
+		lineageTag: 446fc046-e907-41b0-96c4-c36dcded63ba
+		summarizeBy: none
+		sourceColumn: CustPoNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartNumber
+		dataType: string
+		lineageTag: 0f4a1403-6f3d-4824-85f8-97de4b654271
+		summarizeBy: none
+		sourceColumn: PartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartTypeName
+		dataType: string
+		lineageTag: 3148a5c6-cc69-4f38-add1-4fbfdc671e48
+		summarizeBy: none
+		sourceColumn: PartTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdQtyBaseUom
+		dataType: int64
+		formatString: 0
+		lineageTag: 672f7507-468b-4152-a239-d685e0579e8a
+		summarizeBy: sum
+		sourceColumn: OrdQtyBaseUom
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchPriorityNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 097680ed-3ca4-435a-ba94-8ae2678ce184
+		summarizeBy: sum
+		sourceColumn: SchPriorityNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvMfgBin
+		dataType: string
+		lineageTag: a3a22c0b-b7a0-493c-b961-3a82796760c9
+		summarizeBy: none
+		sourceColumn: InvMfgBin
+
+		annotation SummarizationSetBy = Automatic
+
+	column DisplayLineNumber
+		dataType: string
+		lineageTag: 877ac48a-8584-4d15-b9c4-0643d4b17b69
+		summarizeBy: none
+		sourceColumn: DisplayLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0cd5d834-0087-4b44-b21e-a989586e8bc4
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		variation Variation
+			isDefault
+			relationship: 717f4025-fc18-4f06-a0bc-56bf18d9a336
+			defaultHierarchy: LocalDateTable_cf45fb0d-2ef1-498b-a60e-fd0c1b2323a9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OrderPlanStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 83ccf2f0-5161-4fd0-abe0-fce0a502a5db
+		summarizeBy: none
+		sourceColumn: OrderPlanStartDate
+
+		variation Variation
+			isDefault
+			relationship: 618f2c9b-c203-4353-ae54-f7367a0ac25f
+			defaultHierarchy: LocalDateTable_c4994d42-4070-45cd-bd66-af7e497548bd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LineItemType
+		dataType: string
+		lineageTag: e72544ba-e96f-47fa-a0c0-c465c00d5a18
+		summarizeBy: none
+		sourceColumn: LineItemType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReqQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: f1dc478e-5800-4fc4-a394-76967467c6a1
+		summarizeBy: sum
+		sourceColumn: ReqQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllocQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 364f71ee-a696-4603-90ab-73182e305e29
+		summarizeBy: sum
+		sourceColumn: AllocQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComplQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 70717b59-d875-49b6-965a-a391f666c4ba
+		summarizeBy: sum
+		sourceColumn: ComplQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 645ace6d-1b0d-4ea8-b3df-70e068932196
+		summarizeBy: sum
+		sourceColumn: OrdQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineDescription
+		dataType: string
+		lineageTag: 1fd7e1e7-f3d2-4f30-9ed8-eb505361b35c
+		summarizeBy: none
+		sourceColumn: LineDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineComment
+		dataType: string
+		lineageTag: 62229b80-6332-4b98-9f9a-34cb038e7042
+		summarizeBy: none
+		sourceColumn: LineComment
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchResult
+		dataType: string
+		lineageTag: 33968592-8892-4dce-b3e5-e47be57b0bb6
+		summarizeBy: none
+		sourceColumn: SchResult
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPCompletedDate
+		dataType: string
+		lineageTag: b53db978-9df7-4f8e-9fed-27f9a04245f0
+		summarizeBy: none
+		sourceColumn: OPCompletedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPCompletedQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dda98b8-c59a-4688-a27e-277f825bd8e8
+		summarizeBy: sum
+		sourceColumn: OPCompletedQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Scheduled End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3928cd4-6dbe-455a-9399-96dc62b2fa22
+		summarizeBy: none
+		sourceColumn: WO Scheduled End Date
+
+		variation Variation
+			isDefault
+			relationship: f9ca682a-8646-4792-83ea-ef7069a81104
+			defaultHierarchy: LocalDateTable_a98cc70a-946a-4374-b943-7681216ba403.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Item/Operation
+		dataType: string
+		lineageTag: 97a34e00-8b6b-4cc4-8f61-f0f2b41ceb39
+		summarizeBy: none
+		sourceColumn: Item/Operation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Comment'
+		dataType: string
+		lineageTag: c93492c4-f896-44fb-a043-00994b55b296
+		summarizeBy: none
+		sourceColumn: WO Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additional WorkCenter'
+		dataType: string
+		lineageTag: f4169c6e-61fb-4e07-9727-8a5d0643a0aa
+		summarizeBy: none
+		sourceColumn: Additional WorkCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Difference'
+		dataType: int64
+		formatString: 0
+		lineageTag: a007d3fd-cbee-41b1-84e4-ef5b6938c96a
+		summarizeBy: sum
+		sourceColumn: Schedule Difference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c2e2198-2212-49e4-b89b-81cd0624b365
+		summarizeBy: sum
+		sourceColumn: Start Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchStartDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 021aea20-25dc-49e6-a792-6d716edc12a0
+		summarizeBy: none
+		sourceColumn: SchStartDate
+
+		variation Variation
+			isDefault
+			relationship: 313dfa71-fd68-4370-a5af-10c6f6f57a17
+			defaultHierarchy: LocalDateTable_9230de37-5d39-4273-99d6-1dc63becfe62.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchEndDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1f802216-db47-4f99-8e84-301b85d6003c
+		summarizeBy: none
+		sourceColumn: SchEndDate
+
+		variation Variation
+			isDefault
+			relationship: 1ea86ec7-130b-42aa-aa5e-3581da5410a4
+			defaultHierarchy: LocalDateTable_6c6ee39d-c1f9-4ebd-b4d8-c4b7fb4b4e7f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WC Class'
+		dataType: string
+		lineageTag: c0cf4d13-e4b6-466f-bf31-37ddf2ae65a9
+		summarizeBy: none
+		sourceColumn: WC Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phantom
+		dataType: string
+		lineageTag: e4cf6d76-1a7b-4cbc-807c-e2c125804b75
+		summarizeBy: none
+		sourceColumn: Phantom
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_ScheduleDetail = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_ScheduleDetail = Source{[Schema="dbo",Item="PBI_ScheduleDetail"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(dbo_PBI_ScheduleDetail, {{"EnterDate", type text}, {"ReqTimeMinutes", type text}, {"ReqTimeHours", type text}, {"PlanStartTime", type text}, {"PlanEndTime", type text}, {"PlanSchFlag", type text}, {"PlanSchReqFlag", type text}, {"SchTimeMinutes", type text}, {"SchTimeHours", type text}, {"SchStartTime", type text}, {"SchEndTime", type text}, {"SchStartDate", type text}, {"SchEndDate", type text}, {"OrdQtyBaseUom", type text}, {"SchPriorityNum", type text}, {"DisplayLineNumber", type text}, {"DueDate", type text}, {"OrderPlanStartDate", type text}, {"ReqQty", type text}, {"AllocQty", type text}, {"ComplQty", type text}, {"OrdQty", type text}, {"OPCompletedDate", type text}, {"OPCompletedQty", type text}, {"WO Scheduled End Date", type text}, {"Schedule Difference", type text}, {"Start Week", type text}}, "en-US"),{{"EnterDate", Text.Trim, type text}, {"COSSCustomerName", Text.Trim, type text}, {"WorkOrderNum", Text.Trim, type text}, {"InvItemIdNumber", Text.Trim, type text}, {"InvItemPartNumber", Text.Trim, type text}, {"OperationUsrDfnId", Text.Trim, type text}, {"PlanWorkcenterUsrDfnId", Text.Trim, type text}, {"WorkcenterUsrDfnId", Text.Trim, type text}, {"ReqTimeMinutes", Text.Trim, type text}, {"ReqTimeHours", Text.Trim, type text}, {"PlanStartTime", Text.Trim, type text}, {"PlanEndTime", Text.Trim, type text}, {"PlanSchFlag", Text.Trim, type text}, {"PlanSchReqFlag", Text.Trim, type text}, {"SchTimeMinutes", Text.Trim, type text}, {"SchTimeHours", Text.Trim, type text}, {"SchStartTime", Text.Trim, type text}, {"SchEndTime", Text.Trim, type text}, {"SchStartDate", Text.Trim, type text}, {"SchEndDate", Text.Trim, type text}, {"DrawNumber", Text.Trim, type text}, {"DrawName", Text.Trim, type text}, {"WorkOrderStatus", Text.Trim, type text}, {"WorkOrderState", Text.Trim, type text}, {"SaleOrdNum", Text.Trim, type text}, {"SaleOrdLineNum", Text.Trim, type text}, {"ProjNumber", Text.Trim, type text}, {"UOMId", Text.Trim, type text}, {"Revision", Text.Trim, type text}, {"CustPoNum", Text.Trim, type text}, {"PartNumber", Text.Trim, type text}, {"PartTypeName", Text.Trim, type text}, {"OrdQtyBaseUom", Text.Trim, type text}, {"SchPriorityNum", Text.Trim, type text}, {"InvMfgBin", Text.Trim, type text}, {"DisplayLineNumber", Text.Trim, type text}, {"DueDate", Text.Trim, type text}, {"OrderPlanStartDate", Text.Trim, type text}, {"LineItemType", Text.Trim, type text}, {"ReqQty", Text.Trim, type text}, {"AllocQty", Text.Trim, type text}, {"ComplQty", Text.Trim, type text}, {"OrdQty", Text.Trim, type text}, {"LineDescription", Text.Trim, type text}, {"LineComment", Text.Trim, type text}, {"SchResult", Text.Trim, type text}, {"OPCompletedDate", Text.Trim, type text}, {"OPCompletedQty", Text.Trim, type text}, {"WO Scheduled End Date", Text.Trim, type text}, {"Item/Operation", Text.Trim, type text}, {"WO Comment", Text.Trim, type text}, {"Additional WorkCenter", Text.Trim, type text}, {"Schedule Difference", Text.Trim, type text}, {"Start Week", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"EnterDate", Text.Clean, type text}, {"COSSCustomerName", Text.Clean, type text}, {"WorkOrderNum", Text.Clean, type text}, {"InvItemIdNumber", Text.Clean, type text}, {"InvItemPartNumber", Text.Clean, type text}, {"OperationUsrDfnId", Text.Clean, type text}, {"PlanWorkcenterUsrDfnId", Text.Clean, type text}, {"WorkcenterUsrDfnId", Text.Clean, type text}, {"ReqTimeMinutes", Text.Clean, type text}, {"ReqTimeHours", Text.Clean, type text}, {"PlanStartTime", Text.Clean, type text}, {"PlanEndTime", Text.Clean, type text}, {"PlanSchFlag", Text.Clean, type text}, {"PlanSchReqFlag", Text.Clean, type text}, {"SchTimeMinutes", Text.Clean, type text}, {"SchTimeHours", Text.Clean, type text}, {"SchStartTime", Text.Clean, type text}, {"SchEndTime", Text.Clean, type text}, {"SchStartDate", Text.Clean, type text}, {"SchEndDate", Text.Clean, type text}, {"DrawNumber", Text.Clean, type text}, {"DrawName", Text.Clean, type text}, {"WorkOrderStatus", Text.Clean, type text}, {"WorkOrderState", Text.Clean, type text}, {"SaleOrdNum", Text.Clean, type text}, {"SaleOrdLineNum", Text.Clean, type text}, {"ProjNumber", Text.Clean, type text}, {"UOMId", Text.Clean, type text}, {"Revision", Text.Clean, type text}, {"CustPoNum", Text.Clean, type text}, {"PartNumber", Text.Clean, type text}, {"PartTypeName", Text.Clean, type text}, {"OrdQtyBaseUom", Text.Clean, type text}, {"SchPriorityNum", Text.Clean, type text}, {"InvMfgBin", Text.Clean, type text}, {"DisplayLineNumber", Text.Clean, type text}, {"DueDate", Text.Clean, type text}, {"OrderPlanStartDate", Text.Clean, type text}, {"LineItemType", Text.Clean, type text}, {"ReqQty", Text.Clean, type text}, {"AllocQty", Text.Clean, type text}, {"ComplQty", Text.Clean, type text}, {"OrdQty", Text.Clean, type text}, {"LineDescription", Text.Clean, type text}, {"LineComment", Text.Clean, type text}, {"SchResult", Text.Clean, type text}, {"OPCompletedDate", Text.Clean, type text}, {"OPCompletedQty", Text.Clean, type text}, {"WO Scheduled End Date", Text.Clean, type text}, {"Item/Operation", Text.Clean, type text}, {"WO Comment", Text.Clean, type text}, {"Additional WorkCenter", Text.Clean, type text}, {"Schedule Difference", Text.Clean, type text}, {"Start Week", Text.Clean, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Cleaned Text",{{"EnterDate", type datetime}, {"COSSCustomerName", type text}, {"WorkOrderNum", type text}, {"InvItemIdNumber", type text}, {"InvItemPartNumber", type text}, {"OperationUsrDfnId", type text}, {"PlanWorkcenterUsrDfnId", type text}, {"WorkcenterUsrDfnId", type text}, {"ReqTimeMinutes", Int64.Type}, {"ReqTimeHours", type number}, {"PlanStartTime", type text}, {"PlanEndTime", type text}, {"PlanSchFlag", type logical}, {"PlanSchReqFlag", type logical}, {"SchTimeMinutes", Int64.Type}, {"SchTimeHours", type number}, {"SchStartTime", type time}, {"SchEndTime", type time}, {"SchStartDate", type date}, {"SchEndDate", type date}, {"DrawNumber", type text}, {"DrawName", type text}, {"WorkOrderStatus", type text}, {"WorkOrderState", type text}, {"SaleOrdNum", type text}, {"SaleOrdLineNum", Int64.Type}, {"ProjNumber", type text}, {"UOMId", type text}, {"Revision", type text}, {"CustPoNum", type text}, {"PartNumber", type text}, {"PartTypeName", type text}, {"OrdQtyBaseUom", Int64.Type}, {"SchPriorityNum", Int64.Type}, {"InvMfgBin", type text}, {"DisplayLineNumber", type text}, {"DueDate", type datetime}, {"OrderPlanStartDate", type datetime}, {"LineItemType", type text}, {"ReqQty", Int64.Type}, {"AllocQty", Int64.Type}, {"ComplQty", Int64.Type}, {"OrdQty", Int64.Type}, {"LineDescription", type text}, {"LineComment", type text}, {"SchResult", type text}, {"OPCompletedDate", type text}, {"OPCompletedQty", Int64.Type}, {"WO Scheduled End Date", type datetime}, {"Item/Operation", type text}, {"WO Comment", type text}, {"Additional WorkCenter", type text}, {"Schedule Difference", Int64.Type}, {"Start Week", Int64.Type}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"EnterDate", type datetime}}, "en-US"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"EnterDate", type date}, {"PlanStartTime", type datetime}, {"PlanEndTime", type datetime}, {"DueDate", type date}, {"OrderPlanStartDate", type date}, {"WO Scheduled End Date", type date}}),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Changed Type1", {{"SchStartDate", type text}, {"SchStartTime", type text}}, "en-US"),{"SchStartDate", "SchStartTime"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Merged"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Merged Columns",{{"Merged", type datetime}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"Merged", "SchStartDate"}}),
+				    #"Merged Columns1" = Table.CombineColumns(Table.TransformColumnTypes(#"Renamed Columns", {{"SchEndDate", type text}, {"SchEndTime", type text}}, "en-US"),{"SchEndDate", "SchEndTime"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"SchEndDate.1"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Merged Columns1",{{"SchEndDate.1", type datetime}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type3",{{"SchEndDate.1", "SchEndDate"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns1",{{"WorkOrderStatus", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

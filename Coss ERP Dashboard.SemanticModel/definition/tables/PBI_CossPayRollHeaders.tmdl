@@ -1,0 +1,67 @@
+table PBI_CossPayRollHeaders
+	lineageTag: e9595f2f-a234-4832-8e4e-2a016c08d218
+
+	column EmployeeNum
+		dataType: string
+		lineageTag: 309dc7c8-43fd-416b-bcd9-bb0bac51df2d
+		summarizeBy: none
+		sourceColumn: EmployeeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: dc6abdeb-3f60-488a-b245-f8b5ebd79e5c
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessDay
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4f6682df-befa-4f72-a365-fcdb72464179
+		summarizeBy: none
+		sourceColumn: BusinessDay
+
+		variation Variation
+			isDefault
+			relationship: f9b7c2bf-0f76-4b79-9653-75bef8f04518
+			defaultHierarchy: LocalDateTable_404d0ddc-4a6e-4d5a-9179-95cb2f9f81f9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Payroll ID'
+		dataType: string
+		lineageTag: 4fed9f5c-88ed-4fbd-a8d5-5f598cbf6a98
+		summarizeBy: none
+		sourceColumn: Payroll ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_CossPayRollHeaders = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_BOMDetail = Source{[Schema="dbo",Item="PBI_CossPayroll"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_BOMDetail,{{"FirstName", Text.Trim, type text}, {"LastName", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"FirstName", Text.Clean, type text}, {"LastName", Text.Clean, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Cleaned Text",{{"BusinessDay", type date}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 1, 1, Int64.Type),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Added Index", "BusinessDay", "BusinessDay - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "EmployeeNum", "EmployeeNum - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Duplicated Column1", {{"BusinessDay - Copy", type text}}, "en-US"),{"EmployeeNum - Copy", "BusinessDay - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Payroll ID"),
+				    #"Merged Columns1" = Table.CombineColumns(#"Merged Columns",{"FirstName", "LastName"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Full Name"),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Merged Columns1",{"EmployeeNum", "Full Name", "BusinessDay","Payroll ID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

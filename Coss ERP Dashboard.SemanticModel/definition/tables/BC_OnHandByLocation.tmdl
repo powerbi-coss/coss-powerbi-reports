@@ -1,0 +1,112 @@
+table BC_OnHandByLocation
+	lineageTag: 2c4750c8-a482-4387-841b-2efbb729c62a
+
+	column itemNo
+		dataType: string
+		lineageTag: d09069ec-80e6-43ab-ad4b-76478c24e215
+		summarizeBy: none
+		sourceColumn: itemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column variantCode
+		dataType: string
+		lineageTag: 06b178e2-28a5-4ba8-a86b-c10aac77523b
+		summarizeBy: none
+		sourceColumn: variantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column locationCode
+		dataType: string
+		lineageTag: 32f9e193-292d-4967-bd14-fca9ee7cda3b
+		summarizeBy: none
+		sourceColumn: locationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantityBase
+		dataType: double
+		lineageTag: 8cc8628e-af40-45bd-b2da-7053576d8381
+		summarizeBy: sum
+		sourceColumn: quantityBase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column partNo
+		dataType: string
+		lineageTag: ef012702-c764-4932-91d3-97673a40716b
+		summarizeBy: none
+		sourceColumn: partNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: bf767bf2-759c-42f3-892b-32831782d8ee
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemCategory
+		dataType: string
+		lineageTag: 4a654734-cb24-4244-b633-3a82598791e5
+		summarizeBy: none
+		sourceColumn: itemCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitCost
+		dataType: double
+		lineageTag: 56358ce6-f5ee-4ef6-a5c2-fc5d2a78ba38
+		summarizeBy: sum
+		sourceColumn: unitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commonItemNo
+		dataType: string
+		lineageTag: b9ded948-9a37-4c87-969a-f49e901a0589
+		summarizeBy: none
+		sourceColumn: commonItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelfNo
+		dataType: string
+		lineageTag: 33aafc34-3403-4040-a61b-361294fb4c07
+		summarizeBy: none
+		sourceColumn: shelfNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETag
+		dataType: string
+		lineageTag: 7db22fe8-caf9-4140-9a9a-84f312205e28
+		summarizeBy: none
+		sourceColumn: ETag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_OnHandByLocation = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="cossOnHandByLocation",Signature="table"]}[Data]
+				in
+				    Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,560 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "782b66f252771d96a9a0",
+  "position": {
+    "x": 50.196078431372548,
+    "y": 99.251336898395721,
+    "z": 7000,
+    "height": 581.81818181818176,
+    "width": 1210.4099821746881,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.orderDate"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.orderDate",
+              "nativeQueryRef": "SO Date",
+              "displayName": "SO Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Planned Shipment Date"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Planned_Shipment_Date",
+              "nativeQueryRef": "Planned Ship Date",
+              "displayName": "Planned Ship Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.shipToState"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.shipToState",
+              "nativeQueryRef": "ST",
+              "displayName": "ST"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.Salesperson_Code"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.Salesperson_Code",
+              "nativeQueryRef": "Sales Person",
+              "displayName": "Sales Person"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.customerName"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.customerName",
+              "nativeQueryRef": "Customer Name",
+              "displayName": "Customer Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Document_No"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Document_No",
+              "nativeQueryRef": "SO Number",
+              "displayName": "SO Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Part_#"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Part_#",
+              "nativeQueryRef": "Part No",
+              "displayName": "Part No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Header.externalDocumentNumber"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Header.externalDocumentNumber",
+              "nativeQueryRef": "External Number",
+              "displayName": "External Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Description"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Description",
+              "nativeQueryRef": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Location_Code"
+                }
+              },
+              "queryRef": "BC_SalesOrderLineQuery.Location_Code",
+              "nativeQueryRef": "Location",
+              "displayName": "Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesOrderLineQuery"
+                    }
+                  },
+                  "Property": "Case Pack Size"
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Case Pack Size)",
+              "nativeQueryRef": "Case Pack Size"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "OutstandingQuantity"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.OutstandingQuantity)",
+              "nativeQueryRef": "Open Case Qty",
+              "displayName": "Open Case Qty"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Units (Row Only)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Units (Row Only))",
+              "nativeQueryRef": "Units",
+              "displayName": "Units"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Unit_Price"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Unit_Price)",
+              "nativeQueryRef": "Case Price",
+              "displayName": "Case Price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_SalesPrice"
+                    }
+                  },
+                  "Property": "unitPrice"
+                }
+              },
+              "queryRef": "BC_SalesPrice.unitPrice",
+              "nativeQueryRef": "Case Price List",
+              "displayName": "Case Price List"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "[Case Price]-[Case Price List]",
+                  "Name": "Case Price Variance"
+                }
+              },
+              "queryRef": "select2",
+              "nativeQueryRef": "Case Price Variance",
+              "format": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "\nDIVIDE ( [Case Price], [Case Pack Size], BLANK() )",
+                  "Name": "Unit Price"
+                }
+              },
+              "queryRef": "select",
+              "nativeQueryRef": "Unit Price",
+              "format": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "[Case Price List]/[Case Pack Size]",
+                  "Name": "Unit Price List"
+                }
+              },
+              "queryRef": "select1",
+              "nativeQueryRef": "Unit Price List",
+              "format": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_SalesOrderLineQuery"
+                        }
+                      },
+                      "Property": "Open Amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_SalesOrderLineQuery.Open Amount)",
+              "nativeQueryRef": "Open Amount",
+              "displayName": "Open Amount"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BC_SalesOrderLineQuery"
+                  }
+                },
+                "Property": "Document_No"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "SelectRef": {
+                                      "ExpressionName": "select2"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "-10000000000D"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "SelectRef": {
+                                      "ExpressionName": "select2"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "0D"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#DD0000'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "select2"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "268.0846224187423D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_SalesOrderLineQuery.Description"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales Price Variance'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,188 @@
+table 'PBI_ManInvAnalysis (2)'
+	lineageTag: 20d0c55b-4956-4c0b-aa44-433ae6ff86fe
+
+	column InvItemIdNumber
+		dataType: string
+		lineageTag: d06915ca-2758-4710-8a14-e3d981ea40f7
+		summarizeBy: none
+		sourceColumn: InvItemIdNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 634e414d-c5ad-41dc-8424-e70c175a1a99
+		summarizeBy: none
+		sourceColumn: Planned Start Date
+
+		variation Variation
+			isDefault
+			relationship: 3cca507b-474b-4402-af13-585d4eb9a40d
+			defaultHierarchy: LocalDateTable_bc1e3a57-e16c-402c-98ec-57ebdf2dee62.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Qty_On_WO
+		dataType: double
+		lineageTag: fd771479-873e-4282-badc-6124a326da77
+		summarizeBy: sum
+		sourceColumn: Qty_On_WO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_Allocated_WO
+		dataType: double
+		lineageTag: efb61811-f30c-4ae0-a433-8184f8567bab
+		summarizeBy: sum
+		sourceColumn: Qty_Allocated_WO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BC_Items_Qty.Part_#'
+		dataType: string
+		lineageTag: 104910f3-2c0c-4b47-91cb-0c6983dbcf34
+		summarizeBy: none
+		sourceColumn: BC_Items_Qty.Part_#
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC_Items_Qty.Description'
+		dataType: string
+		lineageTag: 9ccc1b6d-10fc-4845-a130-b90b8f5d1947
+		summarizeBy: none
+		sourceColumn: BC_Items_Qty.Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC_Items_Qty.Item_Category_Code'
+		dataType: string
+		lineageTag: 036d5dba-18ff-4fb5-bffc-b26b50fadd05
+		summarizeBy: none
+		sourceColumn: BC_Items_Qty.Item_Category_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC_Items_Qty.Inventory'
+		dataType: double
+		lineageTag: 396724e6-e69a-4f74-9f7d-870f0ccbb5d2
+		summarizeBy: sum
+		sourceColumn: BC_Items_Qty.Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BC_Items_Qty.Qty_on_Purch_Order'
+		dataType: double
+		lineageTag: 5dd10dda-4508-4d43-b67f-dfaea5531446
+		summarizeBy: sum
+		sourceColumn: BC_Items_Qty.Qty_on_Purch_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BC_Items_Qty.Qty_on_Sales_Order'
+		dataType: double
+		lineageTag: 6d0d902b-d26e-4456-9144-09d7788d9fc5
+		summarizeBy: sum
+		sourceColumn: BC_Items_Qty.Qty_on_Sales_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BC_Items_Qty.Reorder_Point'
+		dataType: double
+		lineageTag: eaf5440d-879b-4b46-b5df-649e9bf3a14b
+		summarizeBy: sum
+		sourceColumn: BC_Items_Qty.Reorder_Point
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Stockout Date' =
+			
+			VAR _Item = 'PBI_ManInvAnalysis (2)'[InvItemIdNumber]
+			VAR _Stock =
+			    CALCULATE (
+			        MAX ( 'BC_Item_LOT_BIN'[qtyBase] ) + MAX ( 'PBI_ManInvAnalysis (2)'[BC_Items_Qty.Qty_on_Purch_Order] ),
+			        FILTER ( ALL ( 'PBI_ManInvAnalysis (2)' ), 'PBI_ManInvAnalysis (2)'[InvItemIdNumber] = _Item )
+			    )
+			RETURN
+			MINX (
+			    FILTER (
+			        VALUES ( 'PBI_ManInvAnalysis (2)'[Planned Start Date] ),
+			        VAR _d = 'PBI_ManInvAnalysis (2)'[Planned Start Date]
+			        VAR _CumDemand =
+			            CALCULATE (
+			                SUM ( 'PBI_ManInvAnalysis (2)'[Qty_Allocated_WO] ),
+			                FILTER (
+			                    ALL ( 'PBI_ManInvAnalysis (2)' ),
+			                    'PBI_ManInvAnalysis (2)'[InvItemIdNumber] = _Item
+			                        && 'PBI_ManInvAnalysis (2)'[Planned Start Date] <= _d
+			                )
+			            )
+			        RETURN _CumDemand > _Stock
+			    ),
+			    'PBI_ManInvAnalysis (2)'[Planned Start Date]
+			)
+		formatString: Short Date
+		lineageTag: 83044708-1b67-4e2f-b84e-0876c98f540d
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: ee27db48-75c1-4b3b-b8cd-f07c0bdd8613
+			defaultHierarchy: LocalDateTable_2823659d-2856-4972-aa63-6d20e883a296.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PBI_ManInvAnalysis (2)' = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_ManInvAnalysis = Source{[Schema="dbo",Item="PBI_ManInvAnalysis"]}[Data],
+				    #"Duplicated Column2" = Table.DuplicateColumn(dbo_PBI_ManInvAnalysis, "WO Planned Start Date", "WO Planned Start Date - Copy"),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Duplicated Column2",{{"WO Planned Start Date - Copy", "Planned Start Date"}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Renamed Columns6", "Planned Start Date", Splitter.SplitTextByDelimiter(" ", QuoteStyle.Csv), {"Planned Start Date.1", "Planned Start Date.2", "Planned Start Date.3"}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Split Column by Delimiter",{"Planned Start Date.2", "Planned Start Date.3"}),
+				    #"Renamed Columns7" = Table.RenameColumns(#"Removed Columns2",{{"Planned Start Date.1", "Planned Start Date"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns7",{{"Planned Start Date", type date}}),
+				    #"Trimmed Text4" = Table.TransformColumns(#"Changed Type2",{{"InvItemIdNumber", Text.Trim, type text}, {"InvItemPartNumber", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"WorkOrder", Text.Trim, type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Trimmed Text4",{{"Date", type date}}),
+				    #"Sorted Rows1" = Table.Sort(#"Changed Type1",{{"Qty Completed/Used", Order.Descending}}),
+				    #"Sorted Rows3" = Table.Sort(#"Sorted Rows1",{{"WorkOrder", Order.Ascending}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Sorted Rows3",{{"Qty Ordered/Needed", "Qty On Order"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns", "Qty. On Order", each if Text.Contains([Document Type], "Entry") then [Quantity Remaining] else if Text.Contains([Document Type], "Trans") then 0 else null),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Qty. On Order", type number}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Qty On Order", Order.Descending}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Sorted Rows",{{"Qty. On Order", "Qty On WO"}}),
+				    #"Sorted Rows4" = Table.Sort(#"Renamed Columns1",{{"WorkOrder", Order.Ascending}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Sorted Rows4", "Qty Alloc WO", each if Text.Contains([Document Type], "Trans") then [Quantity Remaining] else if Text.Contains([Document Type], "Entry") then 0 else null),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Added Conditional Column1","",null,Replacer.ReplaceValue,{"WO Manf Loc"}),
+				    #"Grouped Rows" = Table.Group(#"Replaced Value2", {"InvItemIdNumber", "Planned Start Date"}, {{"Qty_On_WO", each List.Sum([Qty On WO]), type nullable number}, {"Qty_Allocated_WO", each List.Sum([Qty Alloc WO]), type number}, {"All Rows", each _, type table [InvItemIdNumber=text, InvItemPartNumber=text, Description=text, WorkOrder=text, Document Type=text, Date=nullable date, Qty On Order=number, #"Qty Completed/Used"=nullable number, Quantity Remaining=nullable number, WO Planned Start Date=text, Planned Start Date=nullable date, Qty On WO=nullable number, Qty Alloc WO=number, WO Manf Loc=any]}}),
+				    #"Sorted Rows6" = Table.Sort(#"Grouped Rows",{{"InvItemIdNumber", Order.Ascending}, {"Planned Start Date", Order.Ascending}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Sorted Rows6",{{"InvItemIdNumber", Text.Trim, type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Trimmed Text", {"InvItemIdNumber"}, BC_Items_Qty, {"No"}, "BC_Items_Qty", JoinKind.RightOuter),
+				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Merged Queries", "BC_Items_Qty", {"No", "Part_#", "Description", "Item_Category_Code", "Inventory", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Reorder_Point"}, {"BC_Items_Qty.No", "BC_Items_Qty.Part_#", "BC_Items_Qty.Description", "BC_Items_Qty.Item_Category_Code", "BC_Items_Qty.Inventory", "BC_Items_Qty.Qty_on_Purch_Order", "BC_Items_Qty.Qty_on_Sales_Order", "BC_Items_Qty.Reorder_Point"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded BC_Items_Qty", each [InvItemIdNumber] <> null and [InvItemIdNumber] <> ""),
+				    #"Sorted Rows5" = Table.Sort(#"Filtered Rows",{{"InvItemIdNumber", Order.Ascending}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Sorted Rows5",{"BC_Items_Qty.No"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

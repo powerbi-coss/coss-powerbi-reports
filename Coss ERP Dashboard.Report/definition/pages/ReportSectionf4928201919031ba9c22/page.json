@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectionf4928201919031ba9c22",
+  "displayName": "Work Center",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2d74963873257a0a0197",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ScheduleDetail"
+              }
+            },
+            "Property": "WorkcenterUsrDfnId"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PBI_ScheduleDetail",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "p"
+                            }
+                          },
+                          "Property": "WorkcenterUsrDfnId"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": -0.1
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "59D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "74d64f7de056e8ec1507",
+      "target": "b6758533a9a5a67c5601",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6758533a9a5a67c5601",
+      "target": "9b51458090651c8230e4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6758533a9a5a67c5601",
+      "target": "74d64f7de056e8ec1507",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2934856a2268e6609b03",
+      "target": "b6758533a9a5a67c5601",
+      "type": "DataFilter"
+    }
+  ]
+}

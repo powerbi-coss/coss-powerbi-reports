@@ -1,0 +1,174 @@
+table PBI_CurrentlyWorking
+	lineageTag: ab89c322-b8b9-4f6f-a9cb-4d701325af16
+
+	column EmployeeNum
+		dataType: string
+		lineageTag: 7eadd012-d17a-4221-b716-cb2e98ccde4e
+		summarizeBy: none
+		sourceColumn: EmployeeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessDay
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 183c2b1c-fb85-4184-a5cf-cd7f02cd2433
+		summarizeBy: none
+		sourceColumn: BusinessDay
+
+		variation Variation
+			isDefault
+			relationship: 2a52aa56-0710-4bf6-94d4-3d63ab7fd151
+			defaultHierarchy: LocalDateTable_fe369138-5375-4926-872d-8dc49c571dc5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Clock In'
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: 9376d70d-7555-4232-a440-10002d0d8898
+		summarizeBy: none
+		sourceColumn: Clock In
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'WO Login'
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: 6bd2ed53-5fce-4f38-a709-e8d2f37f884e
+		summarizeBy: none
+		sourceColumn: WO Login
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column WO
+		dataType: string
+		lineageTag: d86849bb-6d55-4851-903f-a86a472cb97f
+		summarizeBy: none
+		sourceColumn: WO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 6541d29b-2c7a-4953-94d9-7ed5154699de
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvItemPartNumber
+		dataType: string
+		lineageTag: d577d2a2-4f05-44bd-a354-e0e7af66748a
+		summarizeBy: none
+		sourceColumn: InvItemPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operation
+		dataType: string
+		lineageTag: a437618d-c5d3-4eed-8a8e-2321945f6a44
+		summarizeBy: none
+		sourceColumn: Operation
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkCenter
+		dataType: string
+		lineageTag: d8823ff6-1376-409f-b622-ad5c30ebb470
+		summarizeBy: none
+		sourceColumn: WorkCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: b0bada2b-f271-4d09-a0d4-a519ec1f3440
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Operation Time'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 32fd2dff-dd54-4f55-9b93-fbb89ad16512
+		summarizeBy: none
+		sourceColumn: WO Operation Time
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: 08e0c412-c1c8-4315-a3a2-992b4b5f6682
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: string
+		lineageTag: 5f08511d-9446-44b6-ac4a-f83862422b18
+		summarizeBy: none
+		sourceColumn: LineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Class'
+		dataType: string
+		lineageTag: 5c434519-cadb-4d0e-8d65-1ace7350fcc5
+		summarizeBy: none
+		sourceColumn: Employee Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 1d282700-9767-434e-920a-f6f82ed4cf4c
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Location'
+		dataType: string
+		lineageTag: c5d3cb17-8047-4eca-83d5-5104bb510f0f
+		summarizeBy: none
+		sourceColumn: Employee Location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_CurrentlyWorking = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_CurrentlyWorking = Source{[Schema="dbo",Item="PBI_CurrentlyWorking"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_PBI_CurrentlyWorking,{{"BusinessDay", type date}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"WO", Text.Trim, type text}, {"InvItemPartNumber", Text.Trim, type text}, {"Operation", Text.Trim, type text}, {"WorkCenter", Text.Trim, type text}, {"FirstName", Text.Trim, type text}, {"LastName", Text.Trim, type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Trimmed Text",{{"Time In", "Clock In"}, {"Login", "WO Login"}}),
+				    Custom1 = Table.AddColumn(#"Renamed Columns", "Now", each (DateTime.LocalNow())),
+				    #"Changed Type1" = Table.TransformColumnTypes(Custom1,{{"Now", type time}}),
+				    #"Inserted Time Subtraction" = Table.AddColumn(#"Changed Type1", "Subtraction", each [Now] - [WO Login], type duration),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Inserted Time Subtraction",{{"Subtraction", type duration}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Subtraction", "WO Operation Time"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"Now"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Removed Columns",{"FirstName", "LastName"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Full Name")
+				in
+				    #"Merged Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

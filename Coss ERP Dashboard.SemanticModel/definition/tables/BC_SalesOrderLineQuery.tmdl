@@ -1,0 +1,807 @@
+table BC_SalesOrderLineQuery
+	lineageTag: 3cfb4d2c-3297-4b0e-971c-ed2597e659da
+
+	measure 'Total Line Amount' = SUM(BC_SalesOrderLineQuery[Quantity]) * SUM(BC_SalesOrderLineQuery[Unit_Price])
+		lineageTag: 37a2a58b-b2f9-4456-9d51-bb9a34242fa5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Shipped Amount' = SUM(BC_SalesOrderLineQuery[Quantity_Shipped]) * SUM(BC_SalesOrderLineQuery[Unit_Price])
+		lineageTag: 3b14ea88-463e-4d33-afe0-bfe2253b3120
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column No
+		dataType: string
+		lineageTag: 373f6bf3-1986-4450-b1c6-15b6358696d8
+		summarizeBy: none
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 837ec60f-691b-4b9e-aad1-931f40259fc2
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity_Shipped
+		dataType: double
+		lineageTag: 862c57b0-6d25-4f44-ab54-787d6852ec19
+		summarizeBy: sum
+		sourceColumn: Quantity_Shipped
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Planned Delivery Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bf71fa12-dbd6-47f4-bace-0e0f4557a158
+		summarizeBy: none
+		sourceColumn: Planned Delivery Date
+
+		variation Variation
+			isDefault
+			relationship: 237ffffb-70e4-4a53-afde-9d12cfe01fca
+			defaultHierarchy: LocalDateTable_fdce0aa9-f728-4e47-a635-e0173f8ff55a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Planned Shipment Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bcbddee6-270b-4f06-8fc0-3d189a464b04
+		summarizeBy: none
+		sourceColumn: Planned Shipment Date
+
+		variation Variation
+			isDefault
+			relationship: 65c63d0a-9337-47de-9c5c-708a37cf7700
+			defaultHierarchy: LocalDateTable_a192dba1-3668-4036-9526-7c885d4226a2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Shipping_Agent_Code
+		dataType: string
+		lineageTag: 50a9fe5e-7aaf-4ff1-95b3-e0082d6b40b5
+		summarizeBy: none
+		sourceColumn: Shipping_Agent_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shipping_Agent_Service_Code
+		dataType: string
+		lineageTag: c0aa393f-8408-4579-adfa-d5e1f3b79da0
+		summarizeBy: none
+		sourceColumn: Shipping_Agent_Service_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shipping_Time
+		dataType: string
+		lineageTag: 527b456d-75d0-43b5-86a6-ea74b4969254
+		summarizeBy: none
+		sourceColumn: Shipping_Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location_Code
+		dataType: string
+		lineageTag: 74f73921-5615-49aa-96f3-e97167bd6f70
+		summarizeBy: none
+		sourceColumn: Location_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Cost_LCY
+		dataType: double
+		lineageTag: 5bdf91c4-e93f-4d18-bc8f-bb46b96976b0
+		summarizeBy: sum
+		sourceColumn: Unit_Cost_LCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_Price
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 57cb949f-4f37-4839-82bb-7ee12b89c674
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.externalDocumentNumber'
+		dataType: string
+		lineageTag: 4e14a845-5c29-4223-ba72-90c4f000c0cd
+		summarizeBy: none
+		sourceColumn: Header.externalDocumentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.orderDate'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 11b94646-224b-41b9-b18d-b75ef3550614
+		summarizeBy: none
+		sourceColumn: Header.orderDate
+
+		variation Variation
+			isDefault
+			relationship: 58a9e3cf-8932-4d3d-a040-f62ea66ecf0b
+			defaultHierarchy: LocalDateTable_111f5c26-95a5-4c90-95fe-644f6fafd024.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Header.customerName'
+		dataType: string
+		lineageTag: 6687a2c7-146e-4cd1-8277-5380cfeb47e4
+		summarizeBy: none
+		sourceColumn: Header.customerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.shipToCity'
+		dataType: string
+		lineageTag: 64f92d22-e8de-40b4-83ba-44d127c5731b
+		summarizeBy: none
+		sourceColumn: Header.shipToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.shipToState'
+		dataType: string
+		lineageTag: bf8c0a4d-c951-4b6b-8132-7370ffcac4c9
+		summarizeBy: none
+		sourceColumn: Header.shipToState
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.shipToPostCode'
+		dataType: string
+		lineageTag: 55122e6f-852c-4655-a70f-976b5ba0bdf6
+		summarizeBy: none
+		sourceColumn: Header.shipToPostCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.requestedDeliveryDate'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2a10f195-0b35-4867-b6d7-2f97b8c54fc0
+		summarizeBy: none
+		sourceColumn: Header.requestedDeliveryDate
+
+		variation Variation
+			isDefault
+			relationship: 33fcfa64-c03c-41b1-81b5-f93977062d93
+			defaultHierarchy: LocalDateTable_b877d086-772e-49f1-88e8-91641ee8f3e0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Open Amount'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e14c9b15-e377-4459-a27d-9151b55424e3
+		summarizeBy: sum
+		sourceColumn: Open Amount
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Document_No
+		dataType: string
+		lineageTag: a47aed31-f381-468f-8813-c38f33aedc3f
+		summarizeBy: none
+		sourceColumn: Document_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line_No
+		dataType: string
+		lineageTag: 94fcc667-6b4e-49db-b566-7c07d72342ff
+		summarizeBy: none
+		sourceColumn: Line_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Part_#
+		dataType: string
+		lineageTag: 8caa9ab7-b95a-4028-a57f-f1035107cc26
+		summarizeBy: none
+		sourceColumn: Part_#
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_to_Ship
+		dataType: double
+		lineageTag: 7bc9ca20-4a86-4a5d-971e-fde59e30e67f
+		summarizeBy: sum
+		sourceColumn: Qty_to_Ship
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Promised_Delivery_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0daf658a-bb4f-49a5-85ff-26228f941088
+		summarizeBy: none
+		sourceColumn: Promised_Delivery_Date
+
+		variation Variation
+			isDefault
+			relationship: 596a9969-b15f-4d93-813b-2e1dd87fe677
+			defaultHierarchy: LocalDateTable_792ec487-dcca-4a66-b142-a0979537121e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Shipment_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 424b48ed-e34f-4a5c-b264-aef53c69b7ea
+		summarizeBy: none
+		sourceColumn: Shipment_Date
+
+		variation Variation
+			isDefault
+			relationship: 1717b739-9824-42d2-bcc6-fc9a3b5d9513
+			defaultHierarchy: LocalDateTable_6f93f0bd-e0d8-4bad-a2e6-553eabb911ad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Over/Under = VAR OnHand = CALCULATE( MAX(BC_SalesOrderLineQuery[On Hand Units]), ALLEXCEPT(BC_SalesOrderLineQuery, BC_SalesOrderLineQuery[Part_#]) ) VAR NotScheduled = [Scheduled] RETURN OnHand - NotScheduled
+		lineageTag: 72f1a310-fe7b-4bf1-9348-14fd5624c78b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'On Hand Units' = ```
+			
+			VAR CasePack =
+			    VALUE ( SUBSTITUTE ( BC_SalesOrderLineQuery[Case Pack Size], ",", "" ) )
+			VAR InventoryQty =
+			    RELATED ( BC_Items_Qty[Inventory] )
+			RETURN
+			    CasePack * InventoryQty
+			
+			```
+		lineageTag: 27f256a4-46fb-4e74-8a0b-2308b11000cb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stockout Date' = ```
+			
+			VAR Part = BC_SalesOrderLineQuery[Part_#]
+			
+			VAR OnHand =
+			    CALCULATE (
+			        MAX ( BC_SalesOrderLineQuery[On Hand Units] ),
+			        FILTER ( ALL ( BC_SalesOrderLineQuery ), BC_SalesOrderLineQuery[Part_#] = Part )
+			    )
+			
+			VAR Dates =
+			    CALCULATETABLE (
+			        VALUES ( BC_SalesOrderLineQuery[Shipment_Date] ),
+			        FILTER (
+			            ALL ( BC_SalesOrderLineQuery ),
+			            BC_SalesOrderLineQuery[Part_#] = Part
+			                && NOT ISBLANK ( BC_SalesOrderLineQuery[Shipment_Date] )
+			        )
+			    )
+			
+			VAR FirstDatevar =
+			    MINX (
+			        FILTER (
+			            ADDCOLUMNS (
+			                Dates,
+			                "CumUnits",
+			                    VAR d = [Shipment_Date]
+			                    RETURN
+			                        CALCULATE (
+			                            SUMX (
+			                                FILTER (
+			                                    ALL ( BC_SalesOrderLineQuery ),
+			                                    BC_SalesOrderLineQuery[Part_#] = Part
+			                                        && NOT ISBLANK ( BC_SalesOrderLineQuery[Shipment_Date] )
+			                                        && BC_SalesOrderLineQuery[Shipment_Date] <= d
+			                                ),
+			                                BC_SalesOrderLineQuery[OutstandingQuantity]
+			                                    * VALUE ( SUBSTITUTE ( BC_SalesOrderLineQuery[Case Pack Size], ",", "" ) )
+			                            )
+			                        )
+			            ),
+			            [CumUnits] >= OnHand
+			        ),
+			        [Shipment_Date]
+			    )
+			
+			RETURN
+			    IF ( OnHand <= 0 || ISBLANK ( OnHand ), BLANK (), FirstDatevar )
+			
+			```
+		lineageTag: 0bdfa00a-3c57-4245-b075-898b79dec85b
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 81443905-404c-4c8e-9a8a-f44788234b45
+			defaultHierarchy: LocalDateTable_821fb199-3a90-4636-a154-ec950b407cd2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units (Row Only)' =
+			
+			BC_SalesOrderLineQuery[OutstandingQuantity]
+			    * BC_SalesOrderLineQuery[Case Pack Size]
+		lineageTag: 8a33e64f-2865-4e23-9108-3276e7ca1b06
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scheduled = ```
+			
+			VAR PartTotal =
+			    CALCULATE (
+			        SUMX (
+			            BC_SalesOrderLineQuery,
+			            BC_SalesOrderLineQuery[OutstandingQuantity]
+			                * VALUE ( SUBSTITUTE ( BC_SalesOrderLineQuery[Case Pack Size], ",", "" ) )
+			        ),
+			        ALLEXCEPT ( BC_SalesOrderLineQuery, BC_SalesOrderLineQuery[Part_#] )
+			    )
+			VAR UnitsWODates =
+			    CALCULATE (
+			        SUMX (
+			            BC_SalesOrderLineQuery,
+			            BC_SalesOrderLineQuery[OutstandingQuantity]
+			                * VALUE ( SUBSTITUTE ( BC_SalesOrderLineQuery[Case Pack Size], ",", "" ) )
+			        ),
+			        ALLEXCEPT ( BC_SalesOrderLineQuery, BC_SalesOrderLineQuery[Part_#] ),
+			        ISBLANK ( BC_SalesOrderLineQuery[Shipment_Date] )
+			    )
+			RETURN
+			    PartTotal - UnitsWODates
+			
+			```
+		lineageTag: 23b66070-f787-4f39-8540-a58c0cc7eef0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Over/Under Planned' = ```
+			
+			VAR OnHand =
+			    CALCULATE (
+			        MAX ( BC_SalesOrderLineQuery[On Hand Units] ),
+			        ALLEXCEPT ( BC_SalesOrderLineQuery, BC_SalesOrderLineQuery[Part_#] )
+			    )
+			VAR PlannedUnits =
+			    CALCULATE (
+			        SUMX (
+			            BC_SalesOrderLineQuery,
+			            BC_SalesOrderLineQuery[OutstandingQuantity]
+			                * VALUE ( SUBSTITUTE ( BC_SalesOrderLineQuery[Case Pack Size], ",", "" ) )
+			        ),
+			        ALLEXCEPT ( BC_SalesOrderLineQuery, BC_SalesOrderLineQuery[Part_#] )
+			    )
+			RETURN
+			    OnHand - PlannedUnits
+			
+			```
+		lineageTag: 4dd59c69-0895-47bb-ac9f-acecdab6777f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocumentType
+		dataType: string
+		lineageTag: 791cf8b9-8f10-4b13-b197-8d31e44cddbd
+		summarizeBy: none
+		sourceColumn: DocumentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellToCustomerNo
+		dataType: string
+		lineageTag: c50cdbcd-ba76-4b90-8469-01715437cbe5
+		summarizeBy: none
+		sourceColumn: SellToCustomerNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column FilteredTypeField
+		dataType: string
+		lineageTag: 9433f793-d394-40f9-9df7-e4ceb2f80bac
+		summarizeBy: none
+		sourceColumn: FilteredTypeField
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 52e4c569-31ca-4e43-a486-643876ad3625
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariantCode
+		dataType: string
+		lineageTag: 2ce1dfa3-5917-493d-b32b-72babc847b25
+		summarizeBy: none
+		sourceColumn: VariantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description2
+		dataType: string
+		lineageTag: cbdffc8f-7a6f-47d8-a59c-7130c690d533
+		summarizeBy: none
+		sourceColumn: Description2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PackageTrackingNo
+		dataType: string
+		lineageTag: e71f1231-fb14-4535-8113-459a0334beb6
+		summarizeBy: none
+		sourceColumn: PackageTrackingNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationCode
+		dataType: string
+		lineageTag: 6b857a8b-ba09-4e7b-ba76-d9ede13deaee
+		summarizeBy: none
+		sourceColumn: LocationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reserve
+		dataType: string
+		lineageTag: bc731783-510b-4914-a873-e1905bd07847
+		summarizeBy: none
+		sourceColumn: Reserve
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReservedQtyBase
+		dataType: double
+		lineageTag: 2b3986e5-3c52-4453-8626-3bc294e185ce
+		summarizeBy: sum
+		sourceColumn: ReservedQtyBase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitOfMeasureCode
+		dataType: string
+		lineageTag: 5ec56727-edb6-47c0-a85c-b5ebfef24301
+		summarizeBy: none
+		sourceColumn: UnitOfMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineAmount
+		dataType: double
+		lineageTag: 58702523-1707-4fde-b8d5-0f23c8db4470
+		summarizeBy: sum
+		sourceColumn: LineAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column JobNo
+		dataType: string
+		lineageTag: d87428ac-26e8-44f9-ab76-0eb81eb05267
+		summarizeBy: none
+		sourceColumn: JobNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkTypeCode
+		dataType: string
+		lineageTag: d8c4a1c9-6afb-4f7b-96a4-a77408747b17
+		summarizeBy: none
+		sourceColumn: WorkTypeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 64181ad1-915e-4520-993f-5edd35b58425
+		summarizeBy: none
+		sourceColumn: createdDate
+
+		variation Variation
+			isDefault
+			relationship: 9aa867d6-53c1-40aa-ac40-ce0b719e12c2
+			defaultHierarchy: LocalDateTable_3386d119-45f8-4bf1-a286-8bca42683d76.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column outstandingAmount
+		dataType: double
+		lineageTag: 352ee87f-5dcc-4661-93ae-bf0f2e54913e
+		summarizeBy: sum
+		sourceColumn: outstandingAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OutstandingQuantity
+		dataType: double
+		lineageTag: d9487ad4-3ae5-49cb-a6a4-b144d3103ac2
+		summarizeBy: sum
+		sourceColumn: OutstandingQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cossGlobalDimensionOneId
+		dataType: string
+		lineageTag: 892534f9-75a6-43c8-9724-d8a4652e927f
+		summarizeBy: none
+		sourceColumn: cossGlobalDimensionOneId
+
+		annotation SummarizationSetBy = Automatic
+
+	column cossGlobalDimensionTwoId
+		dataType: string
+		lineageTag: 8ee98c3a-c776-4d51-895f-00bab402d8b4
+		summarizeBy: none
+		sourceColumn: cossGlobalDimensionTwoId
+
+		annotation SummarizationSetBy = Automatic
+
+	column cossShortcutDimensionThreeId
+		dataType: string
+		lineageTag: a34a17fb-27f0-40e3-9306-05ad0a2e5b5e
+		summarizeBy: none
+		sourceColumn: cossShortcutDimensionThreeId
+
+		annotation SummarizationSetBy = Automatic
+
+	column cossShortcutDimensionFourId
+		dataType: string
+		lineageTag: 8794a750-9f48-4c1e-8c79-05d4721418a4
+		summarizeBy: none
+		sourceColumn: cossShortcutDimensionFourId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipmentNo
+		dataType: string
+		lineageTag: 1345262d-9a38-433b-87f4-368824dde9d4
+		summarizeBy: none
+		sourceColumn: ShipmentNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cossCurrencyCode
+		dataType: string
+		lineageTag: 409eda14-c6b7-4945-8c4d-348dac6aa7e5
+		summarizeBy: none
+		sourceColumn: cossCurrencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column cossLineAmountLcy
+		dataType: double
+		lineageTag: 1b761600-a367-42bc-9ba7-b3bf0b1436be
+		summarizeBy: sum
+		sourceColumn: cossLineAmountLcy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cossAmountInclVATLcy
+		dataType: double
+		lineageTag: 0a20cea4-2b16-4cc5-8fa3-d65e2cf933e9
+		summarizeBy: sum
+		sourceColumn: cossAmountInclVATLcy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cossAllowGlobalDim1UserInput
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c5509627-bab6-4652-ac6a-d3378970cfa9
+		summarizeBy: none
+		sourceColumn: cossAllowGlobalDim1UserInput
+
+		annotation SummarizationSetBy = Automatic
+
+	column cossAllowGlobalDim2UserInput
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2dba6fa4-c722-40b9-a377-b6bc6bac17e5
+		summarizeBy: none
+		sourceColumn: cossAllowGlobalDim2UserInput
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Header.Salesperson_Code'
+		dataType: string
+		lineageTag: a4ffb107-9a9b-4cdd-aba0-a81992b59dac
+		summarizeBy: none
+		sourceColumn: Header.Salesperson_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 7fd37f7d-369b-423a-b081-1cb2f909e984
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Pack Size'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d6ffe1c-ac73-4328-8a38-53932656d4d7
+		summarizeBy: sum
+		sourceColumn: Case Pack Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Quantity'
+		dataType: double
+		lineageTag: 5ae14a75-9264-4418-8a12-701b4f7d6fd0
+		summarizeBy: sum
+		sourceColumn: Order Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Completed Quantity'
+		dataType: double
+		lineageTag: 9d0c96e3-8394-476b-bce7-a13772d0d843
+		summarizeBy: sum
+		sourceColumn: Completed Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WO Status'
+		dataType: string
+		lineageTag: 88ac3b6e-8728-4f0d-8ea4-ef8e8169636a
+		summarizeBy: none
+		sourceColumn: WO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Price Code'
+		dataType: string
+		lineageTag: 62f75790-c988-44a5-bbd9-3496b2bd1b93
+		summarizeBy: none
+		sourceColumn: Sale Price Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column totalLineAmount
+		dataType: double
+		lineageTag: 2958713b-643b-4ce0-a7e2-62961df1ed8d
+		summarizeBy: sum
+		sourceColumn: totalLineAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column totalShippedAmount
+		dataType: double
+		lineageTag: a5374213-1676-45d3-95ed-a47478f31f06
+		summarizeBy: sum
+		sourceColumn: totalShippedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deliveryStatus
+		dataType: string
+		lineageTag: 714bdcc3-17e4-4312-9fc7-a5b6e1e63afa
+		summarizeBy: none
+		sourceColumn: deliveryStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column delayDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 94faddc1-9a8f-4cf0-9e4d-fa5c17082af1
+		summarizeBy: sum
+		sourceColumn: delayDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderHeaderLastNote
+		dataType: string
+		lineageTag: 6cce7d08-5d4d-4fdf-bd11-8870eb8032d3
+		summarizeBy: none
+		sourceColumn: SalesOrderHeaderLastNote
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderLineLastComment
+		dataType: string
+		lineageTag: 774ffda1-1745-4b54-a2fc-c729e1df8f7a
+		summarizeBy: none
+		sourceColumn: SalesOrderLineLastComment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_SalesOrderLineQuery = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="cossSalesOrderLine",Signature="table"]}[Data],
+				    #"Renamed Columns1" = Table.RenameColumns(Table,{{"Type", "FilteredTypeField"}, {"DocumentNo", "Document_No"}, {"LineNo", "Line_No"}, {"PartNo", "Part_#"}, {"QtyToShip", "Qty_to_Ship"}, {"PromisedDeliveryDate", "Promised_Delivery_Date"}, {"ShipmentDate", "Shipment_Date"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns1", each ([FilteredTypeField] = "Item")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Description_Link", "UnitOfMeasureCode_Link", "JobNo_Link", "ETag", "cossShortcutDimensionFiveId", "cossShortcutDimensionSixId", "cossShortcutDimensionSevenId", "cossShortcutDimensionEightId", "cossShortcutDimensionNineId", "cossShortcutDimensionTenId", "cossShortcutDimensionElevenId", "cossShortcutDimensionTwelveId", "cossShortcutDimensionThirteenId", "cossShortcutDimensionFourteenId", "cossShortcutDimensionFifteenId", "cossShortcutDimensionSixteenId", "cossShortcutDimensionSeventeenId", "cossShortcutDimensionEighteenId", "cossShortcutDimensionNineteenId", "cossShortcutDimensionTwentyId", "cossSerialNoId", "cossExternalDocumentNoId", "cossClosedId"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Columns", {"Document_No"}, BC_SalesOrder, {"number"}, "BC_SalesOrder", JoinKind.RightOuter),
+				    #"Expanded BC_SalesOrder" = Table.ExpandTableColumn(#"Merged Queries", "BC_SalesOrder", {"externalDocumentNumber", "orderDate", "customerName", "shipToCity", "shipToState", "shipToPostCode", "requestedDeliveryDate", "Salesperson_Code"}, {"Header.externalDocumentNumber", "Header.orderDate", "Header.customerName", "Header.shipToCity", "Header.shipToState", "Header.shipToPostCode", "Header.requestedDeliveryDate", "Header.Salesperson_Code"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Expanded BC_SalesOrder", each [Document_No] <> null and [Document_No] <> ""),
+				    #"Merged Queries1" = Table.NestedJoin(#"Filtered Rows1", {"Part_#"}, BC_Items_Qty, {"Part_#"}, "BC_Items_Qty", JoinKind.LeftOuter),
+				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Merged Queries1", "BC_Items_Qty", {"Description", "Case Pack Size"}, {"BC_Items_Qty.Description", "BC_Items_Qty.Case Pack Size"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Expanded BC_Items_Qty",{{"BC_Items_Qty.Case Pack Size", "Case Pack Size"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns3",{"Description"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns1",{{"BC_Items_Qty.Description", "Description"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Line_No", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Planned_Delivery_Date", "Planned Delivery Date"}, {"Planned_Shipment_Date", "Planned Shipment Date"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Open Amount", each ([Quantity]-[Quantity_Shipped])*[Unit_Price]),
+				    #"Merged Queries2" = Table.NestedJoin(#"Added Custom", {"Part_#"}, PBI_WOSchQty, {"Part Number"}, "PBI_WOSchQty", JoinKind.LeftOuter),
+				    #"Expanded PBI_WOSchQty" = Table.ExpandTableColumn(#"Merged Queries2", "PBI_WOSchQty", {"Order Quantity", "Completed Quantity", "WO Status"}, {"Order Quantity", "Completed Quantity", "WO Status"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded PBI_WOSchQty"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Duplicates",#date(1, 1, 1),null,Replacer.ReplaceValue,{"Shipment_Date"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Case Pack Size", Int64.Type}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type1", "SellToCustomerNo", "SellToCustomerNo - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "No", "No - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column1",{"No - Copy", "SellToCustomerNo - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Sale Price Code")
+				in
+				    #"Merged Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

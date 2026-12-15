@@ -1,0 +1,89 @@
+table PBI_WOCompletions
+	lineageTag: da12b19c-b8eb-4481-a558-19f26b3c711a
+
+	column WorkOrder
+		dataType: string
+		lineageTag: b9c97311-6220-407f-9701-825d01595a09
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dc2d2ac0-105e-447b-8d81-fc0b58e057dd
+		summarizeBy: none
+		sourceColumn: Transaction Date
+
+		variation Variation
+			isDefault
+			relationship: cb43eb2f-531a-41cd-99c4-f41fb2f6db4f
+			defaultHierarchy: LocalDateTable_a32abe39-0f7d-4f5b-8671-c2d0c780eaaa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 28dfd2c5-644d-4294-acb4-1e8b0dcaee12
+		summarizeBy: none
+		sourceColumn: Actual Date
+
+		variation Variation
+			isDefault
+			relationship: bba73e7d-d528-450f-95ca-6458f71ecd6a
+			defaultHierarchy: LocalDateTable_ca20ccef-18d0-4e53-82b6-f6c05ccbbfa4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Item Number'
+		dataType: string
+		lineageTag: 8b760e1d-8b19-40c2-8bde-5a58b4461213
+		summarizeBy: none
+		sourceColumn: BC Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Item Part Number'
+		dataType: string
+		lineageTag: ee76ed5e-aa9d-428d-a684-d0808745c9dd
+		summarizeBy: none
+		sourceColumn: WO Item Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Quantity'
+		dataType: double
+		lineageTag: 88ea097c-ebc9-47d9-bfe7-837553f6a1c2
+		summarizeBy: sum
+		sourceColumn: Transaction Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Transaction Cost'
+		dataType: double
+		lineageTag: 6dfb6507-c977-44d1-be54-d8dfa58283ce
+		summarizeBy: sum
+		sourceColumn: Transaction Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PBI_WOCompletions = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WorkOrderHeader = Source{[Schema="dbo",Item="PBI_WOCompletions"]}[Data]
+				in
+				    dbo_PBI_WorkOrderHeader
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

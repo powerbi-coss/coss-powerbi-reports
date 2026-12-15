@@ -1,0 +1,187 @@
+table PBI_ManInvAnalysis
+	lineageTag: 24a892e1-7006-42ac-aaa5-fa80d7ee7017
+
+	column InvItemIdNumber
+		dataType: string
+		lineageTag: d571f2b7-79fc-4212-902a-bfd22307cb81
+		summarizeBy: none
+		sourceColumn: InvItemIdNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvItemPartNumber
+		dataType: string
+		lineageTag: 3e067e51-d568-4bfc-863c-8c1e0594065a
+		summarizeBy: none
+		sourceColumn: InvItemPartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC_Items_Qty.Item_Category_Code'
+		dataType: string
+		lineageTag: 9f9d0fef-ef5b-46ff-b043-f76b4e9e940f
+		summarizeBy: none
+		sourceColumn: BC_Items_Qty.Item_Category_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 0e945388-194b-484b-b477-58b4639fdb64
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrder
+		dataType: string
+		lineageTag: 6b6f026a-372f-4c70-b1b9-d31ff8de96f2
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_On_WO
+		dataType: double
+		lineageTag: 202f83da-8029-44d4-8b0c-ef8b883c4650
+		summarizeBy: sum
+		sourceColumn: Qty_On_WO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_Allocated_WO
+		dataType: double
+		lineageTag: 0db8e3da-4d43-4d41-b294-44407a058e48
+		summarizeBy: sum
+		sourceColumn: Qty_Allocated_WO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty.Inventory_On_Hand'
+		dataType: double
+		lineageTag: 2ce0051f-bea6-46e9-a473-cd02ac201adf
+		summarizeBy: sum
+		sourceColumn: Qty.Inventory_On_Hand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Purch_Order
+		dataType: double
+		lineageTag: f3e2ca09-0ba4-40da-9234-43b65b5a29a1
+		summarizeBy: sum
+		sourceColumn: Qty_on_Purch_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Sales_Order
+		dataType: double
+		lineageTag: 6e38dcc5-af05-424e-9d12-51a985279453
+		summarizeBy: sum
+		sourceColumn: Qty_on_Sales_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty.Reorder_Point'
+		dataType: double
+		lineageTag: 5a5320ab-5e2d-4532-8b55-f0f169203523
+		summarizeBy: sum
+		sourceColumn: Qty.Reorder_Point
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Projected Stock Level'
+		dataType: double
+		lineageTag: 7f061d6d-97ac-424d-8eb3-633d1f9efb9b
+		summarizeBy: sum
+		sourceColumn: Projected Stock Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WO Manf Loc'
+		dataType: string
+		lineageTag: 8322047a-0f45-4b91-b221-51001c790c55
+		summarizeBy: none
+		sourceColumn: WO Manf Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Check'
+		dataType: string
+		lineageTag: fc64ab24-3ce6-46b8-8a10-50d2982e37b0
+		summarizeBy: none
+		sourceColumn: Item Check
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Unq Code'
+		dataType: string
+		lineageTag: b492286e-5c3a-49ed-8b1b-96fbdd1ba5af
+		summarizeBy: none
+		sourceColumn: BC Unq Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_ManInvAnalysis = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_ManInvAnalysis = Source{[Schema="dbo",Item="PBI_ManInvAnalysis"]}[Data],
+				    #"Sorted Rows1" = Table.Sort(dbo_PBI_ManInvAnalysis,{{"Qty Completed/Used", Order.Descending}}),
+				    #"Trimmed Text4" = Table.TransformColumns(#"Sorted Rows1",{{"InvItemIdNumber", Text.Trim, type text}, {"InvItemPartNumber", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"WorkOrder", Text.Trim, type text}}),
+				    #"Sorted Rows3" = Table.Sort(#"Trimmed Text4",{{"WorkOrder", Order.Ascending}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Sorted Rows3",{{"Qty Ordered/Needed", "Qty On Order"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns", "Qty. On Order", each if Text.Contains([Document Type], "Entry") then [Quantity Remaining] else if Text.Contains([Document Type], "Trans") then 0 else null),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Qty. On Order", type number}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Qty On Order", Order.Descending}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Sorted Rows",{{"Qty. On Order", "Qty On WO"}}),
+				    #"Sorted Rows4" = Table.Sort(#"Renamed Columns1",{{"WorkOrder", Order.Ascending}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Sorted Rows4", "Qty Alloc WO", each if Text.Contains([Document Type], "Trans") then [Quantity Remaining] else if Text.Contains([Document Type], "Entry") then 0 else null),
+				    #"Grouped Rows" = Table.Group(#"Added Conditional Column1", {"InvItemIdNumber", "InvItemPartNumber", "Description", "WorkOrder", "WO Manf Loc"}, {{"Qty_On_WO", each List.Sum([Qty On WO]), type number}, {"Qty_Allocated_WO", each List.Sum([Qty Alloc WO]), type number}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Grouped Rows",{{"InvItemIdNumber", Text.Trim, type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Trimmed Text", {"InvItemIdNumber"}, BC_Items_Qty, {"No"}, "BC_Items_Qty", JoinKind.RightOuter),
+				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Merged Queries", "BC_Items_Qty", {"No", "Part_#", "Description", "Item_Category_Code", "Inventory", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Reorder_Point"}, {"BC_Items_Qty.No", "BC_Items_Qty.Part_#", "BC_Items_Qty.Description", "BC_Items_Qty.Item_Category_Code", "BC_Items_Qty.Inventory", "BC_Items_Qty.Qty_on_Purch_Order", "BC_Items_Qty.Qty_on_Sales_Order", "BC_Items_Qty.Reorder_Point"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Expanded BC_Items_Qty",{"BC_Items_Qty.No", "BC_Items_Qty.Part_#", "BC_Items_Qty.Item_Category_Code", "InvItemIdNumber", "InvItemPartNumber", "Description", "WorkOrder", "Qty_On_WO", "Qty_Allocated_WO", "BC_Items_Qty.Inventory", "BC_Items_Qty.Qty_on_Purch_Order", "BC_Items_Qty.Qty_on_Sales_Order", "BC_Items_Qty.Reorder_Point"}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Reordered Columns",{"BC_Items_Qty.No", "BC_Items_Qty.Part_#", "BC_Items_Qty.Item_Category_Code", "InvItemIdNumber", "InvItemPartNumber", "Description", "BC_Items_Qty.Description", "WorkOrder", "Qty_On_WO", "Qty_Allocated_WO", "BC_Items_Qty.Inventory", "BC_Items_Qty.Qty_on_Purch_Order", "BC_Items_Qty.Qty_on_Sales_Order", "BC_Items_Qty.Reorder_Point"}),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Reordered Columns1",{"Description"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Removed Columns3",{{"BC_Items_Qty.Description", "Description"}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Renamed Columns5",{{"InvItemIdNumber", "InvItemIdNumber1"}, {"InvItemPartNumber", "InvItemPartNumber1"}, {"BC_Items_Qty.No", "InvItemIdNumber"}, {"BC_Items_Qty.Part_#", "InvItemPartNumber"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns2",{"InvItemIdNumber1", "InvItemPartNumber1"}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Removed Columns",{{"Description", Text.Trim, type text}}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Trimmed Text1",{{"BC_Items_Qty.Inventory", "Qty.Inventory_On_Hand"}, {"BC_Items_Qty.Qty_on_Purch_Order", "Qty_on_Purch_Order"}, {"BC_Items_Qty.Qty_on_Sales_Order", "Qty_on_Sales_Order"}, {"BC_Items_Qty.Reorder_Point", "Qty.Reorder_Point"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns3",null,0,Replacer.ReplaceValue,{"Qty_On_WO"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",null,0,Replacer.ReplaceValue,{"Qty_Allocated_WO"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value1", "Projected Stock Level 1", each [Qty_On_WO]+[Qty.Inventory_On_Hand]+[Qty_on_Purch_Order]),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Projected Stock Level 2", each -[Qty_Allocated_WO]-[Qty_on_Sales_Order]),
+				    #"Inserted Sum" = Table.AddColumn(#"Added Custom1", "Addition", each List.Sum({[Projected Stock Level 2], [Projected Stock Level 1]}), type number),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Inserted Sum",{"Projected Stock Level 1", "Projected Stock Level 2"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns1",{{"Addition", "Projected Stock Level"}}),
+				    #"Added Custom2" = Table.AddColumn(#"Renamed Columns4", "Item Check", each if [Qty_On_WO] = 0 and [Qty_Allocated_WO] = 0 and [Qty.Inventory_On_Hand] = 0 and [Qty_on_Purch_Order] = 0 and [Qty_on_Sales_Order] = 0 then "Remove" else "OK"),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Added Custom2",{{"WorkOrder", Text.Trim, type text}}),
+				    #"Sorted Rows2" = Table.Sort(#"Trimmed Text2",{{"WO Manf Loc", Order.Ascending}}),
+				    #"Trimmed Text3" = Table.TransformColumns(#"Sorted Rows2",{{"WO Manf Loc", Text.Trim, type text}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Trimmed Text3", "InvItemIdNumber", "InvItemIdNumber - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "WO Manf Loc", "WO Manf Loc - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column1",{"InvItemIdNumber - Copy", "WO Manf Loc - Copy"},Combiner.CombineTextByDelimiter(" - ", QuoteStyle.None),"BC Unq Code")
+				in
+				    #"Merged Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

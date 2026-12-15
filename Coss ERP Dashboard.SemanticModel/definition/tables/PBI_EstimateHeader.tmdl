@@ -1,0 +1,393 @@
+table PBI_EstimateHeader
+	lineageTag: ad8d658f-5d93-4de5-a42d-fd00898d7e9a
+
+	column ident
+		dataType: string
+		lineageTag: b95d1224-855a-4e01-ba82-03d5fde7e847
+		summarizeBy: none
+		sourceColumn: ident
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estimate
+		dataType: string
+		lineageTag: 9cfb1dad-73e7-4aeb-adbe-44b9872aa904
+		summarizeBy: none
+		sourceColumn: Estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 9864cf78-55f2-4df8-98d5-ca0d849f5a3a
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 8dbd7ce0-a3b8-4df6-ad38-c82512805894
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Number'
+		dataType: string
+		lineageTag: 01708382-0ab8-4839-b7ad-78ce33d35e9b
+		summarizeBy: none
+		sourceColumn: Customer Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 891bb4ce-a7ea-4774-94b8-d44dcdf30817
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Item Number'
+		dataType: string
+		lineageTag: 603ed845-49d7-4c2a-8aef-a2e420bd3aaa
+		summarizeBy: none
+		sourceColumn: BC Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Number'
+		dataType: string
+		lineageTag: 1afa184a-5d02-4a82-a15e-7bc92a57523a
+		summarizeBy: none
+		sourceColumn: Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column UOM
+		dataType: string
+		lineageTag: c1e683bf-6a13-4827-b114-0ba09757c225
+		summarizeBy: none
+		sourceColumn: UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UOM Schedule'
+		dataType: string
+		lineageTag: c43e267c-c393-4dbc-b17c-36b573d3c4ed
+		summarizeBy: none
+		sourceColumn: UOM Schedule
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufacturing Location'
+		dataType: string
+		lineageTag: 631e8faa-4299-4424-9acb-629a354935bb
+		summarizeBy: none
+		sourceColumn: Manufacturing Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33dd1c99-e866-4ab3-9cb1-a4f852f71cba
+		summarizeBy: none
+		sourceColumn: Created Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5178d3dd-70e8-44d8-a035-9c7ccf2c0a26
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 07e5708e-4526-4856-877d-6fd3fce30bfa
+		summarizeBy: none
+		sourceColumn: Target Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Drawing Number'
+		dataType: string
+		lineageTag: 4146adf8-985c-4a58-aceb-3c673f8a66ce
+		summarizeBy: none
+		sourceColumn: Drawing Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manfactured Part Number'
+		dataType: string
+		lineageTag: 538f7621-6a2a-47b7-8725-370e6fc865e7
+		summarizeBy: none
+		sourceColumn: Manfactured Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawing Name'
+		dataType: string
+		lineageTag: 390e88c2-233b-47de-acf7-da6749bd90d1
+		summarizeBy: none
+		sourceColumn: Drawing Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFQ Number'
+		dataType: string
+		lineageTag: 076e6633-911d-40a1-abda-1f4560ce5f66
+		summarizeBy: none
+		sourceColumn: RFQ Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PreStatus Name'
+		dataType: string
+		lineageTag: 7823344b-9261-4f61-82d9-bfc28b9c739b
+		summarizeBy: none
+		sourceColumn: PreStatus Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: d5f35c25-9cb4-4c4a-b41c-df5f4dde5928
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: ad445300-b674-45f2-99ce-4b55ff049efb
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lock Option'
+		dataType: string
+		lineageTag: 33a9bfc5-d923-44dd-97be-ce66ea9229a0
+		summarizeBy: none
+		sourceColumn: Lock Option
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Breaks'
+		dataType: string
+		lineageTag: e1750a7d-a425-420f-94c6-07d1590fc5fd
+		summarizeBy: none
+		sourceColumn: Qty Breaks
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Quantity'
+		dataType: string
+		lineageTag: 73417cdd-df26-4825-b036-ac6e1e6c98ca
+		summarizeBy: none
+		sourceColumn: Target Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOM
+		dataType: string
+		lineageTag: c90d70c0-d7ec-4b5a-89c4-177ddd025c7b
+		summarizeBy: none
+		sourceColumn: BOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency ID'
+		dataType: string
+		lineageTag: 75adb19f-bf42-45d4-b8b7-43d0a7b400aa
+		summarizeBy: none
+		sourceColumn: Currency ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Exchange Rate'
+		dataType: string
+		lineageTag: 5071653b-e150-418c-928e-cb92147dd3fe
+		summarizeBy: none
+		sourceColumn: Currency Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartTypeIdent
+		dataType: string
+		lineageTag: c6aebaab-e83e-4fb7-9038-21c3ba497e19
+		summarizeBy: none
+		sourceColumn: PartTypeIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Type Name'
+		dataType: string
+		lineageTag: 324cba90-8322-42ff-825c-62077ce0e9ec
+		summarizeBy: none
+		sourceColumn: Part Type Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Type'
+		dataType: string
+		lineageTag: 5284be45-84a4-4508-a7b2-9fb9829f8eb5
+		summarizeBy: none
+		sourceColumn: Source Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceIdent
+		dataType: string
+		lineageTag: f41c2da5-f709-48ee-ae78-7605f7435515
+		summarizeBy: none
+		sourceColumn: SourceIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Number'
+		dataType: string
+		lineageTag: 129dfb1c-e277-4465-bab8-3af3cff8067e
+		summarizeBy: none
+		sourceColumn: Source Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 2bcae4ab-c825-40ca-8c5a-4e25a62e15e4
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revision
+		dataType: string
+		lineageTag: 2f74168b-09c4-4fc3-81b8-406c5bb3cfc1
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specification
+		dataType: string
+		lineageTag: 32ae70e7-da43-4f90-b36c-5e4ad6f20cde
+		summarizeBy: none
+		sourceColumn: Specification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Originator
+		dataType: string
+		lineageTag: 53717cb6-4bb5-4b9b-8755-a9f15ae9becb
+		summarizeBy: none
+		sourceColumn: Originator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Material BC Item Number'
+		dataType: string
+		lineageTag: 8ebb2560-8cda-4df0-a3ac-e7b6d99d1eb0
+		summarizeBy: none
+		sourceColumn: Primary Material BC Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Material Part Number'
+		dataType: string
+		lineageTag: b63444b8-873a-48d5-8c85-3a706b735f5d
+		summarizeBy: none
+		sourceColumn: Primary Material Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: d992e942-3bc3-4265-88af-09ef5e1c1102
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Completed
+		dataType: string
+		lineageTag: 40613f12-a196-40b6-86e9-2bbd4d0af59f
+		summarizeBy: none
+		sourceColumn: Completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modified Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3cdd2fcb-10d5-4559-ac7b-093f9cf00a76
+		summarizeBy: none
+		sourceColumn: Last Modified Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Complete'
+		dataType: double
+		lineageTag: fdf271fb-013d-419b-a4bc-f6062078673c
+		summarizeBy: sum
+		sourceColumn: Days to Complete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 1464bc7e-cb28-4e19-8ef2-d128580f54ed
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Margin
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 467cac9f-2c1b-4820-a465-1b05e01cf1ba
+		summarizeBy: sum
+		sourceColumn: Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition PBI_EstimateHeader = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_EstimateHeader = Source{[Schema="dbo",Item="PBI_EstimateHeader"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_PBI_EstimateHeader, each Date.IsInPreviousNYears([Enter Date], 1) or Date.IsInCurrentYear([Enter Date])),
+				    #"Trimmed Text1" = Table.TransformColumns(Table.TransformColumnTypes(#"Filtered Rows", {{"Enter Date", type text}, {"Expiry Date", type text}, {"Target Date", type text}, {"Target Quantity", type text}, {"Currency Exchange Rate", type text}, {"Last Modified Date", type text}, {"Days to Complete", type text}, {"Cost", type text}, {"Margin", type text}}, "en-US"),{{"ident", Text.Trim, type text}, {"Estimate", Text.Trim, type text}, {"Description", Text.Trim, type text}, {"Comment", Text.Trim, type text}, {"Customer Number", Text.Trim, type text}, {"Customer Name", Text.Trim, type text}, {"BC Item Number", Text.Trim, type text}, {"Part Number", Text.Trim, type text}, {"UOM", Text.Trim, type text}, {"UOM Schedule", Text.Trim, type text}, {"Manufacturing Location", Text.Trim, type text}, {"Enter Date", Text.Trim, type text}, {"Expiry Date", Text.Trim, type text}, {"Target Date", Text.Trim, type text}, {"Drawing Number", Text.Trim, type text}, {"Manfactured Part Number", Text.Trim, type text}, {"Drawing Name", Text.Trim, type text}, {"RFQ Number", Text.Trim, type text}, {"PreStatus Name", Text.Trim, type text}, {"Status", Text.Trim, type text}, {"Type", Text.Trim, type text}, {"Lock Option", Text.Trim, type text}, {"Qty Breaks", Text.Trim, type text}, {"Target Quantity", Text.Trim, type text}, {"BOM", Text.Trim, type text}, {"Currency ID", Text.Trim, type text}, {"Currency Exchange Rate", Text.Trim, type text}, {"PartTypeIdent", Text.Trim, type text}, {"Part Type Name", Text.Trim, type text}, {"Source Type", Text.Trim, type text}, {"SourceIdent", Text.Trim, type text}, {"Source Number", Text.Trim, type text}, {"Project", Text.Trim, type text}, {"Revision", Text.Trim, type text}, {"Specification", Text.Trim, type text}, {"Originator", Text.Trim, type text}, {"Primary Material BC Item Number", Text.Trim, type text}, {"Primary Material Part Number", Text.Trim, type text}, {"Owner", Text.Trim, type text}, {"Completed", Text.Trim, type text}, {"Last Modified Date", Text.Trim, type text}, {"Days to Complete", Text.Trim, type text}, {"Cost", Text.Trim, type text}, {"Margin", Text.Trim, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Trimmed Text1",{{"Enter Date", type datetime}, {"Expiry Date", type datetime}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Enter Date", type date}, {"Expiry Date", type date}, {"Target Date", type datetime}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"Target Date", type date}, {"Last Modified Date", type datetime}, {"Days to Complete", type duration}, {"Cost", Currency.Type}, {"Margin", Currency.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type2",{{"Enter Date", "Created Date"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

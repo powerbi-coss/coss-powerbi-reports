@@ -1,0 +1,1362 @@
+table 'The Measures'
+	lineageTag: 847ecab3-e37f-4398-9a11-0178af1064cc
+
+	/// Sums negative inventory adjustments
+	measure 'Neg Adj' = CALCULATE(Sum(BC_ItemLedgerEntries[quantity]),BC_ItemLedgerEntries[entryType]="Negative Adjmt.")
+		displayFolder: Inventory
+		lineageTag: 29719dd2-aa12-4ec3-8ced-29f3ec2b74ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Sums positive inventory adjustments
+	measure 'Pos Adj' = CALCULATE(Sum(BC_ItemLedgerEntries[quantity]),BC_ItemLedgerEntries[entryType]="Positive Adjmt.")
+		displayFolder: Inventory
+		lineageTag: 349a3d9b-823d-43c9-b160-f5b60f01dc18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Calculates unit cost as total quantity divided by cost
+	measure 'Unit Cost' =
+			
+			VAR Quantity = SUM(BC_ItemLedgerEntries[quantity])
+			VAR Cost = SUM('BC_Item_LOT_BIN'[costAmountActual])
+			RETURN
+			IF(
+			    Cost <> 0,
+			    Quantity / Cost,
+			    0
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Inventory
+		lineageTag: f05115f3-86e8-43f4-92ce-12e98ce59465
+
+	/// Calculates gross profit as sales open amount minus remaining quantity times unit cost
+	measure '#Gross Profit' = ```
+			
+			SUMX(
+			    BC_SalesOrderLineQuery,
+			    BC_SalesOrderLineQuery[Open Amount] - 
+			    ( [Remaining Qty] * BC_SalesOrderLineQuery[Unit_Cost_LCY] )
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales
+		lineageTag: 1250bb29-f4ab-494d-89a4-eaef16c40aa9
+
+	/// Displays a text summary of the currently selected filters for sales orders
+	measure '#Sales Order Selected Filters' = ```
+			
+			VAR salesOrderFilter = CALCULATE(CONCATENATEX(DISTINCT('BC_SalesOrderLineQuery'[Document_No]), 'BC_SalesOrderLineQuery'[Document_No], ", "))
+			VAR salesOrderCount = COUNTROWS(DISTINCT('BC_SalesOrderLineQuery'[Document_No]))
+			VAR salesOrderAllCount = COUNTROWS(ALL('BC_SalesOrderLineQuery'[Document_No]))
+			
+			VAR customerNameFilter = CALCULATE(CONCATENATEX(DISTINCT('BC_SalesOrderLineQuery'[Header.customerName]), 'BC_SalesOrderLineQuery'[Header.customerName], ", "))
+			VAR customerNameCount = COUNTROWS(DISTINCT('BC_SalesOrderLineQuery'[Header.customerName]))
+			VAR customerNameAllCount = COUNTROWS(ALL('BC_SalesOrderLineQuery'[Header.customerName]))
+			
+			VAR partNumberFilter = CALCULATE(CONCATENATEX(DISTINCT('BC_SalesOrderLineQuery'[Part_#]), 'BC_SalesOrderLineQuery'[Part_#], ", "))
+			VAR partNumberCount = COUNTROWS(DISTINCT('BC_SalesOrderLineQuery'[Part_#]))
+			VAR partNumberAllCount = COUNTROWS(ALL('BC_SalesOrderLineQuery'[Part_#]))
+			
+			VAR externalDocNumberFilter = CALCULATE(CONCATENATEX(DISTINCT('BC_SalesOrderLineQuery'[Header.externalDocumentNumber]), 'BC_SalesOrderLineQuery'[Header.externalDocumentNumber], ", "))
+			VAR externalDocNumberCount = COUNTROWS(DISTINCT('BC_SalesOrderLineQuery'[Header.externalDocumentNumber]))
+			VAR externalDocNumberAllCount = COUNTROWS(ALL('BC_SalesOrderLineQuery'[Header.externalDocumentNumber]))
+			
+			VAR dateMin = MIN('BC_SalesOrderLineQuery'[Planned Shipment Date])
+			VAR dateMax = MAX('BC_SalesOrderLineQuery'[Planned Shipment Date])
+			VAR dateFilter = IF(
+			    dateMin = dateMax,
+			    FORMAT(dateMin, "MM/dd/yyyy"),
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('BC_SalesOrderLineQuery'[Planned Shipment Date]))
+			VAR dateAllCount = COUNTROWS(ALL('BC_SalesOrderLineQuery'[Planned Shipment Date]))
+			
+			RETURN
+			"Sales Order: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('BC_SalesOrderLineQuery'[Document_No]), "All Selected",
+			    salesOrderCount > 10, "Filter selected more than 10 values",
+			    TRUE(), salesOrderFilter
+			) &
+			" | Customer Name: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('BC_SalesOrderLineQuery'[Header.customerName]), "All Selected",
+			    customerNameCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerNameFilter
+			) &
+			" | Part Number: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('BC_SalesOrderLineQuery'[Part_#]), "All Selected",
+			    partNumberCount > 3, "Filter selected more than 3 values",
+			    TRUE(), partNumberFilter
+			) &
+			" | External Document Number: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('BC_SalesOrderLineQuery'[Header.externalDocumentNumber]), "All Selected",
+			    externalDocNumberCount > 3, "Filter selected more than 3 values",
+			    TRUE(), externalDocNumberFilter
+			) &
+			" | Planned Shipment Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		displayFolder: Sales
+		lineageTag: cd68de61-85a6-493c-b76a-04c8c8371752
+
+	/// Labels sales orders as 'Late' if planned delivery date is before today and remaining qty is not zero
+	measure 'Late Order' =
+			
+			IF(
+			    MAX('BC_SalesOrderLineQuery'[Planned Delivery Date]) < TODAY() &&
+			    ([Remaining Qty]) <> 0,
+			    "Late",
+			    "On Time"
+			)
+		displayFolder: Sales
+		lineageTag: 93a19417-90f8-4f3c-9e4a-cd8a72d4a043
+
+	/// Calculates remaining sales order quantity as ordered minus shipped
+	measure 'Remaining Qty' = Sum(BC_SalesOrderLineQuery[Quantity])-Sum(BC_SalesOrderLineQuery[Quantity_Shipped])
+		displayFolder: Sales
+		lineageTag: 227c8309-5969-4441-87cd-258e067821ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Displays a text summary of the currently selected filters for bill of materials (BOM)
+	measure '#BOM Selected Filters' = ```
+			
+			-- Filters for PBI_BOMDetail table
+			VAR expireDateMin = MIN('PBI_BOMDetail'[ExpireDate])
+			VAR expireDateMax = MAX('PBI_BOMDetail'[ExpireDate])
+			VAR expireDateFilter = IF(
+			    expireDateMin = expireDateMax, 
+			    FORMAT(expireDateMin, "MM/dd/yyyy"), 
+			    FORMAT(expireDateMin, "MM/dd/yyyy") & " - " & FORMAT(expireDateMax, "MM/dd/yyyy")
+			)
+			VAR expireDateCount = COUNTROWS(DISTINCT('PBI_BOMDetail'[ExpireDate]))
+			VAR expireDateAllCount = COUNTROWS(ALL('PBI_BOMDetail'[ExpireDate]))
+			
+			-- Filters for PBI_BOMHeader table
+			VAR bomFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_BOMHeader'[BOM]), 'PBI_BOMHeader'[BOM], ", "))
+			VAR bomCount = COUNTROWS(DISTINCT('PBI_BOMHeader'[BOM]))
+			VAR bomAllCount = COUNTROWS(ALL('PBI_BOMHeader'[BOM]))
+			
+			VAR partTypeFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_BOMHeader'[Part Type]), 'PBI_BOMHeader'[Part Type], ", "))
+			VAR partTypeCount = COUNTROWS(DISTINCT('PBI_BOMHeader'[Part Type]))
+			VAR partTypeAllCount = COUNTROWS(ALL('PBI_BOMHeader'[Part Type]))
+			
+			VAR partNumberFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_BOMHeader'[Part Number]), 'PBI_BOMHeader'[Part Number], ", "))
+			VAR partNumberCount = COUNTROWS(DISTINCT('PBI_BOMHeader'[Part Number]))
+			VAR partNumberAllCount = COUNTROWS(ALL('PBI_BOMHeader'[Part Number]))
+			
+			VAR originatorFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_BOMHeader'[Originator]), 'PBI_BOMHeader'[Originator], ", "))
+			VAR originatorCount = COUNTROWS(DISTINCT('PBI_BOMHeader'[Originator]))
+			VAR originatorAllCount = COUNTROWS(ALL('PBI_BOMHeader'[Originator]))
+			
+			VAR statusFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_BOMHeader'[Status]), 'PBI_BOMHeader'[Status], ", "))
+			VAR statusCount = COUNTROWS(DISTINCT('PBI_BOMHeader'[Status]))
+			VAR statusAllCount = COUNTROWS(ALL('PBI_BOMHeader'[Status]))
+			
+			VAR invItemPartNumberFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_BOMDetail'[InvItemPartNumber]), 'PBI_BOMDetail'[InvItemPartNumber], ", "))
+			VAR invItemPartNumberCount = COUNTROWS(DISTINCT('PBI_BOMDetail'[InvItemPartNumber]))
+			VAR invItemPartNumberAllCount = COUNTROWS(ALL('PBI_BOMDetail'[InvItemPartNumber]))
+			
+			-- Final output
+			RETURN
+			"Expire Date: " &
+			SWITCH(
+			    TRUE(),
+			    expireDateCount = expireDateAllCount, "All Selected",
+			    TRUE(), expireDateFilter
+			) &
+			" | BOM: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_BOMHeader'[BOM]), "All Selected",
+			    bomCount > 10, "Filter selected more than 10 values",
+			    TRUE(), bomFilter
+			) &
+			" | Part Type: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_BOMHeader'[Part Type]), "All Selected",
+			    partTypeCount > 5, "Filter selected more than 5 values",
+			    TRUE(), partTypeFilter
+			) &
+			" | Part Number: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_BOMHeader'[Part Number]), "All Selected",
+			    partNumberCount > 5, "Filter selected more than 5 values",
+			    TRUE(), partNumberFilter
+			) &
+			" | Originator: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_BOMHeader'[Originator]), "All Selected",
+			    originatorCount > 3, "Filter selected more than 3 values",
+			    TRUE(), originatorFilter
+			) &
+			" | Status: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_BOMHeader'[Status]), "All Selected",
+			    statusCount > 3, "Filter selected more than 3 values",
+			    TRUE(), statusFilter
+			) &
+			" | Item#: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_BOMDetail'[InvItemPartNumber]), "All Selected",
+			    invItemPartNumberCount > 3, "Filter selected more than 3 values",
+			    TRUE(), invItemPartNumberFilter
+			)
+			
+			```
+		displayFolder: Inventory
+		lineageTag: 7210d4f3-6791-4474-9a7e-fd010198d1f4
+
+	/// Displays a text summary of the currently selected filters for estimates
+	measure '#Estimate Selected Filters' = ```
+			
+			VAR estimateFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_EstimateHeader[Estimate]), PBI_EstimateHeader[Estimate], ", "))
+			VAR estimateCount = COUNTROWS(DISTINCT(PBI_EstimateHeader[Estimate]))
+			VAR estimateAllCount = COUNTROWS(ALL(PBI_EstimateHeader[Estimate]))
+			
+			VAR customerNameFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_EstimateHeader[Customer Name]), PBI_EstimateHeader[Customer Name], ", "))
+			VAR customerNameCount = COUNTROWS(DISTINCT(PBI_EstimateHeader[Customer Name]))
+			VAR customerNameAllCount = COUNTROWS(ALL(PBI_EstimateHeader[Customer Name]))
+			
+			VAR ownerFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_EstimateHeader[Owner]), PBI_EstimateHeader[Owner], ", "))
+			VAR ownerCount = COUNTROWS(DISTINCT(PBI_EstimateHeader[Owner]))
+			VAR ownerAllCount = COUNTROWS(ALL(PBI_EstimateHeader[Owner]))
+			
+			VAR dateMin = MIN('Date'[Date])
+			VAR dateMax = MAX('Date'[Date])
+			VAR dateFilter = IF(
+			    dateMin = dateMax, 
+			    FORMAT(dateMin, "MM/dd/yyyy"), 
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('Date'[Date]))
+			VAR dateAllCount = COUNTROWS(ALL('Date'[Date]))
+			
+			RETURN
+			"Estimate: " & 
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_EstimateHeader[Estimate]), "All Selected",
+			    estimateCount > 10, "Filter selected more than 10 values",
+			    TRUE(), estimateFilter
+			) &
+			" | Customer Name: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_EstimateHeader[Customer Name]), "All Selected",
+			    customerNameCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerNameFilter
+			) &
+			" | Owner: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_EstimateHeader[Owner]), "All Selected",
+			    ownerCount > 3, "Filter selected more than 3 values",
+			    TRUE(), ownerFilter
+			) &
+			" | Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		displayFolder: Estimates
+		lineageTag: c2492330-4083-42c3-8579-af2b2dad14b3
+
+	/// Calculates the month-over-month percentage change in the number of estimates
+	measure '% Change Estimates MoM' = ```
+			
+			VAR SelectedMonth =
+			    SELECTEDVALUE('Date'[MonthNum], MONTH(TODAY()))
+			
+			VAR SelectedYear =
+			    SELECTEDVALUE('Date'[Year], YEAR(TODAY()))
+			
+			VAR CurrentMonthCount =
+			    CALCULATE(
+			        COUNTROWS('PBI_EstimateHeader'),
+			        FILTER(
+			            ALL('Date'),
+			            'Date'[MonthNum] = SelectedMonth &&
+			            'Date'[Year] = SelectedYear
+			        )
+			    )
+			
+			VAR PrevMonthDate =
+			    EOMONTH(DATE(SelectedYear, SelectedMonth, 1), -1)
+			
+			VAR PrevMonth =
+			    MONTH(PrevMonthDate)
+			
+			VAR PrevYear =
+			    YEAR(PrevMonthDate)
+			
+			VAR PreviousMonthCount =
+			    CALCULATE(
+			        COUNTROWS('PBI_EstimateHeader'),
+			        FILTER(
+			            ALL('Date'),
+			            'Date'[MonthNum] = PrevMonth &&
+			            'Date'[Year] = PrevYear
+			        )
+			    )
+			
+			RETURN
+			DIVIDE(
+			    CurrentMonthCount - PreviousMonthCount,
+			    PreviousMonthCount,
+			    0
+			)
+			
+			```
+		formatString: 0%;-0%;0%
+		displayFolder: Estimates
+		lineageTag: 01ff649e-b3e8-4876-8b60-85283e900a9b
+
+	/// Calculates the average number of estimates per client
+	measure 'Avg Estimates per Client' =
+			
+			DIVIDE(
+			    COUNTROWS('PBI_EstimateHeader'),
+			    DISTINCTCOUNT('PBI_EstimateHeader'[Customer Name]),
+			    0
+			)
+		displayFolder: Estimates
+		lineageTag: 2ef7f9bd-e33d-446b-a52d-6a9e90eeffa4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Counts the number of completed estimates
+	measure 'Completed Estimates' =
+			
+			CALCULATE(
+			    COUNTROWS(DISTINCT('PBI_EstimateHeader'[Estimate])),
+			    FILTER('PBI_EstimateHeader', 'PBI_EstimateHeader'[Completed] = "Yes")
+			)
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: 62009a02-658f-4105-bff0-38cc97b890f5
+
+	/// Calculates the percentage of estimates that are completed
+	measure 'Estimates % Complete' = DIVIDE([Completed Estimates],[Total Estimates])
+		formatString: 0%;-0%;0%
+		displayFolder: Estimates
+		lineageTag: 140324f7-1a0c-42c7-ae06-c70318ab6919
+
+	/// Counts all estimates created in the previous month
+	measure 'Estimates Last Month' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_EstimateHeader'),
+			    MONTH('PBI_EstimateHeader'[Created Date]) = MONTH(TODAY()) - 1 &&
+			    YEAR('PBI_EstimateHeader'[Created Date]) = YEAR(TODAY())
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: ffcbe296-39e4-49f9-abcc-52a250cbeeaf
+
+	/// Counts all estimates created in the previous year
+	measure 'Estimates Last Year' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_EstimateHeader'),
+			    FILTER(
+			        'PBI_EstimateHeader',
+			        YEAR('PBI_EstimateHeader'[Created Date]) = YEAR(TODAY()) - 1
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: 171c8449-7967-4c6b-aca5-0413eab8d906
+
+	/// Counts all estimates created in the current month
+	measure 'Estimates This Month' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_EstimateHeader'),
+			    MONTH('PBI_EstimateHeader'[Created Date]) = MONTH(TODAY()) &&
+			    YEAR('PBI_EstimateHeader'[Created Date]) = YEAR(TODAY())
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: 43417247-d7f4-4d26-be48-be7019f98659
+
+	/// Counts all estimates created in the current year
+	measure 'Estimates This Year' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_EstimateHeader'),
+			    FILTER(
+			        'PBI_EstimateHeader',
+			        YEAR('PBI_EstimateHeader'[Created Date]) = YEAR(TODAY())
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: 2f891a91-d21b-4959-9270-1419c8b3bdde
+
+	/// Counts the number of new customers acquired this month
+	measure 'New Customers This Month' =
+			
+			VAR SelectedMonth =
+			    SELECTEDVALUE('Date'[MonthNum], MONTH(TODAY()))
+			
+			VAR SelectedYear =
+			    SELECTEDVALUE('Date'[Year], YEAR(TODAY()))
+			
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('PBI_EstimateHeader'[Customer Name]),
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES('PBI_EstimateHeader'[Customer Name]),
+			            "FirstDate", CALCULATE(MIN('Date'[Date]))
+			        ),
+			        MONTH([FirstDate]) = SelectedMonth &&
+			        YEAR([FirstDate]) = SelectedYear
+			    )
+			)
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: 9cb25296-d0e1-4267-965c-175c676d82f8
+
+	/// Calculates the number of open estimates (total minus completed)
+	measure 'Open Estimates' = [Total Estimates]-[Completed Estimates]
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: 52cc85f3-fbff-43d5-b61a-980fc843aef3
+
+	/// Counts the number of returning customers this month
+	measure 'Returning Customers This Month' = ```
+			
+			VAR SelectedMonth =
+			    SELECTEDVALUE('Date'[MonthNum], MONTH(TODAY()))
+			
+			VAR SelectedYear =
+			    SELECTEDVALUE('Date'[Year], YEAR(TODAY()))
+			
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('PBI_EstimateHeader'[Customer Name]),
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES('PBI_EstimateHeader'[Customer Name]),
+			            "FirstDate", CALCULATE(MIN('Date'[Date]))
+			        ),
+			        (MONTH([FirstDate]) < SelectedMonth && YEAR([FirstDate]) <= SelectedYear) ||
+			        (YEAR([FirstDate]) < SelectedYear)
+			    ),
+			    FILTER(
+			        'Date',
+			        MONTH('Date'[Date]) = SelectedMonth &&
+			        YEAR('Date'[Date]) = SelectedYear
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: e70e95fa-db62-46d3-a526-32df98b09831
+
+	/// Counts the total number of unique estimates
+	measure 'Total Estimates' = COUNTX(DISTINCT('PBI_EstimateHeader'[Estimate]), 1)
+		formatString: 0
+		displayFolder: Estimates
+		lineageTag: a2bb44c6-44c9-4df2-b138-abce974e80cb
+
+	/// Sums ongoing work order operation time, formatted as hh:mm:ss
+	measure '#WO Operation Time' = FORMAT(Sum(PBI_CurrentlyWorking[WO Operation Time]), "hh:mm:ss")
+		displayFolder: Work Order
+		lineageTag: d78b1359-0cdf-46d5-9348-bc6af986c93e
+
+	/// Projects stock levels by combining on-hand, purchase orders, work orders, allocations, and sales orders
+	measure 'Projected Stock Level' = ```
+			
+			VAR _No =
+			    SELECTEDVALUE ( PBI_ManInvAnalysis[InvItemIdNumber] )
+			
+			VAR TotalQtyOnHand =
+			    CALCULATE (
+			        SUM ( BC_Item_LOT_BIN[qtyBase] ),
+			        TREATAS ( { _No }, BC_Items_Qty[No] )
+			    )
+			
+			VAR TotalQtyOnPO =
+			    CALCULATE (
+			        AVERAGE ( PBI_ManInvAnalysis[Qty_on_Purch_Order] ),
+			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
+			    )
+			
+			VAR TotalQtyOnWO =
+			    CALCULATE (
+			        SUM ( PBI_ManInvAnalysis[Qty_On_WO] ),
+			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
+			    )
+			
+			VAR TotalQtyAllocatedWO =
+			    CALCULATE (
+			        SUM ( PBI_ManInvAnalysis[Qty_Allocated_WO] ),
+			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
+			    )
+			
+			VAR TotalQtyOnSO =
+			    CALCULATE (
+			        AVERAGE ( PBI_ManInvAnalysis[Qty_on_Sales_Order] ),
+			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
+			    )
+			
+			RETURN
+			    TotalQtyOnPO + TotalQtyOnWO + TotalQtyOnHand - TotalQtyAllocatedWO - TotalQtyOnSO
+			
+			```
+		displayFolder: Inventory
+		lineageTag: 51eb825e-c16b-4947-890c-b3f107d1858d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Test calculation for stock components (for validation)
+	measure 'Test TotalQtyAllocatedWO' = ```
+			
+			    CALCULATE(SUM(PBI_ManInvAnalysis[Qty_Allocated_WO]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
+			```
+		displayFolder: Inventory
+		lineageTag: 37c7e1ee-e9b8-4617-bfa8-31948f061e16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Test calculation for stock components (for validation)
+	measure 'Test TotalQtyOnHand' = ```
+			
+			    CALCULATE(AVERAGE(PBI_ManInvAnalysis[Qty.Inventory_On_Hand]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
+			```
+		displayFolder: Inventory
+		lineageTag: ff203a21-9010-4db2-9ab8-b065534aadda
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Test calculation for stock components (for validation)
+	measure 'Test TotalQtyOnPO' = ```
+			
+			    CALCULATE(AVERAGE(PBI_ManInvAnalysis[Qty_on_Purch_Order]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
+			```
+		displayFolder: Inventory
+		lineageTag: 80b4ad1f-1139-4937-b371-5c5303493ba6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Test calculation for stock components (for validation)
+	measure 'Test TotalQtyOnSO' = ```
+			
+			    CALCULATE(AVERAGE(PBI_ManInvAnalysis[Qty_on_Sales_Order]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
+			```
+		displayFolder: Inventory
+		lineageTag: 1afe8cb5-06d5-46b2-a569-9a0f7c3b3531
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Test calculation for stock components (for validation)
+	measure 'Test TotalQtyOnWO' = ```
+			
+			    CALCULATE(SUM(PBI_ManInvAnalysis[Qty_On_WO]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
+			```
+		displayFolder: Inventory
+		lineageTag: abb668fb-99e0-4b24-b69f-5c0744211be0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Calculates the month-over-month percentage change in total quotation value
+	measure '% Change Quotation Value MoM' = ```
+			
+			VAR SelectedMonth =
+			    SELECTEDVALUE('Date'[MonthNum], MONTH(TODAY()))
+			
+			VAR SelectedYear =
+			    SELECTEDVALUE('Date'[Year], YEAR(TODAY()))
+			
+			VAR CurrentMonthValue =
+			    CALCULATE(
+			        SUM('PBI_QuotationHeader'[Total Amount]),
+			        FILTER(
+			            ALL('Date'),
+			            'Date'[MonthNum] = SelectedMonth &&
+			            'Date'[Year] = SelectedYear
+			        )
+			    )
+			
+			VAR PrevMonthDate =
+			    EOMONTH(DATE(SelectedYear, SelectedMonth, 1), -1)
+			
+			VAR PrevMonth =
+			    MONTH(PrevMonthDate)
+			
+			VAR PrevYear =
+			    YEAR(PrevMonthDate)
+			
+			VAR PreviousMonthValue =
+			    CALCULATE(
+			        SUM('PBI_QuotationHeader'[Total Amount]),
+			        FILTER(
+			            ALL('Date'),
+			            'Date'[MonthNum] = PrevMonth &&
+			            'Date'[Year] = PrevYear
+			        )
+			    )
+			
+			RETURN
+			DIVIDE(
+			    CurrentMonthValue - PreviousMonthValue,
+			    PreviousMonthValue,
+			    0
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Sales
+		lineageTag: e8f6d31a-016b-4a35-8406-80b4e98874d7
+
+	/// Counts the number of accepted quotations
+	measure 'Accepted Quotation' =
+			
+			CALCULATE(
+			    COUNTROWS(DISTINCT(PBI_QuotationHeader[Quotation])),
+			    FILTER(PBI_QuotationHeader, PBI_QuotationHeader[Quotation State] = "Accepted")
+			)
+		formatString: 0
+		displayFolder: Sales
+		lineageTag: 8817c379-235d-4fc2-a89b-d8d2525272ef
+
+	/// Calculates the percentage of quotations that were accepted
+	measure 'Accepted Quotation %' = DIVIDE([Accepted Quotation],[Total Quotation],0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Sales
+		lineageTag: 4afb2268-5f9b-42d7-b891-3a6e2f8739c4
+
+	/// Calculates the monetary value of accepted quotations
+	measure 'Accepted Quotation Value' = [Total Quotation Amount]-[Value of Accepted Quotation]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 08973a31-67ac-4b14-8832-2ca243652583
+
+	/// Calculates the average time (in days) for quotations to be approved
+	measure 'Avg Approval Time (Label)' = ```
+			
+			VAR AvgDays =
+			    AVERAGEX(
+			        FILTER(
+			            'PBI_QuotationHeader',
+			            NOT ISBLANK('PBI_QuotationHeader'[Accept Date]) &&
+			            NOT ISBLANK('PBI_QuotationHeader'[Create Date])
+			        ),
+			        DATEDIFF(
+			            'PBI_QuotationHeader'[Create Date],
+			            'PBI_QuotationHeader'[Accept Date],
+			            DAY
+			        )
+			    )
+			RETURN
+			IF(AvgDays = 0, "Same Day", FORMAT(AvgDays, "0.0") & " Days")
+			
+			```
+		displayFolder: Sales
+		lineageTag: 4f1e6dc3-547d-4a72-9646-748300d5751d
+
+	/// Calculates the average monetary value per quotation
+	measure 'Avg Quotation Value' =
+			
+			DIVIDE(
+			    SUM('PBI_QuotationHeader'[Total Amount]),
+			    COUNTROWS('PBI_QuotationHeader'),
+			    0
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: afbe5519-3b0f-467d-8c1c-6ea0ef48c676
+
+	/// Displays a text summary of the currently selected filters for quotations
+	measure 'Quotation Selected Filters' = ```
+			
+			VAR quotationFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_QuotationHeader[Quotation]), PBI_QuotationHeader[Quotation], ", "))
+			VAR quotationCount = COUNTROWS(DISTINCT(PBI_QuotationHeader[Quotation]))
+			VAR quotationAllCount = COUNTROWS(ALL(PBI_QuotationHeader[Quotation]))
+			
+			VAR customerNameFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_QuotationHeader[Customer Name]), PBI_QuotationHeader[Customer Name], ", "))
+			VAR customerNameCount = COUNTROWS(DISTINCT(PBI_QuotationHeader[Customer Name]))
+			VAR customerNameAllCount = COUNTROWS(ALL(PBI_QuotationHeader[Customer Name]))
+			
+			VAR ownerFilter = CALCULATE(CONCATENATEX(DISTINCT(PBI_QuotationHeader[Owner]), PBI_QuotationHeader[Owner], ", "))
+			VAR ownerCount = COUNTROWS(DISTINCT(PBI_QuotationHeader[Owner]))
+			VAR ownerAllCount = COUNTROWS(ALL(PBI_QuotationHeader[Owner]))
+			
+			VAR dateMin = MIN('Date'[Date])
+			VAR dateMax = MAX('Date'[Date])
+			VAR dateFilter = IF(
+			    dateMin = dateMax, 
+			    FORMAT(dateMin, "MM/dd/yyyy"), 
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('Date'[Date]))
+			VAR dateAllCount = COUNTROWS(ALL('Date'[Date]))
+			
+			RETURN
+			"Quotation: " & 
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_QuotationHeader[Quotation]), "All Selected",
+			    quotationCount > 10, "Filter selected more than 10 values",
+			    TRUE(), quotationFilter
+			) &
+			" | Customer Name: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(PBI_QuotationHeader[Customer Name]), "All Selected",
+			    customerNameCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerNameFilter
+			) &
+			" | Owner: " &
+			SWITCH(
+			    TRUE(),
+			    ownerCount = ownerAllCount, "All Selected",
+			    ownerCount > 3, "Filter selected more than 3 values",
+			    TRUE(), ownerFilter
+			) &
+			" | Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		displayFolder: Sales
+		lineageTag: 7ace64b4-4018-431f-8d13-4f5bebd5334a
+
+	/// Provides calculation for Quotations Last Year
+	measure 'Quotations Last Year' = ```
+			
+			CALCULATE(
+			    SUM('PBI_QuotationHeader'[Total Amount]),
+			    FILTER(
+			        'PBI_QuotationHeader',
+			        YEAR('PBI_QuotationHeader'[Create Date]) = YEAR(TODAY()) - 1
+			    )
+			)
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: b2bb2292-7743-4a87-be11-1ffd3cafe65e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Provides calculation for Quotations This Year
+	measure 'Quotations This Year' = ```
+			
+			CALCULATE(
+			    SUM('PBI_QuotationHeader'[Total Amount]),
+			    FILTER(
+			        'PBI_QuotationHeader',
+			        YEAR('PBI_QuotationHeader'[Create Date]) = YEAR(TODAY())
+			    )
+			)
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 06fe0969-2be1-4ab3-9e33-505e15811d7b
+
+	/// Counts the total number of unique quotations
+	measure 'Total Quotation' = COUNTX(DISTINCT(PBI_QuotationHeader[Quotation]), 1)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 19c66461-5ad5-4292-bfe9-1efae28544d2
+
+	/// Sums the total monetary value of all quotations
+	measure 'Total Quotation Amount' =
+			
+			CALCULATE(SUm(PBI_QuotationHeader[Total Amount]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 3244f897-28d8-40e3-995e-9923f31a1afe
+
+	/// Counts the number of accepted quotations
+	measure 'Value of Accepted Quotation' =
+			
+			CALCULATE(
+			    sum(PBI_QuotationHeader[Total Amount]),
+			    FILTER(PBI_QuotationHeader, PBI_QuotationHeader[Quotation State] = "Accepted")
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Sales
+		lineageTag: 1a7b74cf-3829-4223-a2f9-d3eef4270d89
+
+	/// Sums the value of quotations that are still outstanding
+	measure 'Value of Outstanding Quotation' =
+			
+			CALCULATE(
+			    sum(PBI_QuotationHeader[Total Amount]),
+			    FILTER(PBI_QuotationHeader, PBI_QuotationHeader[Quotation State] = "Outstanding")
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 4d52da2c-1551-46bb-b582-bf1ef045f976
+
+	/// Counts all unique work orders from the schedule detail table
+	measure '#Total Work Order' = COUNTX(DISTINCT('PBI_ScheduleDetail'[WorkOrderNum]), 1)
+		formatString: 0
+		displayFolder: Schedules
+		lineageTag: 866b10f6-9663-4391-87dc-87a55befa931
+
+	/// Displays a text summary of the currently selected filters for work centers
+	measure '#Work Center Selected Filters' = ```
+			
+			VAR workCenterFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_ScheduleDetail'[PlanWorkcenterUsrDfnId]), 'PBI_ScheduleDetail'[PlanWorkcenterUsrDfnId], ", "))
+			VAR workCenterCount = COUNTROWS(DISTINCT('PBI_ScheduleDetail'[PlanWorkcenterUsrDfnId]))
+			VAR workCenterAllCount = COUNTROWS(ALL('PBI_ScheduleDetail'[PlanWorkcenterUsrDfnId]))
+			
+			VAR customerNameFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_ScheduleDetail'[COSSCustomerName]), 'PBI_ScheduleDetail'[COSSCustomerName], ", "))
+			VAR customerNameCount = COUNTROWS(DISTINCT('PBI_ScheduleDetail'[COSSCustomerName]))
+			VAR customerNameAllCount = COUNTROWS(ALL('PBI_ScheduleDetail'[COSSCustomerName]))
+			
+			VAR operationFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_ScheduleDetail'[Item/Operation]), 'PBI_ScheduleDetail'[Item/Operation], ", "))
+			VAR operationCount = COUNTROWS(DISTINCT('PBI_ScheduleDetail'[Item/Operation]))
+			VAR operationAllCount = COUNTROWS(ALL('PBI_ScheduleDetail'[Item/Operation]))
+			
+			VAR dateMin = MIN('PBI_ScheduleDetail'[SchStartDate])
+			VAR dateMax = MAX('PBI_ScheduleDetail'[SchStartDate])
+			VAR dateFilter = IF(
+			    dateMin = dateMax, 
+			    FORMAT(dateMin, "MM/dd/yyyy"), 
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('PBI_ScheduleDetail'[SchStartDate]))
+			VAR dateAllCount = COUNTROWS(ALL('PBI_ScheduleDetail'[SchStartDate]))
+			
+			RETURN
+			"Work Center: " & 
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_ScheduleDetail'[PlanWorkcenterUsrDfnId]), "All Selected",
+			    workCenterCount > 10, "Filter selected more than 10 values",
+			    TRUE(), workCenterFilter
+			) &
+			" | Customer Name: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_ScheduleDetail'[COSSCustomerName]), "All Selected",
+			    customerNameCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerNameFilter
+			) &
+			" | Operation: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_ScheduleDetail'[Item/Operation]), "All Selected",
+			    operationCount > 3, "Filter selected more than 3 values",
+			    TRUE(), operationFilter
+			) &
+			" | Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		displayFolder: Schedules
+		lineageTag: 10eccba2-6bb3-45f6-9c91-6885a151b287
+
+	/// Provides calculation for Actual % Completed of Planned
+	measure 'Actual % Completed of Planned' = DIVIDE(Sum(PBI_WoEstCompGroupedPhantom[Actual Cost]),Sum(PBI_WoEstCompGroupedPhantom[Planned Cost]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order
+		lineageTag: 040ff69a-33ae-4a48-bbb0-cc5c1fe09aa7
+
+	/// Calculates the variance between planned and estimated costs
+	measure 'Planned Variance' = ```
+			
+			VAR Planned = SUM(PBI_WoEstCompGroupedPhantom[Planned Cost])
+			VAR Estimate = SUM(PBI_WoEstCompGroupedPhantom[Estimate Cost])
+			RETURN
+			IF(
+			    Planned = 0 && Estimate = 0,
+			    0,
+			    DIVIDE(Planned, Estimate, 0) - 1
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order
+		lineageTag: b8f88462-8d8f-4f14-b960-4f917309d47a
+
+	/// Provides guidance text when multiple work orders are selected for phantom breakdown
+	measure ShowPhantomMessage = ```
+			
+			IF(
+			    HASONEVALUE(PBI_WoEstCompGroupedPhantom[Work Order]),
+			    BLANK(),
+			    "Select Work Order from the above list to show the breakdown by Phantom line"
+			)
+			
+			```
+		displayFolder: Work Order
+		lineageTag: 78d16305-feb2-4fca-9f86-2cc59c7f1016
+
+	/// Sums logged work order operation time, formatted as hh:mm:ss
+	measure '#WO Login Time' = FORMAT(Sum(PBI_WOLogins[WO Operation Time]), "hh:mm:ss")
+		displayFolder: Work Order
+		lineageTag: 980075c5-3d43-402c-b7f7-1d340d744a94
+
+	/// Counts the number of unique work orders currently marked as Active
+	measure '#Active Work Order' = CALCULATE(DISTINCTCOUNT('PBI_WorkOrderHeader'[Work Order]),'PBI_WorkOrderHeader'[WO State]="Active")
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: fa5b3a9a-3386-43c1-b085-f3e277f924f7
+
+	/// Calculates work order performance in days, negative means early completion
+	measure '#Avg. Shipping Performance' =
+			
+			AVERAGEX(
+			    'PBI_WorkOrderHeader',
+			    DATEDIFF(('PBI_WorkOrderHeader'[Due Date]), ('PBI_WorkOrderHeader'[Last Completion Date]), DAY) * -1
+			)
+		displayFolder: Work Order
+		lineageTag: fee6e292-5be7-4f56-b112-24b6029df5e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Calculates the number of days a work order is late compared to today's date
+	measure '#Days Late WO' = DATEDIFF(MIN('PBI_WorkOrderHeader'[Due Date]), MIN('PBI_WorkOrderHeader'[Today]), DAY)
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: 4a2d36cc-aae6-49eb-b598-09e1289c54b9
+
+	/// Calculates work order performance in days, negative means early completion
+	measure #Performance = DATEDIFF(MIN('PBI_WorkOrderHeader'[Due Date]), MIN('PBI_WorkOrderHeader'[Last Completion Date]), DAY)*-1
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: c2151ccb-e7b3-44b9-915c-788598e9e59f
+
+	/// Counts the number of unique work orders currently marked as Planned
+	measure '#Planned Work Order' = CALCULATE(DISTINCTCOUNT('PBI_WorkOrderHeader'[Work Order]),'PBI_WorkOrderHeader'[WO State]="Planned")
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: bac9958c-f32a-4fbf-8a8b-5fdb701c0d58
+
+	/// Counts all unique work orders from the header table
+	measure '#Total Work Order Header' = CALCULATE(DISTINCTCOUNT('PBI_WorkOrderHeader'[Work Order]))+0
+		formatString: #,0
+		displayFolder: Work Order
+		lineageTag: f83bf5f8-f02a-42ca-ab2d-06884c74fbdb
+
+	/// Counts all active work orders that are due this week
+	measure '#WO Due This Week' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('PBI_WorkOrderHeader'[Work Order]),
+			    'PBI_WorkOrderHeader'[WO Status] = "Active",
+			    YEAR('PBI_WorkOrderHeader'[Due Date]) = YEAR(TODAY()),
+			    WEEKNUM('PBI_WorkOrderHeader'[Due Date]) = WEEKNUM(TODAY())
+			)
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: 1d6fd179-4d49-49ca-8edb-464195df9e99
+
+	/// Counts active work orders with at least one scan in the last 2 weeks
+	measure 'Active WO Scanned Last 2 Weeks' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_WorkOrderHeader'),
+			    FILTER(
+			        'PBI_WorkOrderHeader',
+			        'PBI_WorkOrderHeader'[WO Status] = "Active" &&
+			        'PBI_WorkOrderHeader'[Last Date Operation Scanned] >= TODAY() - 14
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: b092d431-12c6-44e0-8047-69201de06a0a
+
+	/// Counts active work orders that have had no scans in the last 2 weeks
+	measure 'Idle WO Last 2 Weeks' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_WorkOrderHeader'),
+			    FILTER(
+			        'PBI_WorkOrderHeader',
+			        'PBI_WorkOrderHeader'[WO Status] = "Active" &&
+			        (
+			            ISBLANK('PBI_WorkOrderHeader'[Last Date Operation Scanned]) ||
+			            'PBI_WorkOrderHeader'[Last Date Operation Scanned] < TODAY() - 14
+			        )
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: d17617ba-a4e2-4e94-8840-1d836285167d
+
+	/// Counts work orders with due dates within two weeks before or after today
+	measure 'WO Due ±2 Weeks' = ```
+			
+			CALCULATE(
+			    COUNTROWS('PBI_WorkOrderHeader'),
+			    FILTER(
+			        'PBI_WorkOrderHeader',
+			        NOT ISBLANK('PBI_WorkOrderHeader'[Due Date]) &&
+			        'PBI_WorkOrderHeader'[Due Date] >= TODAY() - 14 &&
+			        'PBI_WorkOrderHeader'[Due Date] <= TODAY() + 14
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: bfd1e5f0-4ca9-41f9-9ea7-6822539c5ab3
+
+	/// Counts active work orders that were due before the start of the current week
+	measure 'WO Due Previous' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('PBI_WorkOrderHeader'[Work Order]),
+			    FILTER(
+			        'PBI_WorkOrderHeader',
+			        'PBI_WorkOrderHeader'[WO Status] = "Active" &&
+			        'PBI_WorkOrderHeader'[Due Date] < 
+			            TODAY() - WEEKDAY(TODAY(),2) + 1
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: ecde09ad-46ab-4cc4-9b78-64121f4d4ff9
+
+	/// Counts work orders that have a last operation scan date recorded
+	measure 'WO With Last Scan Date' =
+			
+			CALCULATE(
+			    COUNTROWS('PBI_WorkOrderHeader'),
+			    FILTER(
+			        'PBI_WorkOrderHeader',
+			        NOT ISBLANK('PBI_WorkOrderHeader'[Last Date Operation Scanned])
+			    )
+			)
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: 57b206d9-5286-41cb-905f-330aef28a74c
+
+	/// Calculates the actual cost per unit by dividing total actual cost by completed quantity
+	measure '#Actual Cost Per Unit' = DIVIDE(Sum(PBI_WOStatusRpt[ActualTotalCost]),Sum(PBI_WOStatusRpt[Qty Completed]),0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Work Order
+		lineageTag: 9d2e8a29-78ec-4b82-9d78-75d01509159d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Displays a text summary of the currently selected filters for costing analysis
+	measure '#Costing Selected Filters' = ```
+			
+			VAR workOrderFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_WOStatusRpt'[WO]), 'PBI_WOStatusRpt'[WO], ", "))
+			VAR workOrderCount = COUNTROWS(DISTINCT('PBI_WOStatusRpt'[WO]))
+			VAR workOrderAllCount = COUNTROWS(ALL('PBI_WOStatusRpt'[WO]))
+			
+			VAR workOrderItemFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_WOStatusRpt'[WOItem]), 'PBI_WOStatusRpt'[WOItem], ", "))
+			VAR workOrderItemCount = COUNTROWS(DISTINCT('PBI_WOStatusRpt'[WOItem]))
+			VAR workOrderItemAllCount = COUNTROWS(ALL('PBI_WOStatusRpt'[WOItem]))
+			
+			VAR customerFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_WOStatusRpt'[Customer Name]), 'PBI_WOStatusRpt'[Customer Name], ", "))
+			VAR customerCount = COUNTROWS(DISTINCT('PBI_WOStatusRpt'[Customer Name]))
+			VAR customerAllCount = COUNTROWS(ALL('PBI_WOStatusRpt'[Customer Name]))
+			
+			VAR dateMin = MIN('PBI_WOStatusRpt'[WODueDate])
+			VAR dateMax = MAX('PBI_WOStatusRpt'[WODueDate])
+			VAR dateFilter = IF(
+			    dateMin = dateMax, 
+			    FORMAT(dateMin, "MM/dd/yyyy"), 
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('PBI_WOStatusRpt'[WODueDate]))
+			VAR dateAllCount = COUNTROWS(ALL('PBI_WOStatusRpt'[WODueDate]))
+			
+			RETURN
+			"Work Order: " & 
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_WOStatusRpt'[WO]), "All Selected",
+			    workOrderCount > 10, "Filter selected more than 10 values",
+			    TRUE(), workOrderFilter
+			) &
+			" | Work Order Item: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_WOStatusRpt'[WOItem]), "All Selected",
+			    workOrderItemCount > 3, "Filter selected more than 3 values",
+			    TRUE(), workOrderItemFilter
+			) &
+			" | Customer: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_WOStatusRpt'[Customer Name]), "All Selected",
+			    customerCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerFilter
+			) &
+			" | Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		displayFolder: Work Order
+		lineageTag: f6bbfcb3-042f-49c2-9fb6-88d0fa0b1b63
+
+	/// Calculates the percentage of items completed compared to required quantity
+	measure 'Item Completed %' = Sum(PBI_WOStatusRpt[Qty Completed])/Sum(PBI_WOStatusRpt[Required Qty])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order
+		lineageTag: 793f15c6-ee88-47c6-b3e9-218a21b35f6a
+
+	/// Calculates the planned cost per unit by dividing total planned cost by completed quantity
+	measure 'Planned Cost Per Unit' = DIVIDE(Sum(PBI_WOStatusRpt[PlannedCost]),Sum(PBI_WOStatusRpt[Qty Completed]),0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Work Order
+		lineageTag: a621d098-5eee-4221-85b9-70403b2fda7d
+
+	/// Sums all actual costs (labor and overhead)
+	measure 'Total Actual Cost' = Sum(PBI_WOStatusRpt[ActualLaborCost])+Sum(PBI_WOStatusRpt[ActualOverheadCost])
+		displayFolder: Work Order
+		lineageTag: 968a8a55-6705-4d7f-a56b-414fba8c885a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Calculates cost variance as planned cost minus actual cost
+	measure 'Total Cost Variance' = SUM(PBI_WOStatusRpt[PlannedCost]) - SUM(PBI_WOStatusRpt[ActualTotalCost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Work Order
+		lineageTag: 4c702448-5b4c-42af-8ac9-23e004a23722
+
+	/// Sums all planned costs (materials, labor, and overhead)
+	measure 'Total Planned Cost' = Sum(PBI_WOStatusRpt[PlannedCost])+Sum(PBI_WOStatusRpt[PlannedLaborCost])+Sum(PBI_WOStatusRpt[PlannedOverHeadCost])
+		displayFolder: Work Order
+		lineageTag: 6a513c75-f88f-454d-abf9-fed7c1f04683
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Calculates cost variance as a percentage of planned cost
+	measure 'Variance %' = DIVIDE([Total Cost Variance], Sum(PBI_WOStatusRpt[PlannedCost]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Work Order
+		lineageTag: b3ddce4a-e367-4f42-baa1-f6ef73b24301
+
+	measure 'Check OnHand SUM' = SUM(BC_Item_LOT_BIN[qtyBase])
+		displayFolder: Inventory
+		lineageTag: c8a08fc1-5a1b-40d2-8e20-d44018365aa7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qty On Hand (LOT_BIN)' = ```
+			
+			VAR _No =
+			    SELECTEDVALUE ( PBI_ManInvAnalysis[InvItemIdNumber] )
+			RETURN
+			CALCULATE (
+			    SUM ( BC_Item_LOT_BIN[qtyBase] ),
+			    TREATAS ( { _No }, BC_Items_Qty[No] )
+			)
+			
+			```
+		displayFolder: Inventory
+		lineageTag: 76993086-f320-4b41-94fe-ae88508bb759
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Qty. Pieces' =
+			
+			SUMX(
+			    BC_SalesInvoiceLine,
+			    BC_SalesInvoiceLine[Quantity]
+			        * RELATED(BC_items_Vessels[Case Pack Size])
+			)
+		lineageTag: d6d1531f-41a9-4b79-a5a0-e3cded2a0086
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Extended Price' =
+			
+			SUMX (
+			    'BC_SalesInvoiceLine',
+			     'BC_SalesInvoiceLine'[UnitPrice] * 'BC_SalesInvoiceLine'[Quantity]
+			)
+		lineageTag: e5181f88-a486-4858-9b12-9e6e19029a21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Qty on Hand' = AVERAGE(PBI_ManInvAnalysis[Qty.Inventory_On_Hand])
+		displayFolder: Inventory
+		lineageTag: 2223be17-f2d0-4b37-b292-2c51c83f82f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Qty on PO' = AVERAGE(PBI_ManInvAnalysis[Qty_on_Purch_Order])
+		displayFolder: Inventory
+		lineageTag: 0f2175ef-8cb9-46af-89e1-b3bd768f4932
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '#Completed Work Order' = CALCULATE(DISTINCTCOUNT('PBI_WorkOrderHeader'[Work Order]),'PBI_WorkOrderHeader'[WO State]="Completed")
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: 14b92e04-b188-4d67-ab57-ebd1f5a5ddb2
+
+	measure 'Daily PR Rate' =
+			
+			CALCULATE(
+			    DIVIDE(
+			        SUM('PBI_WOTranHist'[Employee Hours]),
+			        SUM('PBI_CossPayRollLines'[Total Pay Hours]),
+			        0
+			    ),
+			    'PBI_CossPayRollLines'[Department] <> "ADMIN"
+			)
+		lineageTag: ad09b4d7-b02f-4f14-a1a4-6978188b2bab
+
+	measure 'Row Color' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Completed %] = 1, "#B7DB9C",
+			    CALCULATE(SUM(BC_ItemOnHand[Qty On Hand])) >= CALCULATE(SUM(PBI_WOStatusRpt[Required Qty])), "#FFE699",
+			    "#D9534F"
+			)
+		lineageTag: c8bea255-6dfe-4aa2-93f7-8efa0faf2afd
+
+	measure 'Actual Inventory Cost' = CALCULATE(Sum(PBI_WOStatusRpt[ActualTotalCost]),PBI_WOStatusRpt[LineItemType]="Inventory")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Work Order
+		lineageTag: 301a62eb-e22a-47bd-a8f4-b2255c108c6b
+
+	measure 'Service Cost' = CALCULATE(Sum(PBI_WOStatusRpt[ActualTotalCost]),PBI_WOStatusRpt[LineItemType]="Service")
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Work Order
+		lineageTag: 6b30c0a1-6139-4130-8f83-017d31e49bf3
+
+	measure Profitability = SUm('BC_SalesOrderLineQueryforWO'[Total Line Amount])-Sum(PBI_WOStatusRpt[ActualTotalCost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Work Order
+		lineageTag: c63c5255-c36f-472f-b728-fe8914cab0bc
+
+	measure 'Remaining Qty SOforWO' =
+			
+			CALCULATE(
+			    SUMX(
+			        BC_SalesOrderLineQueryforWO,
+			        COALESCE(BC_SalesOrderLineQueryforWO[Quantity], 0)
+			            - COALESCE(BC_SalesOrderLineQueryforWO[Quantity_Shipped], 0)
+			    ),
+			    CROSSFILTER(
+			        PBI_WorkOrderHeader[SalesOrder-Line],
+			        BC_SalesOrderLineQueryforWO[SO-Line WO],
+			        BOTH
+			    )
+			)
+		displayFolder: Sales
+		lineageTag: 2c7ff64f-f111-4573-9d98-cce023cc11ab
+
+	measure 'Due Days' =
+			DATEDIFF(
+			    TODAY(),
+			    MAX('PBI_Workcenters'[CALIBRATION DUE DATE]),
+			    DAY
+			)
+		formatString: 0
+		displayFolder: Work Center
+		lineageTag: b4ecd1f4-bc7c-465f-b4f6-cf8f7a5be4d0
+
+	measure Dued =
+			
+			CALCULATE(
+			    COUNTROWS('PBI_Workcenters'),
+			    FILTER(
+			        'PBI_Workcenters',
+			        NOT ISBLANK('PBI_Workcenters'[CALIBRATION DUE DATE])
+			            && 'PBI_Workcenters'[CALIBRATION DUE DATE] < TODAY()
+			    )
+			)
+		formatString: 0
+		displayFolder: Work Center
+		lineageTag: 14298201-1431-41b0-9155-999a381a7b3c
+
+	measure Calibrated =
+			
+			CALCULATE(
+			    COUNTROWS('PBI_Workcenters'),
+			    FILTER(
+			        'PBI_Workcenters',
+			        NOT ISBLANK('PBI_Workcenters'[CALIBRATION DUE DATE])
+			            && 'PBI_Workcenters'[CALIBRATION DUE DATE] > TODAY() + 45
+			    )
+			)
+		formatString: 0
+		displayFolder: Work Center
+		lineageTag: 74a43051-7379-4650-a472-9f9de89789be
+
+	measure '45 To Due' =
+			
+			CALCULATE(
+			    COUNTROWS('PBI_Workcenters'),
+			    FILTER(
+			        'PBI_Workcenters',
+			        NOT ISBLANK('PBI_Workcenters'[CALIBRATION DUE DATE])
+			            && 'PBI_Workcenters'[CALIBRATION DUE DATE] >= TODAY()
+			            && 'PBI_Workcenters'[CALIBRATION DUE DATE] <= TODAY() + 45
+			    )
+			)
+		formatString: 0
+		displayFolder: Work Center
+		lineageTag: 7c3d0697-e9f2-4822-b186-a65b7fe14f4e
+
+	partition 'The Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

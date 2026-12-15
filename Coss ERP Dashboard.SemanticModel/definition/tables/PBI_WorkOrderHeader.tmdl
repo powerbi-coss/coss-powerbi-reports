@@ -1,0 +1,595 @@
+table PBI_WorkOrderHeader
+	lineageTag: ec1ec3e8-2beb-4d12-bf9f-673eca6445fa
+
+	measure 'Reamining Pieces' =
+			CALCULATE(
+			    (SUM([Order Quantity]) - Sum([Completed Quantity]))*sum([CasePack Size])
+			)
+		lineageTag: 0b59f779-f4b6-41fb-90e3-2bfa02a45f29
+
+	/// Displays a text summary of the currently selected filters for work orders
+	measure '#Work Order Selected Filters' = ```
+			
+			VAR workOrderFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_WorkOrderHeader'[Work Order]), 'PBI_WorkOrderHeader'[Work Order], ", "))
+			VAR workOrderCount = COUNTROWS(DISTINCT('PBI_WorkOrderHeader'[Work Order]))
+			VAR workOrderAllCount = COUNTROWS(ALL('PBI_WorkOrderHeader'[Work Order]))
+			
+			VAR customerNameFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_WorkOrderHeader'[Customer Name]), 'PBI_WorkOrderHeader'[Customer Name], ", "))
+			VAR customerNameCount = COUNTROWS(DISTINCT('PBI_WorkOrderHeader'[Customer Name]))
+			VAR customerNameAllCount = COUNTROWS(ALL('PBI_WorkOrderHeader'[Customer Name]))
+			
+			VAR itemNumberFilter = CALCULATE(CONCATENATEX(DISTINCT('PBI_WorkOrderHeader'[Item Number]), 'PBI_WorkOrderHeader'[Item Number], ", "))
+			VAR itemNumberCount = COUNTROWS(DISTINCT('PBI_WorkOrderHeader'[Item Number]))
+			VAR itemNumberAllCount = COUNTROWS(ALL('PBI_WorkOrderHeader'[Item Number]))
+			
+			VAR dateMin = MIN('Date'[Date])
+			VAR dateMax = MAX('Date'[Date])
+			VAR dateFilter = IF(
+			    dateMin = dateMax, 
+			    FORMAT(dateMin, "MM/dd/yyyy"), 
+			    FORMAT(dateMin, "MM/dd/yyyy") & " - " & FORMAT(dateMax, "MM/dd/yyyy")
+			)
+			VAR dateCount = COUNTROWS(DISTINCT('Date'[Date]))
+			VAR dateAllCount = COUNTROWS(ALL('Date'[Date]))
+			
+			RETURN
+			"Work Order: " & 
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_WorkOrderHeader'[Work Order]), "All Selected",
+			    workOrderCount > 10, "Filter selected more than 10 values",
+			    TRUE(), workOrderFilter
+			) &
+			" | Customer Name: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_WorkOrderHeader'[Customer Name]), "All Selected",
+			    customerNameCount > 3, "Filter selected more than 3 values",
+			    TRUE(), customerNameFilter
+			) &
+			" | Item Number: " &
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED('PBI_WorkOrderHeader'[Item Number]), "All Selected",
+			    itemNumberCount > 3, "Filter selected more than 3 values",
+			    TRUE(), itemNumberFilter
+			) &
+			" | Date: " &
+			SWITCH(
+			    TRUE(),
+			    dateCount = dateAllCount, "All Selected",
+			    TRUE(), dateFilter
+			)
+			
+			```
+		displayFolder: Work Order
+		lineageTag: f88ca844-729f-438d-b112-bee2e420fcb1
+
+	column 'Work Order'
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: 471d3138-7e88-4d26-a990-4039ce8702af
+		summarizeBy: none
+		sourceColumn: Work Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Number'
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: e2510da1-eb8c-4864-bd0a-ec3e00e84443
+		summarizeBy: none
+		sourceColumn: Customer Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		sourceProviderType: nvarchar(200)
+		lineageTag: c8f11d9e-f748-40ec-bb24-27ebf5725c41
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Create Date'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		lineageTag: 718463e2-ed78-435d-8e3d-3614ede990ee
+		summarizeBy: none
+		sourceColumn: Create Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Part Number'
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: 2a14ae60-46d3-4542-b33d-df583814b032
+		summarizeBy: none
+		sourceColumn: Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Item Number'
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: 9050bcd8-2e8e-4ead-9b1e-64ea018504eb
+		summarizeBy: none
+		sourceColumn: BC Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Number'
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: 26d49016-d3d2-4100-93df-b6c289bcc7c4
+		summarizeBy: none
+		sourceColumn: Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Description'
+		dataType: string
+		sourceProviderType: nvarchar(200)
+		lineageTag: b7e44aaf-72d3-4d0a-837a-cadaf9709187
+		summarizeBy: none
+		sourceColumn: Item Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column UofM
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: 55783849-aa78-45c5-8949-f5bc3588497f
+		summarizeBy: none
+		sourceColumn: UofM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawing Number'
+		dataType: string
+		isNullable: false
+		sourceProviderType: nchar
+		lineageTag: a85ac534-218b-4385-bf22-c2d53a408e31
+		summarizeBy: none
+		sourceColumn: Drawing Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawing Name'
+		dataType: string
+		sourceProviderType: nvarchar(200)
+		lineageTag: 27d8bccb-5fd8-44a2-8dbd-80d0dade98d6
+		summarizeBy: none
+		sourceColumn: Drawing Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Type'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: d832e46a-1fda-4bd8-a378-7c0015b6ce6e
+		summarizeBy: none
+		sourceColumn: Part Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFQ Number'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: db759867-8125-4d15-bc92-5526983cec55
+		summarizeBy: none
+		sourceColumn: RFQ Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custumer PO Number'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: f1eb9a4c-0496-487c-ad80-8f63c1ccc6c9
+		summarizeBy: none
+		sourceColumn: Custumer PO Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Start Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ea7eb8bd-fbf9-40c1-a460-6dc2497842a6
+		summarizeBy: none
+		sourceColumn: Planned Start Date
+
+		variation Variation
+			isDefault
+			relationship: c47b1158-b05f-408a-b45c-053e598b288b
+			defaultHierarchy: LocalDateTable_3a8f5aec-f7b8-4b4a-ba83-1f21f424ee5f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		lineageTag: b1816189-cc51-428e-b343-1af5fcdff0b3
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		variation Variation
+			isDefault
+			relationship: 35e98459-9d38-4c01-8949-823f49b1a4d0
+			defaultHierarchy: LocalDateTable_ef186646-68be-4da7-bd74-da9709dff5a9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order Quantity'
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 84761dbd-b29c-4dbf-86a6-606e81af7143
+		summarizeBy: sum
+		sourceColumn: Order Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed Quantity'
+		dataType: int64
+		isNullable: false
+		lineageTag: 95dc5385-f7ed-426b-9913-c61c865e2090
+		summarizeBy: sum
+		sourceColumn: Completed Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Planned Cost'
+		dataType: double
+		isNullable: false
+		sourceProviderType: decimal(19, 5)
+		lineageTag: c51551b0-07c5-4cf5-9fb6-c43b35a4dc26
+		summarizeBy: sum
+		sourceColumn: Total Planned Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WO Status'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: 472d6f67-ca47-458c-8943-eef5aa91e77c
+		summarizeBy: none
+		sourceColumn: WO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO State'
+		dataType: string
+		isNullable: false
+		sourceProviderType: char
+		lineageTag: 31317e8e-5d52-47ec-864f-de2a42e317e4
+		summarizeBy: none
+		sourceColumn: WO State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revision
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: a51960bd-983e-4a93-96be-eb1110f92994
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping City'
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 7884a991-c9c7-4a7c-b475-d7e65fbbb180
+		summarizeBy: none
+		sourceColumn: Shipping City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping State'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: e1a3a7aa-1fff-495e-8e8c-f70aad4309e3
+		summarizeBy: none
+		sourceColumn: Shipping State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Operation Scanned'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: cd25f645-974a-4e8e-bbf3-98643b6a2b94
+		summarizeBy: none
+		sourceColumn: Last Operation Scanned
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Date Operation Scanned'
+		dataType: dateTime
+		formatString: m/d/yy
+		sourceProviderType: date
+		lineageTag: 73b512a4-be2a-401c-9610-2b4b1a0b5c2f
+		summarizeBy: none
+		sourceColumn: Last Date Operation Scanned
+
+		variation Variation
+			isDefault
+			relationship: de123bfc-8825-4b57-a7e8-b98f66de19fb
+			defaultHierarchy: LocalDateTable_cc9031be-35cd-45b1-8b2f-e8114773f494.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Last Completion Date'
+		dataType: dateTime
+		formatString: d mmmm\, yyyy
+		sourceProviderType: date
+		lineageTag: 04cf0ad1-c712-475b-b9f6-d39b2afba3d6
+		summarizeBy: none
+		sourceColumn: Last Completion Date
+
+		variation Variation
+			isDefault
+			relationship: b051125f-88a1-4337-9464-bf833fe2ea3c
+			defaultHierarchy: LocalDateTable_bc405435-fb57-42a9-9b96-39c826ea8e1b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Last Completion Create Date'
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: cff996b1-07a6-408c-9d31-2ed46e1f228e
+		summarizeBy: none
+		sourceColumn: Last Completion Create Date
+
+		variation Variation
+			isDefault
+			relationship: 8dc1457e-1f2c-44ea-adaf-52e45571bf3b
+			defaultHierarchy: LocalDateTable_c3065fa3-c048-4de3-905f-e5fb7fa8e9dd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ActualHours
+		dataType: double
+		isNullable: false
+		sourceProviderType: decimal(38, 6)
+		lineageTag: df0fa277-b1bb-40f5-8c63-19c53db12c1f
+		summarizeBy: sum
+		sourceColumn: ActualHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedHours
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 22c44521-7172-4a45-bb04-2308f5cf5313
+		summarizeBy: sum
+		sourceColumn: PlannedHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operation Currently Working'
+		dataType: string
+		sourceProviderType: nchar
+		lineageTag: a6cc2397-7174-4659-86bb-5b7e96df4bf0
+		summarizeBy: none
+		sourceColumn: Operation Currently Working
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Last Scan'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8ce47b76-afd0-4d6c-bf06-464cab2508af
+		summarizeBy: sum
+		sourceColumn: Days Since Last Scan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'InActive Days'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 817a7f73-ca9a-4cd6-a07f-300591e9d187
+		summarizeBy: sum
+		sourceColumn: InActive Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column Today
+		dataType: string
+		lineageTag: 13b9613a-c4f5-41ce-a7bb-b9217a530c7c
+		summarizeBy: none
+		sourceColumn: Today
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration of WO Delays'
+		dataType: int64
+		formatString: 0
+		lineageTag: b375b25d-4b9a-47e4-bbc9-06a831ce1e66
+		summarizeBy: sum
+		sourceColumn: Duration of WO Delays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Originator
+		dataType: string
+		lineageTag: 830c056f-dfe2-4703-8417-57f5eb045722
+		summarizeBy: none
+		sourceColumn: Originator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Scan Buckets'
+		dataType: string
+		lineageTag: 48de0d40-e75c-4116-ba24-296863680fd1
+		summarizeBy: none
+		sourceColumn: Last Scan Buckets
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufacturing Location'
+		dataType: string
+		lineageTag: 77201b72-55c8-446f-b933-ff27ab80cb2a
+		summarizeBy: none
+		sourceColumn: Manufacturing Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 5f03cc06-b6a9-43fb-9322-e5edb9acbe48
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Desc'
+		dataType: string
+		lineageTag: 4441ec6b-1deb-4701-b395-9e89d6d39d56
+		summarizeBy: none
+		sourceColumn: Project Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Type'
+		dataType: string
+		lineageTag: 4f404dfd-78a9-4223-95a5-199c1ecb4307
+		summarizeBy: none
+		sourceColumn: Project Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CasePack Size'
+		dataType: int64
+		formatString: 0
+		lineageTag: b100c0ed-f92e-45d2-b8f7-fb8cc7356bf4
+		summarizeBy: sum
+		sourceColumn: CasePack Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Man Loc'
+		dataType: string
+		lineageTag: a8da104b-b4b7-4547-b948-423bf548424b
+		summarizeBy: none
+		sourceColumn: Man Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specification
+		dataType: string
+		lineageTag: 8011a8ac-537f-4461-9796-9be76c1ef5f3
+		summarizeBy: none
+		sourceColumn: Specification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order Number'
+		dataType: string
+		lineageTag: 5ea36e91-ca4a-48e2-95f4-41b906254ec8
+		summarizeBy: none
+		sourceColumn: Sales Order Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order Line Number'
+		dataType: string
+		lineageTag: cecece62-a81c-44b7-bdee-09884fd72d68
+		summarizeBy: none
+		sourceColumn: Sales Order Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdLineIdent
+		dataType: string
+		lineageTag: 7c940491-5c71-46ab-b16d-9f9593b6d9c3
+		summarizeBy: none
+		sourceColumn: SaleOrdLineIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrder-Line
+		dataType: string
+		lineageTag: 9333e6ae-8a90-4bac-964d-2d83eb77ae9d
+		summarizeBy: none
+		sourceColumn: SalesOrder-Line
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Create Date Hierarchy'
+		lineageTag: e2f08bd2-e40a-4b17-870d-60129b7a5884
+
+		level 'Create Date'
+			lineageTag: 1d0b0ce8-8471-4d00-91ac-be8259e07e3c
+			column: 'Create Date'
+
+	partition PBI_WorkOrderHeader-af8d2e29-a921-4330-b606-46708674c536 = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WorkOrderHeader = Source{[Schema="dbo",Item="PBI_WorkOrderHeader"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_PBI_WorkOrderHeader, each Date.IsInCurrentYear([Create Date]) or Date.IsInPreviousYear([Create Date])),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"Create Date", type date}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Due Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Performance", each [Due Date]-[Last Completion Date]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Performance"}),
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Removed Columns", {{"Create Date", type text}, {"Planned Start Date", type text}, {"Due Date", type text}, {"Order Quantity", type text}, {"Completed Quantity", type text}, {"Total Planned Cost", type text}, {"Last Date Operation Scanned", type text}, {"Last Completion Date", type text}, {"Last Completion Create Date", type text}, {"ActualHours", type text}, {"PlannedHours", type text}, {"Days Since Last Scan", type text}, {"InActive Days", type text}}, "en-US"),{{"Work Order", Text.Trim, type text}, {"Customer Number", Text.Trim, type text}, {"Customer Name", Text.Trim, type text}, {"Create Date", Text.Trim, type text}, {"Part Number", Text.Trim, type text}, {"BC Item Number", Text.Trim, type text}, {"Item Number", Text.Trim, type text}, {"Item Description", Text.Trim, type text}, {"UofM", Text.Trim, type text}, {"Drawing Number", Text.Trim, type text}, {"Drawing Name", Text.Trim, type text}, {"Part Type", Text.Trim, type text}, {"RFQ Number", Text.Trim, type text}, {"Custumer PO Number", Text.Trim, type text}, {"Planned Start Date", Text.Trim, type text}, {"Due Date", Text.Trim, type text}, {"Order Quantity", Text.Trim, type text}, {"Completed Quantity", Text.Trim, type text}, {"Total Planned Cost", Text.Trim, type text}, {"WO Status", Text.Trim, type text}, {"WO State", Text.Trim, type text}, {"Revision", Text.Trim, type text}, {"Shipping City", Text.Trim, type text}, {"Shipping State", Text.Trim, type text}, {"Last Operation Scanned", Text.Trim, type text}, {"Last Date Operation Scanned", Text.Trim, type text}, {"Last Completion Date", Text.Trim, type text}, {"Last Completion Create Date", Text.Trim, type text}, {"ActualHours", Text.Trim, type text}, {"PlannedHours", Text.Trim, type text}, {"Operation Currently Working", Text.Trim, type text}, {"Days Since Last Scan", Text.Trim, type text}, {"InActive Days", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"Work Order", Text.Clean, type text}, {"Customer Number", Text.Clean, type text}, {"Customer Name", Text.Clean, type text}, {"Create Date", Text.Clean, type text}, {"Part Number", Text.Clean, type text}, {"BC Item Number", Text.Clean, type text}, {"Item Number", Text.Clean, type text}, {"Item Description", Text.Clean, type text}, {"UofM", Text.Clean, type text}, {"Drawing Number", Text.Clean, type text}, {"Drawing Name", Text.Clean, type text}, {"Part Type", Text.Clean, type text}, {"RFQ Number", Text.Clean, type text}, {"Custumer PO Number", Text.Clean, type text}, {"Planned Start Date", Text.Clean, type text}, {"Due Date", Text.Clean, type text}, {"Order Quantity", Text.Clean, type text}, {"Completed Quantity", Text.Clean, type text}, {"Total Planned Cost", Text.Clean, type text}, {"WO Status", Text.Clean, type text}, {"WO State", Text.Clean, type text}, {"Revision", Text.Clean, type text}, {"Shipping City", Text.Clean, type text}, {"Shipping State", Text.Clean, type text}, {"Last Operation Scanned", Text.Clean, type text}, {"Last Date Operation Scanned", Text.Clean, type text}, {"Last Completion Date", Text.Clean, type text}, {"Last Completion Create Date", Text.Clean, type text}, {"ActualHours", Text.Clean, type text}, {"PlannedHours", Text.Clean, type text}, {"Operation Currently Working", Text.Clean, type text}, {"Days Since Last Scan", Text.Clean, type text}, {"InActive Days", Text.Clean, type text}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Cleaned Text",{{"Work Order", type text}, {"Customer Number", type text}, {"Customer Name", type text}, {"Create Date", type date}, {"Part Number", type text}, {"BC Item Number", type text}, {"Item Number", type text}, {"Item Description", type text}, {"UofM", type text}, {"Drawing Number", type text}, {"Drawing Name", type text}, {"Part Type", type text}, {"RFQ Number", type text}, {"Custumer PO Number", type text}, {"Planned Start Date", type datetime}, {"Due Date", type date}, {"Order Quantity", Int64.Type}, {"Completed Quantity", Int64.Type}, {"Total Planned Cost", type number}, {"WO Status", type text}, {"WO State", type text}, {"Revision", type text}, {"Shipping City", type text}, {"Shipping State", type text}, {"Last Operation Scanned", type text}, {"Last Date Operation Scanned", type date}, {"Last Completion Date", type date}, {"Last Completion Create Date", type date}, {"ActualHours", type number}, {"PlannedHours", type number}, {"Operation Currently Working", type text}, {"Days Since Last Scan", Int64.Type}, {"InActive Days", Int64.Type}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type2", {{"Planned Start Date", type datetime}}, "en-US"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"Planned Start Date", type date}}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Changed Type3",{{"WO Status", Text.Lower, type text}}),
+				    #"Capitalized Each Word1" = Table.TransformColumns(#"Lowercased Text",{{"WO Status", Text.Proper, type text}, {"Revision", Text.Proper, type text}, {"Last Operation Scanned", Text.Proper, type text}}),
+				    #"Add Today Column" = Table.AddColumn(#"Capitalized Each Word1", "Today", each Date.From(DateTime.LocalNow())),
+				    #"Inserted Date Subtraction" = Table.AddColumn(#"Add Today Column", "Subtraction", each Duration.Days([Last Completion Date] - [Due Date]), Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Date Subtraction",{{"Subtraction", "Duration of WO Delays"}}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns",{{"Last Completion Date", type date}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type4", "Last Scan Buckets", each if [Days Since Last Scan] >= 29 then "29 and More" else if [Days Since Last Scan] >= 11 then "11-28 Days" else if [Days Since Last Scan] > 0 then "0-10 Days" else null),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Added Conditional Column", {{"Last Scan Buckets", null}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Replaced Errors",{{"Last Operation Scanned", Text.Upper, type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Uppercased Text", "Man Loc", each if Text.Contains([Manufacturing Location], "G&G") then "G&G" else [Manufacturing Location]),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"CasePack Size", Int64.Type}})
+				in
+				    #"Changed Type5"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

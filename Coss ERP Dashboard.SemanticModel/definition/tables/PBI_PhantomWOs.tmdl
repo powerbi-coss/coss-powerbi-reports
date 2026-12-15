@@ -1,0 +1,211 @@
+table PBI_PhantomWOs
+	lineageTag: 5060503e-e07a-4317-801c-0cd3bef1c58b
+
+	measure 'topline color' =
+			
+			VAR line = SELECTEDVALUE ( 'PBI_PhantomWOs'[LineNumber] )
+			RETURN
+			    IF (
+			        ISBLANK ( line ),
+			        BLANK (),
+			        IF ( CONTAINSSTRING ( line, "." ), "#FFFFFF", "#CEE3E6" )
+			    )
+		lineageTag: 662a4e3c-2234-4478-846d-86a6dcb7a976
+
+	column WO
+		dataType: string
+		lineageTag: 8c3edfef-8f01-4d05-8101-917fa6d3815d
+		summarizeBy: none
+		sourceColumn: WO
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: string
+		lineageTag: af277adc-03e9-481d-8b8e-2ad0e2fe03ef
+		summarizeBy: none
+		sourceColumn: LineNumber
+		sortByColumn: LineSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrawNumber
+		dataType: string
+		lineageTag: 06d40961-d433-4e7d-aa64-4db6387a4319
+		summarizeBy: none
+		sourceColumn: DrawNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrawName
+		dataType: string
+		lineageTag: 6f3c8ab3-5f79-42bd-8321-53f633f36650
+		summarizeBy: none
+		sourceColumn: DrawName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revision
+		dataType: string
+		lineageTag: b059dc60-64f9-42c5-bca1-0ce1d07b077d
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyType
+		dataType: string
+		lineageTag: ee0239c4-1763-4453-9f9b-a16f45209cbc
+		summarizeBy: none
+		sourceColumn: QtyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 2468a629-9323-443b-8849-657e560ed545
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AlocQty
+		dataType: double
+		lineageTag: bbe04dd9-4d86-4a77-b074-f49a985f9d1b
+		summarizeBy: sum
+		sourceColumn: AlocQty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SaleOrdNum
+		dataType: string
+		lineageTag: 6371ef6c-75a6-4929-970a-3a1ae1ec8aff
+		summarizeBy: none
+		sourceColumn: SaleOrdNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdLineNum
+		dataType: string
+		lineageTag: 6f38bca7-a6d0-4083-bbcf-89065349d874
+		summarizeBy: none
+		sourceColumn: SaleOrdLineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdLineIdent
+		dataType: string
+		lineageTag: b86d85bf-7065-4bbd-9b39-0893379c84d4
+		summarizeBy: none
+		sourceColumn: SaleOrdLineIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedStartTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fef48967-fb52-4b57-b2f6-9d0f1f2cb75f
+		summarizeBy: none
+		sourceColumn: PlannedStartTime
+
+		variation Variation
+			isDefault
+			relationship: a50a1768-1317-47f9-8d7a-9278d9453799
+			defaultHierarchy: LocalDateTable_51d7610a-94ff-484b-80f3-68241d2cce99.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedEndTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c3109945-86c9-44e2-b9c7-3f2ec45bc828
+		summarizeBy: none
+		sourceColumn: PlannedEndTime
+
+		variation Variation
+			isDefault
+			relationship: 485140a9-8fea-41a1-b3f1-a86ca08ad71c
+			defaultHierarchy: LocalDateTable_9d3c9ce4-20ad-457a-bee7-a81dc4c1e81f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceBOMIdent
+		dataType: string
+		lineageTag: 5ffd20d4-d43a-41da-80d4-76ea97df4f2b
+		summarizeBy: none
+		sourceColumn: SourceBOMIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceBOMNumber
+		dataType: string
+		lineageTag: 8160fb97-31f6-40a9-9e66-d88fc420d1b4
+		summarizeBy: none
+		sourceColumn: SourceBOMNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Location'
+		dataType: string
+		lineageTag: 3765c608-01cc-48de-a273-90af8f325364
+		summarizeBy: none
+		sourceColumn: Phantom Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Status'
+		dataType: string
+		lineageTag: 6f0ec7d0-2cfb-45d9-98c6-70125fc92c76
+		summarizeBy: none
+		sourceColumn: Phantom Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 1cd2067d-9c4d-448d-8e24-f2d85d0e0aeb
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 5438dc16-ae55-40c5-8108-b7db451f52f3
+		summarizeBy: sum
+		sourceColumn: LineSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_PhantomWOs = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WoEstCompGroupedPhantom = Source{[Schema="dbo",Item="PBI_PhantomWOs"]}[Data],
+				    #"Cleaned Text" = Table.TransformColumns(dbo_PBI_WoEstCompGroupedPhantom,{{"Description", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Description", Text.Trim, type text}}),
+				    #"Added LineSort" = Table.AddColumn(#"Trimmed Text", "LineSort", each
+				        if [LineNumber] = null or Text.Trim([LineNumber]) = "" then null
+				        else
+				            let
+				                p = List.Transform(Text.Split(Text.Trim([LineNumber]), "."), Number.From),
+				                q = p & List.Repeat({0}, 5 - List.Count(p))
+				            in
+				                q{0} * 1000000000000 + q{1} * 1000000000 + q{2} * 1000000 + q{3} * 1000 + q{4},
+				        Int64.Type)
+				in
+				    #"Added LineSort"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

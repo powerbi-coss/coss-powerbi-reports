@@ -1,0 +1,400 @@
+table BC_ItemLedgerEntries
+	lineageTag: 0e346865-aeda-4c82-8ce6-b2aeb2929212
+
+	column entryNo
+		dataType: int64
+		formatString: 0
+		lineageTag: c6be1594-e228-486a-af04-eedb76cef3a0
+		summarizeBy: sum
+		sourceColumn: entryNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column postingDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 25e0116f-5c13-4bda-a416-87fc38d210ca
+		summarizeBy: none
+		sourceColumn: postingDate
+
+		variation Variation
+			isDefault
+			relationship: 64ea6101-aa42-4c91-a5ae-f9e94835878b
+			defaultHierarchy: LocalDateTable_cd21df1d-3d23-4136-b2ef-9220383b3567.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column entryType
+		dataType: string
+		lineageTag: 9f794088-03df-4f3e-8a57-3be13eb394b4
+		summarizeBy: none
+		sourceColumn: entryType
+
+		annotation SummarizationSetBy = Automatic
+
+	column documentType
+		dataType: string
+		lineageTag: a2dffe4d-329c-4511-a197-2139203539bb
+		summarizeBy: none
+		sourceColumn: documentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column documentNo
+		dataType: string
+		lineageTag: 37ae219e-2a95-4a67-b9bc-bb0458821327
+		summarizeBy: none
+		sourceColumn: documentNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column documentLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 33dde910-d0d3-45c7-b071-ee2388b52682
+		summarizeBy: sum
+		sourceColumn: documentLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemNo
+		dataType: string
+		lineageTag: 2d2a79a8-c97d-411e-ace4-e67d397cf4bc
+		summarizeBy: none
+		sourceColumn: itemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column variantCode
+		dataType: string
+		lineageTag: 1ac38c96-8d03-409a-ad16-cca319ecef99
+		summarizeBy: none
+		sourceColumn: variantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: bb0c2381-54ee-4808-ac40-d5499583c8af
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column globalDimensionOneCode
+		dataType: string
+		lineageTag: 43b42a3b-f3bd-4586-b21e-1cb1ee4834fc
+		summarizeBy: none
+		sourceColumn: globalDimensionOneCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column globalDimensionTwoCode
+		dataType: string
+		lineageTag: 08a4dd95-332d-4660-a0b5-e20fa99aba64
+		summarizeBy: none
+		sourceColumn: globalDimensionTwoCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column expirationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3edba20f-0af3-4b53-865b-8699ea197f42
+		summarizeBy: none
+		sourceColumn: expirationDate
+
+		variation Variation
+			isDefault
+			relationship: 73539ddd-63a9-4d7a-83b3-4ee7ffe25da9
+			defaultHierarchy: LocalDateTable_cdb60b8f-1fb3-4d5b-8cb3-29783d8d6b6b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column serialNo
+		dataType: string
+		lineageTag: 5bd30400-7953-437b-80a5-49fd7dc16867
+		summarizeBy: none
+		sourceColumn: serialNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column lotNo
+		dataType: string
+		lineageTag: 1a675fae-8197-4be7-ae65-e3a669ce78a4
+		summarizeBy: none
+		sourceColumn: lotNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column packageNo
+		dataType: string
+		lineageTag: b13a9734-076a-4583-8ed5-7bd458b87120
+		summarizeBy: none
+		sourceColumn: packageNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column locationCode
+		dataType: string
+		lineageTag: 5406c96a-f677-43f9-84a2-1ffb8de1ffcf
+		summarizeBy: none
+		sourceColumn: locationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4f314927-4c78-4b81-9ba2-ea9416f3d5e4
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoicedQuantity
+		dataType: double
+		lineageTag: 4d84a7c9-fd64-43b1-aea5-0d13fbcf7bc4
+		summarizeBy: sum
+		sourceColumn: invoicedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column remainingQuantity
+		dataType: double
+		lineageTag: 0bf74c10-afd8-41c6-927c-6e5a96197493
+		summarizeBy: sum
+		sourceColumn: remainingQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shippedQtyNotReturned
+		dataType: double
+		lineageTag: 7f008ec2-0950-4c44-bd74-f1073a38c394
+		summarizeBy: sum
+		sourceColumn: shippedQtyNotReturned
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reservedQuantity
+		dataType: double
+		lineageTag: 116f9af5-3d25-44a5-aa20-00ddc82af563
+		summarizeBy: sum
+		sourceColumn: reservedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qtyPerUnitOfMeasure
+		dataType: double
+		lineageTag: d25e7ef3-2903-41e3-8cc6-7f55a0a91407
+		summarizeBy: sum
+		sourceColumn: qtyPerUnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitOfMeasureCode
+		dataType: string
+		lineageTag: 6101bdc7-0b2c-4dbd-b8e6-df21d1b4b78d
+		summarizeBy: none
+		sourceColumn: unitOfMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesAmountExpected
+		dataType: double
+		lineageTag: 8b402f64-8980-435d-9459-899407293e27
+		summarizeBy: sum
+		sourceColumn: salesAmountExpected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column salesAmountActual
+		dataType: double
+		lineageTag: 60e725d2-7c13-481f-86a7-732068553bf2
+		summarizeBy: sum
+		sourceColumn: salesAmountActual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costAmountExpected
+		dataType: double
+		lineageTag: f9156c82-1ae2-414e-8d58-73bcf949f102
+		summarizeBy: sum
+		sourceColumn: costAmountExpected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costAmountActual
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ae82254a-6ff7-4a7b-8474-8666cfbfd0b2
+		summarizeBy: sum
+		sourceColumn: costAmountActual
+
+		annotation SummarizationSetBy = Automatic
+
+	column costAmountNonInvTbl
+		dataType: double
+		lineageTag: 59f73b46-6d7e-4dae-a350-cc408dc21cd5
+		summarizeBy: sum
+		sourceColumn: costAmountNonInvTbl
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costAmountExpectedACY
+		dataType: double
+		lineageTag: a46a226a-913f-48b6-a932-13a07f155e8f
+		summarizeBy: sum
+		sourceColumn: costAmountExpectedACY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costAmountActualACY
+		dataType: double
+		lineageTag: d2888631-3a26-494b-a2e4-3a5ce91d22b2
+		summarizeBy: sum
+		sourceColumn: costAmountActualACY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costAmountNonInvTblACY
+		dataType: double
+		lineageTag: b8bb30f2-9494-4b07-a578-234525b77e2d
+		summarizeBy: sum
+		sourceColumn: costAmountNonInvTblACY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column orderType
+		dataType: string
+		lineageTag: 90ea6bf3-3e1e-4c10-8774-b69937855fc5
+		summarizeBy: none
+		sourceColumn: orderType
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderNo
+		dataType: string
+		lineageTag: 77e2ad82-4bf5-4307-8ad8-21abe68640bc
+		summarizeBy: none
+		sourceColumn: orderNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f0518ca-3d4b-40ab-b978-cad4eac4c7fc
+		summarizeBy: sum
+		sourceColumn: orderLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column prodOrderCompLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 21c593fa-14a8-443f-a1d0-59cda0d4da30
+		summarizeBy: sum
+		sourceColumn: prodOrderCompLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobNo
+		dataType: string
+		lineageTag: 51a39dbe-9f2a-4aa3-9b7f-f1d195990aec
+		summarizeBy: none
+		sourceColumn: jobNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobTaskNo
+		dataType: string
+		lineageTag: f5d2f695-1c36-4f66-8fac-8916707585e1
+		summarizeBy: none
+		sourceColumn: jobTaskNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimensionSetID
+		dataType: int64
+		formatString: 0
+		lineageTag: cb9a09e6-5887-43ad-9c5b-fb44545ef656
+		summarizeBy: count
+		sourceColumn: dimensionSetID
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourceType
+		dataType: string
+		lineageTag: a76e659d-dd8b-46e9-ad2a-4f4f2e66482d
+		summarizeBy: none
+		sourceColumn: sourceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourceNo
+		dataType: string
+		lineageTag: 92ff3fac-7ca6-4dd4-8f0c-bb09f3db67f3
+		summarizeBy: none
+		sourceColumn: sourceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column partNo
+		dataType: string
+		lineageTag: 722a639a-8925-4303-8931-7b3027dd2708
+		summarizeBy: none
+		sourceColumn: partNo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_ItemLedgerEntries = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="cossItemLedgerEntries",Signature="table"]}[Data],
+				    #"Filtered Rows1" = Table.SelectRows(Table, each ([entryType] <> "Transfer")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows1",{"itemNo_Link", "unitOfMeasureCode_Link", "jobNo_Link", "jobTaskNo_Link", "ETag", "shortcutDimensionThreeCode", "shortcutDimensionFourCode", "shortcutDimensionFiveCode", "shortcutDimensionSixCode", "shortcutDimensionSevenCode", "shortcutDimensionEightCode", "completelyInvoiced", "open", "dropShipment", "assembleToOrder", "appliedEntryToAdjust"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Columns",{{"itemNo", Order.Ascending}}),
+				    #"Sorted Rows2" = Table.Sort(#"Sorted Rows",{{"postingDate", Order.Ascending}}),
+				    #"Sorted Rows1" = Table.Sort(#"Sorted Rows2",{{"entryNo", Order.Ascending}})
+				in
+				    #"Sorted Rows1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

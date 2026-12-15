@@ -1,0 +1,322 @@
+table PBI_WOLogins
+	lineageTag: 5f8e95ef-0159-406e-ae31-22cfd4277de1
+
+	column 'Work Order'
+		dataType: string
+		lineageTag: 083030a3-a576-457d-8abc-cc96724fca6c
+		summarizeBy: none
+		sourceColumn: Work Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operation
+		dataType: string
+		lineageTag: 064c8eb3-b611-451e-98ad-1d377911f16c
+		summarizeBy: none
+		sourceColumn: Operation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operation Category'
+		dataType: string
+		lineageTag: 1fb80c6e-b0ea-407f-afd2-d305f955944f
+		summarizeBy: none
+		sourceColumn: Operation Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Center'
+		dataType: string
+		lineageTag: 96918279-0fc3-4ee2-895b-0a621534c3d4
+		summarizeBy: none
+		sourceColumn: Work Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Item Number'
+		dataType: string
+		lineageTag: 154ba6f5-3449-48e9-9e8c-236ded65d3a6
+		summarizeBy: none
+		sourceColumn: BC Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Part Number'
+		dataType: string
+		lineageTag: 84175138-9690-4143-8ecd-e5835a3b722b
+		summarizeBy: none
+		sourceColumn: BC Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Type'
+		dataType: string
+		lineageTag: bdbc0a92-9748-4e5d-b247-9263fb9311f5
+		summarizeBy: none
+		sourceColumn: Part Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Number'
+		dataType: string
+		lineageTag: f1015de4-dc19-48f7-8d5e-da06e74f2d8c
+		summarizeBy: none
+		sourceColumn: PO Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ff8b2fbe-b563-4aaa-aa9f-66a0ea7c6b25
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		variation Variation
+			isDefault
+			relationship: 39168a67-ec45-4c8a-92c0-449c8be7e51e
+			defaultHierarchy: LocalDateTable_6a4c779d-82e9-445e-b6e3-f53a18fe4cdb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6cdd7e3f-cfd6-4f31-bc57-fd54c7f864c4
+		summarizeBy: none
+		sourceColumn: End Date
+
+		variation Variation
+			isDefault
+			relationship: 0b289a99-7e40-46a4-b480-d9c7ff03f76e
+			defaultHierarchy: LocalDateTable_18f6072f-56b3-4cb2-869c-f7587fb4fe9f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalLogTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: d1450ebc-d86c-49e5-b580-858b65e7bfa2
+		summarizeBy: sum
+		sourceColumn: TotalLogTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalBreakTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: e6886930-9d6e-4593-b40e-2e654b9138be
+		summarizeBy: sum
+		sourceColumn: TotalBreakTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: abf6fd5b-8701-47a5-a8dd-32843dc221fa
+		summarizeBy: sum
+		sourceColumn: RegTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2227d005-ee69-4c38-87a9-cc7539cfd600
+		summarizeBy: sum
+		sourceColumn: OverTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegPayRatePerHour
+		dataType: double
+		lineageTag: 32405347-d590-4106-b51a-eef004f95e26
+		summarizeBy: sum
+		sourceColumn: RegPayRatePerHour
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OverPayRatePerHour
+		dataType: double
+		lineageTag: db287c21-c1d0-4d10-84a3-29b2d7ecfc24
+		summarizeBy: sum
+		sourceColumn: OverPayRatePerHour
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClosedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a5d1c8-9788-46a9-83f3-7a527238498a
+		summarizeBy: sum
+		sourceColumn: ClosedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: 044c2f86-de17-4be5-9bb7-1910b32b4cfa
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Operation Time'
+		dataType: double
+		lineageTag: ae96709d-dbc2-41ec-af60-cf7beb8b272f
+		summarizeBy: sum
+		sourceColumn: WO Operation Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustIdent
+		dataType: string
+		lineageTag: c3d31962-6fc6-4263-a815-235fcb41803f
+		summarizeBy: none
+		sourceColumn: CustIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: d7a05b47-3504-4f2a-9f47-53427872c67d
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNum
+		dataType: string
+		lineageTag: 624a077d-3d56-4083-ad8e-1f5a6f5fe770
+		summarizeBy: none
+		sourceColumn: EmployeeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnWorkStationId
+		dataType: string
+		lineageTag: ac3d09b7-2d25-41ea-b1fe-4964af0c1c6a
+		summarizeBy: none
+		sourceColumn: OnWorkStationId
+
+		annotation SummarizationSetBy = Automatic
+
+	column OffWorkStationId
+		dataType: string
+		lineageTag: 6ae1736f-f22a-4fa1-9ec2-ba8ee1ee462c
+		summarizeBy: none
+		sourceColumn: OffWorkStationId
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransInDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 093a1711-9367-4a3e-9276-0ffd5231c29f
+		summarizeBy: none
+		sourceColumn: TransInDate
+
+		variation Variation
+			isDefault
+			relationship: b166dcf2-783f-4197-9fce-2185d674443d
+			defaultHierarchy: LocalDateTable_56005110-23a6-4eab-aac4-b8c8b2e0a404.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransInTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: ea3da2fd-da5c-4270-b73e-b8634e42abb4
+		summarizeBy: none
+		sourceColumn: TransInTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column CalcInDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c793cc73-a4aa-4d0e-9cf2-692c98c6c3b1
+		summarizeBy: none
+		sourceColumn: CalcInDate
+
+		variation Variation
+			isDefault
+			relationship: bad3d713-2b70-4175-a8f0-3a79f1b50b38
+			defaultHierarchy: LocalDateTable_4f3881ac-3415-4f5c-a264-1eb3b075595e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CalcInTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 39bb96de-5f2b-484e-83ca-0f340093941e
+		summarizeBy: none
+		sourceColumn: CalcInTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'WO Qty'
+		dataType: double
+		lineageTag: 353860df-3f3e-4d5a-8d11-fa62cc8a3d9b
+		summarizeBy: sum
+		sourceColumn: WO Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Op Compl Qty'
+		dataType: double
+		lineageTag: 5bb80572-ab4f-456e-bd4d-c82b45d2ad2c
+		summarizeBy: sum
+		sourceColumn: Op Compl Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Department
+		dataType: string
+		lineageTag: 81051a60-67fa-442c-995c-b4e6c5f9d74f
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOLogins = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WOLogins = Source{[Schema="dbo",Item="PBI_WOLogins"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dbo_PBI_WOLogins,{{"WorkCenter", "Work Center"}}),
+				    Custom1 = Table.AddColumn(#"Renamed Columns", "Now", each (DateTime.LocalNow())),
+				    #"Changed Type1" = Table.TransformColumnTypes(Custom1,{{"Now", type datetime}}),
+				    #"Inserted Time Subtraction" = Table.AddColumn(#"Changed Type1", "Subtraction", each [Now] - [Start Date], type duration),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Inserted Time Subtraction",{{"Subtraction", type duration}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Subtraction", "WO Operation Time"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"Now"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Removed Columns",{"FirstName", "LastName"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Full Name")
+				in
+				    #"Merged Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

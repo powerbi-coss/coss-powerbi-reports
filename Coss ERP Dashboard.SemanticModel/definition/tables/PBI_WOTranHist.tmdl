@@ -1,0 +1,860 @@
+table PBI_WOTranHist
+	lineageTag: a3554927-347c-47a2-a9d1-45ae3b9555b5
+
+	measure 'Actual Hours Base' =
+			
+			CALCULATE(
+			    SUM(PBI_WOTranHist[Actual Hours]),
+			    REMOVEFILTERS(PBI_WOTranHist[LineItemType]),
+			    PBI_WOTranHist[LineItemType] = "Operation"
+			)
+		lineageTag: 647016e8-1eaa-45e2-87a0-6b0727ecb751
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Hrs' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR RowHasData =
+			    COALESCE(
+			        [Total Cost],
+			        [Actual Hours Base]
+			    )
+			
+			VAR RunningHours =
+			    CALCULATE(
+			        [Actual Hours Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(RowHasData),
+			    BLANK(),
+			    RunningHours
+			)
+		lineageTag: bb27cbfc-7db9-4471-886f-92db93e08527
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentWeekCost = [Total Cost Current Week]
+			
+			VAR RunningCost =
+			    CALCULATE(
+			        [Total Cost Current Week],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentWeekCost),
+			    BLANK(),
+			    RunningCost
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c2f5dc83-fafc-4dbe-9cf6-0b8236f3dd0a
+
+	measure 'Hrs Change' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentRunning =
+			    [Actual Hrs]
+			
+			VAR PreviousRunning =
+			    CALCULATE(
+			        [Actual Hours Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentRunning),
+			    BLANK(),
+			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
+			)
+		lineageTag: 32f14922-77c6-4bd3-ab83-b8964447f7c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Service Cost Base' =
+			
+			CALCULATE(
+			    SUM(PBI_WOTranHist[TotalCost]),
+			    REMOVEFILTERS(PBI_WOTranHist[LineItemType]),
+			    PBI_WOTranHist[LineItemType] = "Service"
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 2eb2a6be-e829-450e-827a-0e6fb681a579
+
+	measure 'Material Cost' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR RowHasData =
+			    [Total Cost]
+			
+			VAR RunningMaterial =
+			    CALCULATE(
+			        [Material Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(RowHasData),
+			    BLANK(),
+			    RunningMaterial
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 405b8d58-cbee-4db8-bcb2-e7509357ab5a
+
+	measure 'Service Cost2' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR RowHasData =
+			    [Total Cost]
+			
+			VAR RunningService =
+			    CALCULATE(
+			        [Service Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(RowHasData),
+			    BLANK(),
+			    RunningService
+			)
+		lineageTag: cb2d3fbf-df7d-42b5-9353-f835b9a5c88b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Service Change' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentRunning =
+			    [Service Cost]
+			
+			VAR PreviousRunning =
+			    CALCULATE(
+			        [Service Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentRunning),
+			    BLANK(),
+			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 043a27e5-5fb1-4149-990a-2319cb4088dd
+
+	measure 'Material Cost Base' =
+			
+			CALCULATE (
+			    SUM ( PBI_WOTranHist[TotalCost] ),
+			    PBI_WOTranHist[LineItemType] = "Inventory"
+			)
+		lineageTag: e7b865d8-880c-495a-ad03-6feff032eb86
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Material Change' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentRunning =
+			    [Material Cost]
+			
+			VAR PreviousRunning =
+			    CALCULATE(
+			        [Material Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentRunning),
+			    BLANK(),
+			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 72a1be5b-596a-4a4b-9bbc-4679efe22bfe
+
+	measure 'Labor/Overhead Cost Base' =
+			
+			SUM(PBI_WOTranHist[Labor])
+			    +sum(PBI_WOTranHist[Overhead])
+		lineageTag: 2ac0f9aa-56f1-462a-8f46-548dfc70019e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor/Overhead Cost' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			RETURN
+			IF(
+			    ISBLANK([Labor/Overhead Cost Base]),
+			    BLANK(),
+			    CALCULATE(
+			        [Labor/Overhead Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0a073fe0-3a00-495a-8434-66dc56f52bdd
+
+	measure 'Labor/Overhead Change' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentRunning =
+			    [Labor/Overhead Cost]
+			
+			VAR PreviousRunning =
+			    CALCULATE(
+			        [Labor/Overhead Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
+			        )
+			    )
+			RETURN
+			IF(
+			    ISBLANK(CurrentRunning),
+			    BLANK(),
+			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b74d20f5-b43a-482b-a0bc-5bb6e04fe085
+
+	measure 'BCItem 2' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(PBI_WOTranHist[BCItem]),
+			    ALL(PBI_WOTranHist[Week Start])
+			)
+		lineageTag: 3110d59c-e5bc-4d6a-9fc0-501391cc7849
+
+	measure 'Cumulative Cost 2' =
+			
+			VAR CurrentWeek =
+			    CALCULATE(
+			        MAX(PBI_WOTranHist[Week Start]),
+			        ALL('PBI_WOTranHist - Dim')
+			    )
+			VAR RunningCost =
+			    CALCULATE(
+			        SUM(PBI_WOTranHist[TotalCost]),
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			RETURN
+			IF(ISBLANK(RunningCost), BLANK(), RunningCost)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5dd287ab-f6da-4c80-b951-459ad240a802
+
+	measure 'Item/Operation/Service 2' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(PBI_WOTranHist[Item/Operation/Service]),
+			    ALL(PBI_WOTranHist[Week Start])
+			)
+		lineageTag: 29dab05e-a630-4ec3-86e4-044d1167f43c
+
+	measure 'Material Change 2' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentRunning =
+			    [Material Cost]
+			
+			VAR PreviousRunning =
+			    CALCULATE(
+			        [Material Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentRunning),
+			    BLANK(),
+			    CurrentRunning - COALESCE(PreviousRunning, 0)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1d2a2889-b21e-4d8c-bb26-438427510c33
+
+	measure 'Trans Payables Number 2' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(PBI_WOTranHist[Trans Payables Number]),
+			    ALL(PBI_WOTranHist[Week Start])
+			)
+		lineageTag: 4ada40a7-9c74-4173-af25-36886d3801a1
+
+	measure 'Inventory Cost' =
+			
+			CALCULATE(
+			    SUM(PBI_WOStatusRpt[ActualTotalCost]),
+			    PBI_WOStatusRpt[LineItemType] = "Inventory",
+			    TREATAS(
+			        VALUES(PBI_WOTranHist[WorkOrder]),
+			        PBI_WOStatusRpt[WO]
+			    ),
+			    TREATAS(
+			        VALUES(PBI_WOTranHist[LineNumber]),
+			        PBI_WOStatusRpt[LineNumber]
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 04bd715d-1a17-4848-8dbd-1eb62c202bde
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Qty Completed Adj' =
+			
+			SUM ( PBI_WOTranHist[Qty Completed/Transacted] )
+		lineageTag: 442140ff-f482-467f-b830-57d662cbaa25
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Base' =
+			
+			CALCULATE(
+			    SUM('BC_SalesInvoiceLine-for-WO'[Amount]),
+			    REMOVEFILTERS('BC_SalesInvoiceLine-for-WO'[PostingDate])
+			)
+		lineageTag: b000305d-7549-4b1b-8bac-b8bc4360e554
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Service Change 2' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentRunning =
+			    [Service Cost]
+			
+			VAR PreviousRunning =
+			    CALCULATE(
+			        [Service Cost Base],
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
+			        )
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentRunning),
+			    BLANK(),
+			    CurrentRunning - COALESCE(PreviousRunning, 0)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5874e639-e312-4c12-b1ba-7d92b10c1630
+
+	measure 'Total Cost Current Week' = SUM ( PBI_WOTranHist[TotalCost] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 792c9df3-7ed3-4eeb-b162-5917ba59061b
+
+	measure 'Trans Date 2' =
+			
+			VAR CurrentWO =
+			    SELECTEDVALUE('PBI_WOTranHist - Dim'[WorkOrder])
+			VAR CurrentLine =
+			    SELECTEDVALUE('PBI_WOTranHist - Dim'[LineNumber])
+			RETURN
+			CALCULATE(
+			    MAX(PBI_WOTranHist[TransDate]),
+			    REMOVEFILTERS('PBI_WOTranHist - Dim'),
+			    REMOVEFILTERS(PBI_WOTranHist[Week Start]),
+			    TREATAS(
+			        { CurrentWO },
+			        PBI_WOTranHist[WorkOrder]
+			    ),
+			    TREATAS(
+			        { CurrentLine },
+			        PBI_WOTranHist[LineNumber]
+			    )
+			)
+		formatString: Short Date
+		lineageTag: f069b36a-18cd-44e3-b30c-676f8ecc751e
+
+	measure 'Cost By Trans Date' =
+			
+			VAR CurrentWeek =
+			    CALCULATE(
+			        MAX(PBI_WOTranHist[Week Start]),
+			        ALL('PBI_WOTranHist - Dim')
+			    )
+			RETURN
+			SUMX(
+			    FILTER(
+			        VALUES(WOLineDate[TransDay]),
+			        WOLineDate[TransDay] >= INT(CurrentWeek) - 7
+			            && WOLineDate[TransDay] < INT(CurrentWeek) + 7
+			    ),
+			    VAR d = WOLineDate[TransDay]
+			    RETURN
+			        CALCULATE(
+			            SUM(PBI_WOTranHist[TotalCost]),
+			            REMOVEFILTERS(PBI_WOTranHist[Week Start]),
+			            FILTER(ALL(PBI_WOTranHist[TransDate]), INT(PBI_WOTranHist[TransDate]) = d)
+			        )
+			)
+		lineageTag: 465da172-b2ec-4a30-bc38-153cc526c80d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative Cost' =
+			
+			VAR CurrentWeek =
+			    CALCULATE(
+			        MAX(PBI_WOTranHist[Week Start]),
+			        ALL(WorkOrderLineDim)
+			    )
+			VAR RunningCost =
+			    CALCULATE(
+			        SUM(PBI_WOTranHist[TotalCost]),
+			        FILTER(
+			            ALL(PBI_WOTranHist[Week Start]),
+			            PBI_WOTranHist[Week Start] <= CurrentWeek
+			        )
+			    )
+			RETURN
+			IF(ISBLANK(RunningCost), BLANK(), RunningCost)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 36dbaf13-bcfc-40e0-8331-0873df51db68
+
+	measure 'Cumulative Cost 3' =
+			
+			VAR CurrentWeek =
+			    CALCULATE(
+			        MAX(PBI_WOTranHist[Week Start]),
+			        ALL('PBI_WOTranHist - Dim')
+			    )
+			RETURN
+			SUMX(
+			    VALUES('PBI_WOTranHist - Dim'[Key]),
+			    VAR RunningCost =
+			        CALCULATE(
+			            SUM(PBI_WOTranHist[TotalCost]),
+			            FILTER(
+			                ALL(PBI_WOTranHist[Week Start]),
+			                PBI_WOTranHist[Week Start] <= CurrentWeek
+			            )
+			        )
+			    VAR SerialCount =
+			        CALCULATE(
+			            DISTINCTCOUNTNOBLANK(PBI_WOTranHist[Serial]),
+			            REMOVEFILTERS(PBI_WOTranHist[Week Start])
+			        )
+			    RETURN
+			        DIVIDE(RunningCost, MAX(SerialCount, 1))
+			)
+		lineageTag: f93e0994-0a0d-40e9-af87-89b58953cc11
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inventory change 3' =
+			
+			CALCULATE(
+			    [Material Change 2],
+			    KEEPFILTERS(
+			        PBI_WOTranHist[Trans Payables Number] = BLANK()
+			            || PBI_WOTranHist[Trans Payables Number] = "null"
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1c6e13c0-3d6d-4b0f-b100-d01832ffaf10
+
+	measure 'Material Change 3' =
+			
+			CALCULATE(
+			    [Material Change 2],
+			    KEEPFILTERS(
+			        PBI_WOTranHist[Trans Payables Number] <> BLANK()
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a5b9d1ef-c074-4d4f-a443-12963a1aac65
+
+	measure 'Total Cost 2' =
+			
+			VAR CurrentWeek =
+			    MAX(PBI_WOTranHist[Week Start])
+			
+			VAR CurrentWeekCost =
+			    CALCULATE(
+			        SUM(PBI_WOTranHist[TotalCost])
+			    )
+			
+			VAR Lines =
+			    CALCULATETABLE(
+			        VALUES(PBI_WOTranHist[Key]),
+			        REMOVEFILTERS(PBI_WOTranHist[Week Start])
+			    )
+			
+			VAR RunningCost =
+			    SUMX(
+			        Lines,
+			        VAR LineCost =
+			            CALCULATE(
+			                SUM(PBI_WOTranHist[TotalCost]),
+			                FILTER(
+			                    ALL(PBI_WOTranHist[Week Start]),
+			                    PBI_WOTranHist[Week Start] <= CurrentWeek
+			                )
+			            )
+			        VAR SerialCount =
+			            CALCULATE(
+			                DISTINCTCOUNTNOBLANK(PBI_WOTranHist[Serial]),
+			                REMOVEFILTERS(PBI_WOTranHist[Week Start])
+			            )
+			        RETURN
+			            DIVIDE(LineCost, MAX(SerialCount, 1))
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(CurrentWeekCost),
+			    BLANK(),
+			    RunningCost
+			)
+		lineageTag: 529bf1f5-8639-4e61-913a-1e83b025f8d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WorkOrder
+		dataType: string
+		lineageTag: dddb5c70-9026-4a83-ad08-54713169df16
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineItemType
+		dataType: string
+		lineageTag: e82e4b0b-f166-4731-bf3d-87f3e704e9c7
+		summarizeBy: none
+		sourceColumn: LineItemType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item/Operation/Service
+		dataType: string
+		lineageTag: f969539a-1048-4838-ba71-ab800299a031
+		summarizeBy: none
+		sourceColumn: Item/Operation/Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 52f58b42-bd23-4e50-9c06-cf627b3ba922
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column BCItem
+		dataType: string
+		lineageTag: 6fa75c3b-4f38-4367-a545-007392a07b7a
+		summarizeBy: none
+		sourceColumn: BCItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 44f64ef0-d59c-449c-ad7c-d065fd081881
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		variation Variation
+			isDefault
+			relationship: 5350bd3d-08a0-4b40-9b10-cd1b7496343a
+			defaultHierarchy: LocalDateTable_0ad24608-c179-4de5-b7f6-2a60919ccfee.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Comment
+		dataType: string
+		lineageTag: a35c0066-93d3-4d6d-8a73-6c87927a7e2d
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNum
+		dataType: string
+		lineageTag: b2eebbec-aa3b-4b66-934c-e67e52260451
+		summarizeBy: none
+		sourceColumn: EmployeeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCost
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 4f3c4144-bb11-4472-9409-bbb9212f123f
+		summarizeBy: sum
+		sourceColumn: TotalCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: string
+		lineageTag: 34f60af6-3ae6-4165-b3d7-06635e5569b9
+		summarizeBy: none
+		sourceColumn: LineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Cost'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: dd7f90f1-06bf-4d1f-b020-c5bb64bc67cb
+		summarizeBy: sum
+		sourceColumn: Planned Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Hours'
+		dataType: double
+		lineageTag: 591d29f1-db8c-4e20-ad2b-1e18f65a6c8d
+		summarizeBy: sum
+		sourceColumn: Planned Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Completed/Transacted'
+		dataType: double
+		lineageTag: 186772ec-234f-4abd-8710-1c458ba0d838
+		summarizeBy: sum
+		sourceColumn: Qty Completed/Transacted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Hours'
+		dataType: double
+		formatString: 0.00
+		lineageTag: a10842a6-1e47-410a-bb18-2a7aee83403e
+		summarizeBy: sum
+		sourceColumn: Actual Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkCenter
+		dataType: string
+		lineageTag: 18f92509-1214-4933-9b7b-5ba15e68865e
+		summarizeBy: none
+		sourceColumn: WorkCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: bc7612f7-a10f-43c8-ad0e-61f4abf8b920
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Labor
+		dataType: double
+		lineageTag: 4d5d9250-a595-4f63-8d58-f0cc5a909f5c
+		summarizeBy: sum
+		sourceColumn: Labor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Overhead
+		dataType: double
+		lineageTag: eb58b5cb-82e2-4cb1-b992-7d5941603d94
+		summarizeBy: sum
+		sourceColumn: Overhead
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: 5f5021b0-93e9-48e4-9c9e-16619afc9846
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: d97be144-bdf5-4cf4-804e-a90cae422925
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payroll ID'
+		dataType: string
+		lineageTag: f52426d8-9ae7-4e25-8c0e-3e18db0affc2
+		summarizeBy: none
+		sourceColumn: Payroll ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Hours'
+		dataType: double
+		lineageTag: f7f435cd-d98f-4198-b986-bf5d8d5f7052
+		summarizeBy: sum
+		sourceColumn: Employee Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WorkCenter Hours'
+		dataType: double
+		lineageTag: 25286971-f87e-4ec2-a4d7-1fedf50283f4
+		summarizeBy: sum
+		sourceColumn: WorkCenter Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RefIdentifier
+		dataType: string
+		lineageTag: cb759dc3-6241-48fb-b6d9-1090b22132df
+		summarizeBy: none
+		sourceColumn: RefIdentifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 93662f9e-5a6b-4bf3-b74f-52a4b11c8095
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Desc'
+		dataType: string
+		lineageTag: 5df3891f-8544-4263-bef8-52aa8117013e
+		summarizeBy: none
+		sourceColumn: Project Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start' =
+			
+			PBI_WOTranHist[TransDate] - WEEKDAY(PBI_WOTranHist[TransDate], 2) + 1
+		formatString: Short Date
+		lineageTag: 2c42dd0e-5cf3-4ed0-82ca-1f5d67bfda39
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: b1380e62-04d0-429a-a9f5-72511a44807a
+			defaultHierarchy: LocalDateTable_80550784-5519-40a4-b01d-b228b9c45f26.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key = PBI_WOTranHist[WorkOrder] & "|" & PBI_WOTranHist[LineNumber]
+		lineageTag: 0cbbb05e-cccf-4551-aa2f-366bf07f8678
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOTranHist = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WOTranHist = Source{[Schema="dbo",Item="PBI_WOTranHist"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_PBI_WOTranHist, each Date.IsInPreviousYear([TransDate]) or Date.IsInCurrentYear([TransDate])),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Filtered Rows",{"WorkOrder", "LineItemType", "Item/Operation/Service", "Category", "BCItem", "TransDate", "Comment", "EmployeeNum", "TotalCost"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"TransDate", type date}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"LineNumber", Order.Ascending}}),
+				    #"Sorted Rows1" = Table.Sort(#"Sorted Rows",{{"WorkOrder", Order.Ascending}, {"LineNumber", Order.Ascending}}),
+				    #"Merged Columns" = Table.CombineColumns(#"Sorted Rows1",{"First Name", "Last Name"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Full Name"),
+				    #"Cleaned Text" = Table.TransformColumns(#"Merged Columns",{{"Full Name", Text.Clean, type text}, {"EmployeeNum", Text.Clean, type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"Full Name", Text.Trim, type text}, {"EmployeeNum", Text.Trim, type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Trimmed Text", "Index", 0, 1, Int64.Type),
+				    #"Appended Query" = Table.Combine({#"Added Index", PBI_AdminEMP}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Appended Query",{{"Payroll ID", "Payroll ID Admin"}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Renamed Columns", "EmployeeNum", "EmployeeNum - Copy"),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Duplicated Column1", "TransDate", "TransDate - Copy"),
+				    #"Merged Columns1" = Table.CombineColumns(Table.TransformColumnTypes(#"Duplicated Column2", {{"TransDate - Copy", type text}}, "en-US"),{"EmployeeNum - Copy", "TransDate - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Payroll ID2"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Merged Columns1","-",null,Replacer.ReplaceValue,{"Payroll ID2"}),
+				    #"Merged Columns2" = Table.CombineColumns(#"Replaced Value",{"Payroll ID Admin", "Payroll ID2"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"Payroll ID"),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Merged Columns2","",null,Replacer.ReplaceValue,{"Location"})
+				in
+				    #"Replaced Value1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

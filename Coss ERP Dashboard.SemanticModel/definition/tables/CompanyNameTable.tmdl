@@ -1,0 +1,175 @@
+table CompanyNameTable
+	lineageTag: 92d07005-b8f1-44de-9cb6-07345fc87a54
+
+	/// Provides calculation for EstimatePageTitle
+	measure EstimatePageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Estimate"
+		lineageTag: 784d9322-400e-42fd-81e9-6d54c1d4fcf8
+
+	/// Provides calculation for QuotationPageTitle
+	measure QuotationPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Quotation"
+		lineageTag: 1d40fcb0-dc6c-45a8-89ff-a3dfde9c4081
+
+	/// Provides calculation for BOMPageTitle
+	measure BOMPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - BOM"
+		lineageTag: 9694e81d-e7e6-4e0a-a606-1c0ec4ff8f90
+
+	/// Provides calculation for WOPageTitle
+	measure WOPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Work Orders"
+		lineageTag: 71708e1c-b297-41af-8b0f-83a7b68807c5
+
+	/// Provides calculation for SOOPPageTitle
+	measure SOOPPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Sales Orders - Open Lines"
+		lineageTag: bc6831b3-6997-4b75-b641-983d1b4f7b05
+
+	/// Provides calculation for SchedulingPageTitle
+	measure SchedulingPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Scheduling"
+		lineageTag: 987f9ed0-21ad-4ef2-8307-2cca0ebcd9f5
+
+	/// Provides calculation for ResourcesPageTitle
+	measure ResourcesPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Resources Usage"
+		lineageTag: aa8400e5-018b-4c1c-aa87-c0561470a766
+
+	/// Provides calculation for WorkCenterPageTitle
+	measure WorkCenterPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Work Center"
+		lineageTag: 72422a9f-d40c-45cf-b9cb-f218a1e94bb8
+
+	/// Provides calculation for SupervisorPageTitle
+	measure SupervisorPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Supervisor Layout"
+		lineageTag: 6771ec70-d66c-4245-a809-5869df51b48c
+
+	/// Provides calculation for InventoryPageTitle
+	measure InventoryPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Inventory Hub"
+		lineageTag: c376e101-6437-45ff-8db7-71dd9023519f
+
+	/// Provides calculation for ItemTransPageTitle
+	measure ItemTransPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Item Transactions"
+		lineageTag: 6be2c19e-b318-422b-8c26-759aab179f15
+
+	/// Provides calculation for CostingPageTitle
+	measure CostingPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Costing"
+		lineageTag: ef61683a-09b0-4bc0-a357-b24352fe08e4
+
+	/// Provides calculation for WOCostingPageTitle
+	measure WOCostingPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - WO Costing Analysis"
+		lineageTag: cb74cc04-2341-4e78-a91b-19fd5c7f31d2
+
+	/// Provides calculation for InventoryLOTPageTitle
+	measure InventoryLOTPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Inventory with Lot Control"
+		lineageTag: 569be37a-df32-4707-95f7-e3e1c38ee4b8
+
+	/// Provides calculation for SalesAnalysisPageTitle
+	measure SalesAnalysisPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Sales Analysis"
+		lineageTag: 0e9f0db2-111b-4d81-8068-2d8f0e21db99
+
+	/// Provides calculation for OnHandBOMPageTitle
+	measure OnHandBOMPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - On Hand BOM"
+		lineageTag: 8342fe54-ec60-4b18-9e82-dfbff5e6bcbf
+
+	/// Provides calculation for AIPageTitle
+	measure AIPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - AI Assistance"
+		lineageTag: 889b2640-0539-4a83-a353-00c3dac96e4c
+
+	measure 'Credit MemoPageTitle' = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Credit Memo"
+		lineageTag: f82dbe5f-a445-47a0-92f5-f9a8ddd0270f
+
+	measure ARPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - AR PTD Billings"
+		lineageTag: d22c7eda-972a-4bc2-8c38-05aa71159e1c
+
+	measure 'WO Status PageTitle' = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - WO Current Status"
+		lineageTag: d7dd2ad2-89d4-4f01-9014-ad2053ebef92
+
+	measure VendorPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Vendor Performance"
+		lineageTag: 998a488c-c3e8-4050-adf1-4ecc3b6e831a
+
+	measure EOPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - External Operations"
+		lineageTag: 5707bc1c-01a4-4b5c-87fe-f4bfa195b042
+
+	measure SchAllPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Schedule Allocated Qty"
+		lineageTag: 01ae618d-5e65-442b-a032-fc02c89e15d0
+
+	measure CostingDetailsPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - WO Costing Details"
+		lineageTag: 07f79023-a34f-477f-b570-5a960d34e610
+
+	measure WOTRansPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Employee WO Transactions"
+		lineageTag: 6612eadc-e0ff-4184-a117-ac9aae8f0272
+
+	measure SOLPPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Sales Schedule Pickup"
+		lineageTag: e85e0af4-bc0e-41c2-940a-2a85a11154f6
+
+	measure SOPDPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Sales Planned Delivery"
+		lineageTag: d83fd1d4-ee03-4511-960e-29095ad972aa
+
+	measure SPVPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Sales Price List Variance"
+		lineageTag: a7f4914f-03af-469e-8b6b-f2d3cd93733c
+
+	measure 'Summary WO Production' = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Summary WO Production"
+		lineageTag: 68b3d776-503e-47fe-8a32-281ae526200f
+
+	measure 'Commission PageTitle' = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Commission Report"
+		lineageTag: 88758f3a-0129-4986-bcfc-468283c919d5
+
+	measure EmpTrasnPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Employee Efficiency"
+		lineageTag: 855c1114-93d8-4803-a0fa-58ae036adaf1
+
+	measure PhantomDetailsPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - WO Phantom Details"
+		lineageTag: 52b3b89b-4fd9-455f-a8c3-6e01856fdecb
+
+	measure InventoryPickPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Inventory Picklist"
+		lineageTag: 2ac22c39-488b-4cef-8dbf-31fff0d59c7b
+
+	measure OpenPODrillThrough = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Open POs for Picklist"
+		lineageTag: 7fbd0de0-7e3b-4b00-acbb-88c643b750c3
+
+	measure BurdenPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Burden by Group"
+		lineageTag: 0dfc3165-7a49-4fa2-94aa-b2eff43b4a80
+
+	measure WOTrackerPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - WO Tracker"
+		lineageTag: 4575860c-4b40-4071-ae24-48636b645f77
+
+	measure 'Shortage PageTitle' = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Shortage Report"
+		lineageTag: 9982d31b-a62d-46d8-863d-ddabc5c8fdbd
+
+	measure WOCompletionPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Work Order Completions"
+		lineageTag: 9fdc2c08-2a0f-405d-affb-4e7dd00ee5ae
+
+	measure CallibrationPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Calibration"
+		lineageTag: 993963c8-1846-4341-ba2e-82a33a6b887a
+
+	measure BacklogPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Backlog"
+		lineageTag: 68c969af-cb3e-4ad2-a2e1-140870723f1e
+
+	measure PrjsummPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Project Summary Report"
+		lineageTag: a6f0f8f2-f914-40f2-b296-1ae0a65f9b36
+
+	measure PrjsummDrillTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Invoices for Project Summary"
+		lineageTag: 1f23c90a-25d3-40f7-84e5-da15e18d91e7
+
+	measure ProcessPlanPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Process Plan Inventory Details"
+		lineageTag: 56107af1-eced-4c4e-a80d-81869c1be66e
+
+	measure MaterialTraceabilityPageTitle = SELECTEDVALUE(CompanyNameTable[CompanyName]) & " - Material Traceability Report"
+		lineageTag: 0aa4a69d-fe90-4039-bf07-963b0b95530b
+
+	column CompanyName
+		dataType: string
+		lineageTag: b12c5162-711d-4bb3-8b24-765a6d866f5a
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CompanyNameTable = m
+		mode: import
+		queryGroup: General
+		source =
+				let
+				    Source = CompanyName,
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "CompanyName"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

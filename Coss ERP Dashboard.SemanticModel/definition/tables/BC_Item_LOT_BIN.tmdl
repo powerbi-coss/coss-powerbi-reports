@@ -1,0 +1,242 @@
+table BC_Item_LOT_BIN
+	lineageTag: 9e0da776-0368-4822-b55e-041b55a33867
+
+	column itemNo
+		dataType: string
+		lineageTag: dc1a55d4-0d62-4281-af61-e818f28d5013
+		summarizeBy: none
+		sourceColumn: itemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column variantCode
+		dataType: string
+		lineageTag: 292817b7-a1d8-4474-8986-8732c1dfa8de
+		summarizeBy: none
+		sourceColumn: variantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column locationCode
+		dataType: string
+		lineageTag: a3229715-811b-4d6a-9bd5-100ea593b99c
+		summarizeBy: none
+		sourceColumn: locationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column zoneCode
+		dataType: string
+		lineageTag: c0f4b476-866b-4e99-b0ae-bcac9c1b3865
+		summarizeBy: none
+		sourceColumn: zoneCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column binCode
+		dataType: string
+		lineageTag: 8e30bdec-f7dc-4589-876b-77d298636f13
+		summarizeBy: none
+		sourceColumn: binCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column lotNo
+		dataType: string
+		lineageTag: 00f08c3e-2294-4c7b-9ada-dd84b94a44d4
+		summarizeBy: none
+		sourceColumn: lotNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column partNo
+		dataType: string
+		lineageTag: e6c7fb7e-d8f6-4bdc-a27e-c9501c8e5e78
+		summarizeBy: none
+		sourceColumn: partNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelfNo
+		dataType: string
+		lineageTag: d5c49965-13db-4180-b31e-ee4fd04f3f39
+		summarizeBy: none
+		sourceColumn: shelfNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 602e5dfa-6914-4c8c-9973-7876b972deb8
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemCategory
+		dataType: string
+		lineageTag: e49ec14c-90e1-4db8-bd10-d2b6ed0f9510
+		summarizeBy: none
+		sourceColumn: itemCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column documentDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3f000c13-8471-440c-8b94-d7d9b3c2cfbc
+		summarizeBy: none
+		sourceColumn: documentDate
+
+		variation Variation
+			isDefault
+			relationship: 4f7f1b3e-8510-40fc-beda-c93dd8a6b366
+			defaultHierarchy: LocalDateTable_8a439f6b-2771-42fa-817b-6d2fce1b1401.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column unitCost
+		dataType: double
+		lineageTag: 2a40ab8e-a363-455c-af2b-a0f56bdc5385
+		summarizeBy: sum
+		sourceColumn: unitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costAmountActual
+		dataType: double
+		lineageTag: 28921bc3-8bd1-4542-aa85-08678746428a
+		summarizeBy: sum
+		sourceColumn: costAmountActual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qtyBase
+		dataType: double
+		lineageTag: e5e19878-438c-4f3b-86ee-524d4382259f
+		summarizeBy: sum
+		sourceColumn: qtyBase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ETag
+		dataType: string
+		lineageTag: d6ffc460-2a0c-4085-bf3e-d971148297c2
+		summarizeBy: none
+		sourceColumn: ETag
+
+		annotation SummarizationSetBy = Automatic
+
+	column commonItemNo
+		dataType: string
+		lineageTag: 2bd6f612-10eb-46d6-bcb6-381f8b137a81
+		summarizeBy: none
+		sourceColumn: commonItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BC Unq Code'
+		dataType: string
+		lineageTag: 2d807a99-f71f-4dcb-8d45-b99248a79be5
+		summarizeBy: none
+		sourceColumn: BC Unq Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column globalDimension1Code
+		dataType: string
+		lineageTag: b8d3a730-83f4-435e-8b69-2a53b04f5e53
+		summarizeBy: none
+		sourceColumn: globalDimension1Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column globalDimension2Code
+		dataType: string
+		lineageTag: fb9a728b-c4cf-497b-b6ac-08e2f20f2e52
+		summarizeBy: none
+		sourceColumn: globalDimension2Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension3Code
+		dataType: string
+		lineageTag: 05eab911-06a3-4a14-8f12-8020be13441a
+		summarizeBy: none
+		sourceColumn: shortcutDimension3Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension4Code
+		dataType: string
+		lineageTag: 1f5f697c-3b34-467f-8a21-c55ace04e18a
+		summarizeBy: none
+		sourceColumn: shortcutDimension4Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension5Code
+		dataType: string
+		lineageTag: 8aa0fc95-679d-4480-9668-0a1e91fe404d
+		summarizeBy: none
+		sourceColumn: shortcutDimension5Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension6Code
+		dataType: string
+		lineageTag: 3571eba3-4897-4026-91c9-f8bedf37fa6a
+		summarizeBy: none
+		sourceColumn: shortcutDimension6Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension7Code
+		dataType: string
+		lineageTag: 7fde392c-2d94-4318-aa8a-411fef1f8322
+		summarizeBy: none
+		sourceColumn: shortcutDimension7Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension8Code
+		dataType: string
+		lineageTag: af54add6-a2c2-4b20-b7a6-343145b32af4
+		summarizeBy: none
+		sourceColumn: shortcutDimension8Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_Item_LOT_BIN = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="cossItemLotNumbersByBin",Signature="table"]}[Data],
+				    #"Sorted Rows" = Table.Sort(Table,{{"lotNo", Order.Ascending}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Sorted Rows",{{"partNo", "partNo"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"systemId"}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Removed Columns", "itemNo", "itemNo - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "locationCode", "locationCode - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column1",{"itemNo - Copy", "locationCode - Copy"},Combiner.CombineTextByDelimiter(" - ", QuoteStyle.None),"BC Unq Code"),
+				    #"Removed Duplicates" = Table.Distinct(#"Merged Columns"),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Duplicates", {"itemNo"})
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

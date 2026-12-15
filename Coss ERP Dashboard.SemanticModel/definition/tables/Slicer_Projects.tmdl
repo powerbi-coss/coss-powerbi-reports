@@ -1,0 +1,52 @@
+table Slicer_Projects
+	lineageTag: c9a9707a-21a0-4b3b-bb5b-cb9faffd27f4
+
+	measure 'Revenue Project Filter' =
+			
+			IF (
+			    NOT ISFILTERED ( Slicer_Projects[Project] )
+			        || MAX ( 'BC_SalesOrderLineQueryforWO'[Project]) IN VALUES ( Slicer_Projects[Project] ),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 8cf3c8be-e60b-450c-91b4-a4c020c5c264
+
+	measure 'Cost Project Filter' =
+			
+			IF (
+			    NOT ISFILTERED ( Slicer_Projects[Project] )
+			        || MAX ( PBI_WorkOrderHeader[Project] ) IN VALUES ( Slicer_Projects[Project] ),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 8bd8390a-7bdf-4134-9e1b-1dc00a95a85a
+
+	column Project
+		dataType: string
+		lineageTag: 105322b4-2c6e-4010-b39e-c7debf92cf21
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Slicer_Projects = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Table.Combine({BC_SalesOrderLineQueryforWO, PBI_WorkOrderHeader}),
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Project"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Removed Other Columns",{{"Project", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"Project", Text.Clean, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Cleaned Text"),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each ([Project] <> null and [Project] <> "")),
+				    #"Removed Duplicates1" = Table.Distinct(#"Filtered Rows")
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

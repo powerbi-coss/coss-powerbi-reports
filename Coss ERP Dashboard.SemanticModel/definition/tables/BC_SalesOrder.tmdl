@@ -1,0 +1,105 @@
+table BC_SalesOrder
+	lineageTag: 50791964-0d2c-40ad-8b06-dcd3e23a69ad
+
+	column number
+		dataType: string
+		lineageTag: 9fe6e2da-2ce7-4b8f-ac89-dbea1199f2b2
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = Automatic
+
+	column externalDocumentNumber
+		dataType: string
+		lineageTag: 81fb73d9-7a7a-4290-9113-d7b6d94f885a
+		summarizeBy: none
+		sourceColumn: externalDocumentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68e0343c-229f-4944-ac26-50425e968645
+		summarizeBy: none
+		sourceColumn: orderDate
+
+		variation Variation
+			isDefault
+			relationship: ef3d9cb2-dbf0-45f9-8e35-b781bc7b44be
+			defaultHierarchy: LocalDateTable_8a930639-d217-4d5f-b253-a6637e4e3436.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customerName
+		dataType: string
+		lineageTag: 629a4be7-d589-423a-b835-eccbecb5b441
+		summarizeBy: none
+		sourceColumn: customerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipToCity
+		dataType: string
+		lineageTag: e2372f35-d481-417c-84bb-c74c0fb4dfa0
+		summarizeBy: none
+		sourceColumn: shipToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipToState
+		dataType: string
+		lineageTag: 18ccca60-724f-4241-8277-9f4b8a53b770
+		summarizeBy: none
+		sourceColumn: shipToState
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipToPostCode
+		dataType: string
+		lineageTag: cd9e0381-c2c9-4098-b7d5-d977316938da
+		summarizeBy: none
+		sourceColumn: shipToPostCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column requestedDeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 114ff0ec-ee21-4fd3-ac24-fe4965c7a395
+		summarizeBy: none
+		sourceColumn: requestedDeliveryDate
+
+		variation Variation
+			isDefault
+			relationship: b72b3d0f-9f50-4aa4-aa35-4eacdd08df4d
+			defaultHierarchy: LocalDateTable_72e58e6b-1acd-482d-94fa-235d813048fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition BC_SalesOrder = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="ERP_SalesOrder",Signature="table"]}[Data],
+				    #"Renamed Columns1" = Table.RenameColumns(Table,{{"Ship_to_City", "shipToCity"}, {"Ship_to_County", "shipToState"}, {"Ship_to_Post_Code", "shipToPostCode"}, {"Requested_Delivery_Date", "requestedDeliveryDate"}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Renamed Columns1",{{"No", "number"}, {"External_Document_No", "externalDocumentNumber"}, {"Order_Date", "orderDate"}, {"Sell_to_Customer_Name", "customerName"}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"number", "externalDocumentNumber", "orderDate", "customerName", "shipToCity", "shipToState", "shipToPostCode","requestedDeliveryDate"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns1", {"number"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each [number] <> null and [number] <> "")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

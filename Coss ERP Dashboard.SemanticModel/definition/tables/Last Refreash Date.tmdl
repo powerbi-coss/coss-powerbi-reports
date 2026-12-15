@@ -1,0 +1,39 @@
+table 'Last Refreash Date'
+	isHidden
+	lineageTag: f51efa1a-5bf5-4de0-b665-628a2bd684f6
+
+	column 'Last Refreash Date'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 7e59335e-f2e2-4af6-836a-9fea962a840b
+		summarizeBy: none
+		sourceColumn: Last Refreash Date
+
+		variation Variation
+			isDefault
+			relationship: dfb4e5ac-32b2-496e-a78a-713401fb71df
+			defaultHierarchy: LocalDateTable_5fc0dac8-afd0-41db-91b4-680f6ec8a765.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refreash Date' = m
+		mode: import
+		queryGroup: General
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.AddColumn(Source,"Last Refreash Date",each DateTime.LocalNow()),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"}),
+				    #"Changed Type1" = Table.TransformColumns(#"Removed Columns", {{"Last Refreash Date", each _ - #duration(0, 4, 0, 0), type datetime}})
+				in
+				    #"Changed Type1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

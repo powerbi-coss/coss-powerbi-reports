@@ -1,0 +1,512 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "d1bb67cd8879dda6182e",
+  "position": {
+    "x": 58.798586572438161,
+    "y": 337.7149587750294,
+    "z": 1000,
+    "height": 343.74558303886926,
+    "width": 1210.6478209658421,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_BOMDetail"
+                    }
+                  },
+                  "Property": "BOM Item"
+                }
+              },
+              "queryRef": "PBI_BOMDetail.BOM Item",
+              "nativeQueryRef": "BOM Item"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_BOMDetail"
+                    }
+                  },
+                  "Property": "Line Number"
+                }
+              },
+              "queryRef": "PBI_BOMDetail.Line Number",
+              "nativeQueryRef": "Line Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_BOMDetail"
+                    }
+                  },
+                  "Property": "InvItemPartNumber"
+                }
+              },
+              "queryRef": "PBI_BOMDetail.InvItemPartNumber",
+              "nativeQueryRef": "BOM Part No.",
+              "displayName": "BOM Part No."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_BOMDetail"
+                    }
+                  },
+                  "Property": "LineDescription"
+                }
+              },
+              "queryRef": "PBI_BOMDetail.LineDescription",
+              "nativeQueryRef": "LineDescription"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ItemQty"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_BOMDetail.ItemQty)",
+              "nativeQueryRef": "Sum of ItemQty",
+              "displayName": "ItemQty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_BOMDetail"
+                    }
+                  },
+                  "Property": "ItemUomIdent"
+                }
+              },
+              "queryRef": "PBI_BOMDetail.ItemUomIdent",
+              "nativeQueryRef": "UoM",
+              "displayName": "UoM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "The Measures"
+                    }
+                  },
+                  "Property": "Total Qty on Hand"
+                }
+              },
+              "queryRef": "PBI_ManInvAnalysis.Total Qty on Hand",
+              "nativeQueryRef": "Qty on Hand",
+              "displayName": "Qty on Hand"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ManInvAnalysis"
+                        }
+                      },
+                      "Property": "Qty_On_WO"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_ManInvAnalysis.Qty_On_WO)",
+              "nativeQueryRef": "Sum of Qty_On_WO",
+              "displayName": "Qty on WO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "The Measures"
+                    }
+                  },
+                  "Property": "Total Qty on PO"
+                }
+              },
+              "queryRef": "PBI_ManInvAnalysis.Total Qty on PO",
+              "nativeQueryRef": "Qty on PO",
+              "displayName": "Qty on PO"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ManInvAnalysis"
+                        }
+                      },
+                      "Property": "Qty_Allocated_WO"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_ManInvAnalysis.Qty_Allocated_WO)",
+              "nativeQueryRef": "Sum of Qty_Allocated_WO",
+              "displayName": "Qty Alloc WO"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ManInvAnalysis"
+                        }
+                      },
+                      "Property": "Qty_on_Sales_Order"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_ManInvAnalysis.Qty_on_Sales_Order)",
+              "nativeQueryRef": "Sum of Qty_on_Sales_Order",
+              "displayName": "Qty on SO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "The Measures"
+                    }
+                  },
+                  "Property": "Projected Stock Level"
+                }
+              },
+              "queryRef": "PBI_ManInvAnalysis.#Projected Stock Level",
+              "nativeQueryRef": "Proj Stock",
+              "displayName": "Proj Stock"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_BOMDetail"
+                    }
+                  },
+                  "Property": "LineItemType"
+                }
+              },
+              "queryRef": "PBI_BOMDetail.LineItemType",
+              "nativeQueryRef": "LineItemType"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PBI_BOMDetail"
+                  }
+                },
+                "Property": "Line Number"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.53648301816948D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_BOMDetail.LineDescription"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114.81782172669604D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_BOMDetail.Line Number"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "PBI_ManInvAnalysis.Total Qty on Hand"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(PBI_ManInvAnalysis.Qty_On_WO)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "PBI_ManInvAnalysis.Total Qty on PO"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(PBI_ManInvAnalysis.Qty_Allocated_WO)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(PBI_ManInvAnalysis.Qty_on_Sales_Order)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "PBI_ManInvAnalysis.#Projected Stock Level"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126.70672249215957D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_BOMDetail.LineItemType"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BOM Details'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'425c45c7d1329015e284'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

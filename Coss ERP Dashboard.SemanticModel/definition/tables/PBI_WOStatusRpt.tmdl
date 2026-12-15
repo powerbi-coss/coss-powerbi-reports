@@ -1,0 +1,950 @@
+table PBI_WOStatusRpt
+	lineageTag: d9b21efe-3fe4-417c-848c-a902d1bf02d8
+
+	measure 'Picked %' =
+			
+			AVERAGEX(
+			    VALUES(PBI_WOStatusRpt[WO]),
+			    DIVIDE(
+			        COALESCE(CALCULATE(SUM(PBI_WOStatusRpt[Qty Completed]), PBI_WOStatusRpt[LineItemType] = "Inventory"), 0),
+			        COALESCE(CALCULATE(SUM(PBI_WOStatusRpt[Required Qty]), PBI_WOStatusRpt[LineItemType] = "Inventory"), 0),
+			        0
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9e0e9c69-6d19-4ced-8d27-13a15a9b81d4
+
+	measure 'Req Qty' =
+			
+			SUM(PBI_WOStatusRpt[Required Qty])
+		lineageTag: 2c01cae4-6bcb-4de2-8c49-31f167b6514a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qty Com' =
+			
+			COALESCE(
+			    SUM(PBI_WOStatusRpt[Qty Completed]),
+			    0
+			)
+		lineageTag: f6b402af-d8f5-493b-80f7-01c516b7e93d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Completed %' =
+			
+			IF(
+			    ISBLANK([Req Qty]),
+			    BLANK(),
+			    DIVIDE(
+			        [Qty Com],
+			        [Req Qty],
+			        0
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d73c028f-d755-4537-90cd-d386de2eafa4
+
+	measure 'Req. for Complete Qty.' =
+			
+			SUMX(
+			    PBI_WOStatusRpt,
+			    PBI_WOStatusRpt[LineItem Qty] *
+			    RELATED(PBI_WorkOrderHeader[Completed Quantity])
+			)
+		lineageTag: 48831bc9-b0b0-49c1-8b8f-7a5be8efedc4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Not Flushed Qty.' = [Req. for Complete Qty.]-Sum(PBI_WOStatusRpt[Qty Completed])
+		lineageTag: 7c764109-b64a-46bb-9082-f4817bbce208
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Phantom Qty' =
+			COALESCE(
+			CALCULATE(SUM(PBI_WOStatusRpt[LineItem Qty]),PBI_WOStatusRpt[LineItemType] = "Phantom"),BLANK())
+		lineageTag: ad7124d2-c6d8-4d15-ac2c-ab997b07dadb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qty Com for Material' = ```
+			
+			    SUM(PBI_WOStatusRpt[Qty Completed])
+			```
+		lineageTag: 51ecd8b2-0a26-42c5-8728-92de42504b93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Level
+		dataType: string
+		lineageTag: 94c89039-633c-4349-846d-8a01eff08138
+		summarizeBy: none
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineItemType
+		dataType: string
+		lineageTag: 56706556-0d5d-43c6-bdf8-8c3f6f635530
+		summarizeBy: none
+		sourceColumn: LineItemType
+
+		annotation SummarizationSetBy = Automatic
+
+	column WO
+		dataType: string
+		lineageTag: 66c6e29f-fa4d-42c6-aa4d-cb4e89875066
+		summarizeBy: none
+		sourceColumn: WO
+
+		annotation SummarizationSetBy = Automatic
+
+	column WOIdent
+		dataType: string
+		lineageTag: c05102f9-3a67-42fc-a125-c2fe169dc12c
+		summarizeBy: none
+		sourceColumn: WOIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column WOItem
+		dataType: string
+		lineageTag: 99b73611-1f4a-42de-8f17-3009f6a3a337
+		summarizeBy: none
+		sourceColumn: WOItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: string
+		lineageTag: 75262ce3-8f4e-4595-adeb-8c2babc373a7
+		summarizeBy: none
+		sourceColumn: LineNumber
+		sortByColumn: LineSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: cabfaaaa-2e0b-4994-89e5-a7dfca40373a
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Desc'
+		dataType: string
+		lineageTag: 8bf37ba2-e50c-4353-b80a-61b2cc7a60fc
+		summarizeBy: none
+		sourceColumn: Item Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column OprtIdent
+		dataType: string
+		lineageTag: 9a56be02-c4d7-419d-a536-95823ac49748
+		summarizeBy: none
+		sourceColumn: OprtIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column WoStatus
+		dataType: string
+		lineageTag: 145bde71-9e80-4899-96bb-f11530eabcc1
+		summarizeBy: none
+		sourceColumn: WoStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Started
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5c8ed8b9-41f5-48ea-8270-431a30c678f9
+		summarizeBy: none
+		sourceColumn: Started
+
+		variation Variation
+			isDefault
+			relationship: 257e769e-6163-45c5-839c-5b070348650b
+			defaultHierarchy: LocalDateTable_e47e047a-79ab-492c-94bb-be7c19f51f1f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Completed
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a85a4e9b-d88d-427c-883e-c1b5c2a85ca8
+		summarizeBy: none
+		sourceColumn: Completed
+
+		variation Variation
+			isDefault
+			relationship: 9f1e682c-a43b-462f-9b8a-4521ee2fd360
+			defaultHierarchy: LocalDateTable_b0b4ff40-653d-4298-8806-3b7a4ecbb439.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Completed'
+		dataType: double
+		lineageTag: dca099b2-6d47-4121-8ef2-94f30737f721
+		summarizeBy: sum
+		sourceColumn: Qty Completed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currently Working'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 730d52a6-e331-4554-8ee9-76f1035828c4
+		summarizeBy: none
+		sourceColumn: Currently Working
+
+		variation Variation
+			isDefault
+			relationship: 911579d7-36f0-41aa-8844-699a883b144c
+			defaultHierarchy: LocalDateTable_241db3b2-6ffd-4d5a-81e6-c47087545e96.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inv On Hand'
+		dataType: int64
+		formatString: 0
+		lineageTag: a2510215-f46f-400f-9cfb-669749ddd21c
+		summarizeBy: sum
+		sourceColumn: Inv On Hand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Allocated
+		dataType: int64
+		formatString: 0
+		lineageTag: f03c806e-606d-4b59-8d8f-f1ed4504c8d7
+		summarizeBy: sum
+		sourceColumn: Allocated
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'On Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: e680fec5-011d-49f1-8e11-d8c9c83cde19
+		summarizeBy: sum
+		sourceColumn: On Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastCompletionDate
+		dataType: dateTime
+		formatString: d mmmm\, yyyy
+		lineageTag: ad8bcbbe-1fd6-4395-aa45-4fb58ecfe974
+		summarizeBy: none
+		sourceColumn: LastCompletionDate
+
+		variation Variation
+			isDefault
+			relationship: 6cac8d0d-187d-4724-8959-ca7f272ec480
+			defaultHierarchy: LocalDateTable_c647f9a6-15be-405f-803d-163306d2136b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column PlannedCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ffd95ac9-035d-47af-9a62-5a41d12ac099
+		summarizeBy: sum
+		sourceColumn: PlannedCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedLaborCost
+		dataType: double
+		lineageTag: 1ad42e68-89bd-4ec1-8304-d8b1b06abfc9
+		summarizeBy: sum
+		sourceColumn: PlannedLaborCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedOverHeadCost
+		dataType: double
+		lineageTag: 73980f54-3436-4907-927a-2bde62a43522
+		summarizeBy: sum
+		sourceColumn: PlannedOverHeadCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedHours
+		dataType: double
+		lineageTag: 42acafca-39e7-47d4-8f70-819f2d63c319
+		summarizeBy: sum
+		sourceColumn: PlannedHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedLaborHours
+		dataType: double
+		lineageTag: c8339959-2d99-4c19-82a4-be6e2a55e776
+		summarizeBy: sum
+		sourceColumn: PlannedLaborHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedOverHeadHours
+		dataType: double
+		lineageTag: fd1ebe9a-cec6-448a-a32f-3911795019fc
+		summarizeBy: sum
+		sourceColumn: PlannedOverHeadHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualTotalCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: df5dd65e-d638-497f-924e-a8911ad13c21
+		summarizeBy: sum
+		sourceColumn: ActualTotalCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualLaborCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 99880d2e-8afb-42f4-90a0-2132ea2707be
+		summarizeBy: sum
+		sourceColumn: ActualLaborCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualOverheadCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a9bc8d4d-fff3-40ee-b7bb-3b4b54b0b74d
+		summarizeBy: sum
+		sourceColumn: ActualOverheadCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualHours
+		dataType: double
+		lineageTag: f0c94e39-8228-41d9-bccd-7c63f7588885
+		summarizeBy: sum
+		sourceColumn: ActualHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualLaborHours
+		dataType: double
+		lineageTag: 97406c51-772e-4f87-9999-6b368ede8c4a
+		summarizeBy: sum
+		sourceColumn: ActualLaborHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualOverheadHours
+		dataType: double
+		lineageTag: d16d5542-7369-4751-9df2-cc9409bdaf62
+		summarizeBy: sum
+		sourceColumn: ActualOverheadHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PONum
+		dataType: string
+		lineageTag: b390aeaa-3488-4dd9-9cbf-a8737ca60320
+		summarizeBy: none
+		sourceColumn: PONum
+
+		annotation SummarizationSetBy = Automatic
+
+	column RctNum
+		dataType: string
+		lineageTag: ab66ce9d-fc1a-438d-8d26-d8db2f793659
+		summarizeBy: none
+		sourceColumn: RctNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorId
+		dataType: string
+		lineageTag: 1084937a-eb57-47e9-b2d7-f1d22eef11d8
+		summarizeBy: none
+		sourceColumn: VendorId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentSaleOrdNum
+		dataType: string
+		lineageTag: de6535b7-9223-4508-9fee-400ab669b3fc
+		summarizeBy: none
+		sourceColumn: ParentSaleOrdNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Generic Desc'
+		dataType: string
+		lineageTag: 7d9ae1f5-17d9-4cf6-b192-69909b6e6ca3
+		summarizeBy: none
+		sourceColumn: Item Generic Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ItemQty Type'
+		dataType: string
+		lineageTag: 843d6797-efa2-45b9-9cf2-00a72f7cdc83
+		summarizeBy: none
+		sourceColumn: ItemQty Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scrap %'
+		dataType: double
+		formatString: 0
+		lineageTag: fb196f04-ca33-41d6-aab3-98acaecdffb5
+		summarizeBy: sum
+		sourceColumn: Scrap %
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LineItem Qty'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 48754438-d531-4682-b681-e879c1f3055d
+		summarizeBy: none
+		sourceColumn: LineItem Qty
+
+		annotation SummarizationSetBy = User
+
+	column SetupUOM
+		dataType: string
+		lineageTag: 7b081757-bfe7-4853-8155-019c5bb11f02
+		summarizeBy: none
+		sourceColumn: SetupUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column SetupTime
+		dataType: double
+		lineageTag: ba6d2dbc-fdb5-48e0-9be2-ec928a490a39
+		summarizeBy: sum
+		sourceColumn: SetupTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RunUOM
+		dataType: string
+		lineageTag: aa1c74fa-9273-466e-b66d-01a50aced338
+		summarizeBy: none
+		sourceColumn: RunUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column RunTime
+		dataType: double
+		lineageTag: a3686a9f-9093-4ea2-aebc-9849433339aa
+		summarizeBy: sum
+		sourceColumn: RunTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DefaultVendor
+		dataType: string
+		lineageTag: 130373a1-4ada-40c8-a937-d01d689f7ab9
+		summarizeBy: none
+		sourceColumn: DefaultVendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefIdentifier
+		dataType: string
+		lineageTag: 7d86f0d1-a99b-42c7-a30c-11a304af28bf
+		summarizeBy: none
+		sourceColumn: RefIdentifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reference
+		dataType: string
+		lineageTag: b58337e5-1b3a-402c-80d2-22278b5fe62c
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Qty'
+		dataType: double
+		lineageTag: 551c0cd6-6b8d-4fe3-bf89-5bb840b87977
+		summarizeBy: sum
+		sourceColumn: WO Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Line Desc'
+		dataType: string
+		lineageTag: 40920b59-f585-4ffe-9281-bff928abce80
+		summarizeBy: none
+		sourceColumn: Line Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Id'
+		dataType: string
+		lineageTag: 2e14fd44-e30d-4540-8814-c3911b59d55e
+		summarizeBy: none
+		sourceColumn: Customer Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: c5b3a236-724a-463e-89ef-403c4cd177c7
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFQ Number'
+		dataType: string
+		lineageTag: db034e84-e357-4db9-9c15-2060fcf68433
+		summarizeBy: none
+		sourceColumn: RFQ Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e99fd2de-b14c-4864-9454-71746f9b786d
+		summarizeBy: none
+		sourceColumn: PlanStartDate
+
+		variation Variation
+			isDefault
+			relationship: c074788d-690d-406b-95f4-7bdd7dc0e8e0
+			defaultHierarchy: LocalDateTable_331d99d3-f77b-4202-844d-e2475b3cafaa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WODueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 18b63994-7228-4056-92ae-5c9d617b77f0
+		summarizeBy: none
+		sourceColumn: WODueDate
+
+		variation Variation
+			isDefault
+			relationship: 742f3672-70b5-42b1-933b-5400fd80a3f0
+			defaultHierarchy: LocalDateTable_08dfcd29-7d7e-48ae-af68-602e478c3095.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Required Qty'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f581965c-4c3c-4a64-b2f6-6ffffabc237f
+		summarizeBy: sum
+		sourceColumn: Required Qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Current Cost'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c96eb2e-09fd-4d36-8c0e-2f44717f40cb
+		summarizeBy: sum
+		sourceColumn: Item Current Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Center'
+		dataType: string
+		lineageTag: 32af1480-de5f-4302-ae82-ee030b4f76d0
+		summarizeBy: none
+		sourceColumn: Work Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 996f14ec-35cc-4df7-af04-84b1dacd0cf8
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceIdent
+		dataType: string
+		lineageTag: 343fc485-6b39-443f-b60d-60edda71f3b5
+		summarizeBy: none
+		sourceColumn: SourceIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 379d5737-bdfb-4c90-9996-a72518ffd0d9
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column WOState
+		dataType: string
+		lineageTag: a385e969-3944-4830-bfba-e3a866073afa
+		summarizeBy: none
+		sourceColumn: WOState
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6eae6387-cce7-481f-a0a5-12082b23fdf4
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Type'
+		dataType: string
+		lineageTag: ecbd00ee-246c-438e-8ff7-49cd722d1263
+		summarizeBy: none
+		sourceColumn: Part Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Sent Out'
+		dataType: double
+		lineageTag: ad69fb21-b048-4497-b279-18e070c817a1
+		summarizeBy: sum
+		sourceColumn: Qty Sent Out
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Remaining Qty'
+		dataType: double
+		lineageTag: c5f3014a-80ff-4348-a9f1-d093836e19ee
+		summarizeBy: sum
+		sourceColumn: Remaining Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: a02cf2fe-0475-4a6d-8898-6d8f2f4f22c2
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item_Category_Code
+		dataType: string
+		lineageTag: a72148eb-814f-43fa-a4a3-6b4c5df82bd8
+		summarizeBy: none
+		sourceColumn: Item_Category_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_on_Purch_Order
+		dataType: double
+		lineageTag: 6fcfe62c-0187-42c7-80e2-fe7df07ffa65
+		summarizeBy: sum
+		sourceColumn: Qty_on_Purch_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Sales_Order
+		dataType: double
+		lineageTag: 62b09893-8fda-4adb-b33c-01e68971e4a7
+		summarizeBy: sum
+		sourceColumn: Qty_on_Sales_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Shelf_No
+		dataType: string
+		lineageTag: c36c52bb-b825-40d9-a981-750a83d5c151
+		summarizeBy: none
+		sourceColumn: Shelf_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumberSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 1abff07d-5cbd-4e15-85ea-2048a59a8098
+		summarizeBy: sum
+		sourceColumn: LineNumberSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom DrawName'
+		dataType: string
+		lineageTag: ccf6aa66-437f-4e40-831d-9c3c45c3e96a
+		summarizeBy: none
+		sourceColumn: Phantom DrawName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Revision'
+		dataType: string
+		lineageTag: f2d6a0dc-3b73-43f4-835d-9b4b1ff1037f
+		summarizeBy: none
+		sourceColumn: Phantom Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alocated Qty'
+		dataType: double
+		lineageTag: 00bc2543-e5d3-44cc-adf3-2a23b7e886b7
+		summarizeBy: sum
+		sourceColumn: Alocated Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Phantom SaleOrdNum'
+		dataType: string
+		lineageTag: 6b516694-4f92-4d77-abdd-ae1e0389e8da
+		summarizeBy: none
+		sourceColumn: Phantom SaleOrdNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom SaleOrdLineNum'
+		dataType: string
+		lineageTag: cd712eb5-dec0-4682-ba29-6e2fafa78ee9
+		summarizeBy: none
+		sourceColumn: Phantom SaleOrdLineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom SaleOrdLineIdent'
+		dataType: string
+		lineageTag: 2e6dec96-5274-4615-a091-1394e22d3704
+		summarizeBy: none
+		sourceColumn: Phantom SaleOrdLineIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Planned Start Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f674f669-fdea-4741-97d3-e306ef0e1f93
+		summarizeBy: none
+		sourceColumn: Phantom Planned Start Date
+
+		variation Variation
+			isDefault
+			relationship: 1e66e38f-e5a9-44b1-9d92-4da58f67fb48
+			defaultHierarchy: LocalDateTable_e84ade0c-9351-45aa-a41f-931e6c0af1ef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Planned End Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 85dd9558-0de8-4e27-a827-1f80615105fc
+		summarizeBy: none
+		sourceColumn: Phantom Planned End Date
+
+		variation Variation
+			isDefault
+			relationship: 35d79f54-1ecb-45ba-bce8-5addb8974683
+			defaultHierarchy: LocalDateTable_a40d6efd-7395-4e25-8c63-e6345e4132b9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom SourceBOMNumber'
+		dataType: string
+		lineageTag: 0221c2fe-91aa-4833-8e57-7379f4d463c9
+		summarizeBy: none
+		sourceColumn: Phantom SourceBOMNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Location'
+		dataType: string
+		lineageTag: cadca5b2-8053-49f6-b1f4-d51cf52cde80
+		summarizeBy: none
+		sourceColumn: Phantom Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Status'
+		dataType: string
+		lineageTag: a5b5c413-09d4-4e99-93be-383fea1b7d66
+		summarizeBy: none
+		sourceColumn: Phantom Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote PONum'
+		dataType: string
+		lineageTag: eb183977-7e7c-4a39-a2d6-5d0572f76485
+		summarizeBy: none
+		sourceColumn: Quote PONum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Open WO Note'
+		dataType: string
+		lineageTag: 0313613e-4998-4df0-b31a-6c896d613602
+		summarizeBy: none
+		sourceColumn: Open WO Note
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Open Line Note'
+		dataType: string
+		lineageTag: 53d6a6f7-a534-45a2-aa64-76ca810ed26e
+		summarizeBy: none
+		sourceColumn: Open Line Note
+
+		annotation SummarizationSetBy = Automatic
+
+	column WO-Line
+		dataType: string
+		lineageTag: 55b04aeb-58f7-48f4-814e-80929011e2f8
+		summarizeBy: none
+		sourceColumn: WO-Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Part#' =
+			
+			IF (
+			    PBI_WOStatusRpt[LineItemType] = "Inventory",
+			    PBI_WOStatusRpt[Item],
+			    BLANK()
+			)
+		lineageTag: a5e0c085-b00d-4a5c-9612-439d9773606c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom  Dwg #' =
+			
+			IF (
+			    PBI_WOStatusRpt[LineItemType] = "Phantom",
+			    PBI_WOStatusRpt[Item],
+			    BLANK()
+			)
+		lineageTag: a1d48be5-b920-433f-a533-97a02499b7dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineSort
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd784e8-5fe8-4769-9839-b043e33f3384
+		summarizeBy: sum
+		sourceColumn: LineSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Row Status' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Completed %] = 1, "Completed - Green",
+			    CALCULATE(SUM(BC_ItemOnHand[Qty On Hand])) >= CALCULATE(SUM(PBI_WOStatusRpt[Required Qty])), "Incomplete - Yellow",
+			    "Missing Parts - Red"
+			)
+		lineageTag: 06d41885-3956-4b3c-a532-5574f9088ea0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOStatusRpt = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WOStatusRpt = Source{[Schema="dbo",Item="PBI_WOStatusRpt"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_WOStatusRpt,{{"Item Desc", Text.Trim, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text","",null,Replacer.ReplaceValue,{"Item"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"LastCompletionDate", type date}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Changed Type",{{"Line Desc", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text1",{{"Line Desc", Text.Clean, type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Cleaned Text",{{"WODueDate", type date}, {"PlanStartDate", type date}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type1",{{"LineNumber", Order.Ascending}}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Sorted Rows",{{"WO", Text.Trim, type text}, {"Item", Text.Trim, type text}}),
+				    #"Sorted Rows1" = Table.Sort(#"Trimmed Text2",{{"WO", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows1", "Index", 1, 1, Int64.Type),
+				    #"Sorted Rows3" = Table.Sort(#"Added Index",{{"LineNumber", Order.Ascending}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Sorted Rows3", {"Item"}, BC_Items_Qty, {"Part_#"}, "BC_Items_Qty", JoinKind.LeftOuter),
+				    #"Sorted Rows4" = Table.Sort(#"Merged Queries",{{"Index", Order.Ascending}}),
+				    #"Expanded BC_Items_Qty" = Table.ExpandTableColumn(#"Sorted Rows4", "BC_Items_Qty", {"Item_Category_Code", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Shelf_No"}, {"Item_Category_Code", "Qty_on_Purch_Order", "Qty_on_Sales_Order", "Shelf_No"}),
+				    #"Sorted Rows2" = Table.Sort(#"Expanded BC_Items_Qty",{{"Index", Order.Ascending}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Sorted Rows2", "LineNumber", "LineNumber - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "LineNumber - Copy", Splitter.SplitTextByEachDelimiter({"."}, QuoteStyle.Csv, false), {"LineNumber.1", "LineNumber.2"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"LineNumber.1", Int64.Type}, {"LineNumber.2", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type2",{"LineNumber.2"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"LineNumber.1", "LineNumberSort"}}),
+				    #"Trimmed Text3" = Table.TransformColumns(#"Renamed Columns",{{"PONum", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text3",{{"PONum", Text.Clean, type text}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Cleaned Text1", "WO", "WO - Copy"),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Duplicated Column1", "LineNumber", "LineNumber - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column2",{"WO - Copy", "LineNumber - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"WO-Line"),
+				    #"Added LineSort" = Table.AddColumn(#"Merged Columns", "LineSort", each
+				        if [LineNumber] = null or Text.Trim([LineNumber]) = "" then null
+				        else
+				            let
+				                p = List.Transform(Text.Split(Text.Trim([LineNumber]), "."), Number.From),
+				                q = p & List.Repeat({0}, 5 - List.Count(p))
+				            in
+				                q{0} * 1000000000000 + q{1} * 1000000000 + q{2} * 1000000 + q{3} * 1000 + q{4},
+				        Int64.Type)
+				in
+				    #"Added LineSort"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

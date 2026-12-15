@@ -1,0 +1,82 @@
+table PBI_WOSchQty
+	lineageTag: d768f3ce-5b45-4593-b100-f7edc1982b27
+
+	column 'Part Number'
+		dataType: string
+		lineageTag: 8fa4fbee-2540-4dcf-913e-2da317d23ed2
+		summarizeBy: none
+		sourceColumn: Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed Quantity'
+		dataType: double
+		lineageTag: 7e849dbd-72c3-4ca4-bda8-1f98df74dad2
+		summarizeBy: sum
+		sourceColumn: Completed Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Quantity'
+		dataType: double
+		lineageTag: 5952f573-f227-4368-8408-76b8b7e018f4
+		summarizeBy: sum
+		sourceColumn: Order Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WO Status'
+		dataType: string
+		lineageTag: 27ed4877-3541-4f0e-a368-4055fa1b7004
+		summarizeBy: none
+		sourceColumn: WO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO State'
+		dataType: string
+		lineageTag: 4e6d7837-ce46-4fb7-9113-a2e0e8b95e2c
+		summarizeBy: none
+		sourceColumn: WO State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Description'
+		dataType: string
+		lineageTag: 0386baa9-fbdd-4382-ac7d-8c702b5955e0
+		summarizeBy: none
+		sourceColumn: Item Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOSchQty = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WorkOrderHeader = Source{[Schema="dbo",Item="PBI_WorkOrderHeader"]}[Data],
+				    #"Filtered Rows2" = Table.SelectRows(dbo_PBI_WorkOrderHeader, each ([WO Status] = "On Floor Prod")),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows2", each ([WO State] = "Active              ")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows1",{{"Create Date", type date}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Due Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Performance", each [Due Date]-[Last Completion Date]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Performance"}),
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Removed Columns", {{"Create Date", type text}, {"Planned Start Date", type text}, {"Due Date", type text}, {"Order Quantity", type text}, {"Completed Quantity", type text}, {"Total Planned Cost", type text}, {"Last Date Operation Scanned", type text}, {"Last Completion Date", type text}, {"Last Completion Create Date", type text}, {"ActualHours", type text}, {"PlannedHours", type text}, {"Days Since Last Scan", type text}, {"InActive Days", type text}}, "en-US"),{{"Work Order", Text.Trim, type text}, {"Customer Number", Text.Trim, type text}, {"Customer Name", Text.Trim, type text}, {"Create Date", Text.Trim, type text}, {"Part Number", Text.Trim, type text}, {"BC Item Number", Text.Trim, type text}, {"Item Number", Text.Trim, type text}, {"Item Description", Text.Trim, type text}, {"UofM", Text.Trim, type text}, {"Drawing Number", Text.Trim, type text}, {"Drawing Name", Text.Trim, type text}, {"Part Type", Text.Trim, type text}, {"RFQ Number", Text.Trim, type text}, {"Custumer PO Number", Text.Trim, type text}, {"Planned Start Date", Text.Trim, type text}, {"Due Date", Text.Trim, type text}, {"Order Quantity", Text.Trim, type text}, {"Completed Quantity", Text.Trim, type text}, {"Total Planned Cost", Text.Trim, type text}, {"WO Status", Text.Trim, type text}, {"WO State", Text.Trim, type text}, {"Revision", Text.Trim, type text}, {"Shipping City", Text.Trim, type text}, {"Shipping State", Text.Trim, type text}, {"Last Operation Scanned", Text.Trim, type text}, {"Last Date Operation Scanned", Text.Trim, type text}, {"Last Completion Date", Text.Trim, type text}, {"Last Completion Create Date", Text.Trim, type text}, {"ActualHours", Text.Trim, type text}, {"PlannedHours", Text.Trim, type text}, {"Operation Currently Working", Text.Trim, type text}, {"Days Since Last Scan", Text.Trim, type text}, {"InActive Days", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"Work Order", Text.Clean, type text}, {"Customer Number", Text.Clean, type text}, {"Customer Name", Text.Clean, type text}, {"Create Date", Text.Clean, type text}, {"Part Number", Text.Clean, type text}, {"BC Item Number", Text.Clean, type text}, {"Item Number", Text.Clean, type text}, {"Item Description", Text.Clean, type text}, {"UofM", Text.Clean, type text}, {"Drawing Number", Text.Clean, type text}, {"Drawing Name", Text.Clean, type text}, {"Part Type", Text.Clean, type text}, {"RFQ Number", Text.Clean, type text}, {"Custumer PO Number", Text.Clean, type text}, {"Planned Start Date", Text.Clean, type text}, {"Due Date", Text.Clean, type text}, {"Order Quantity", Text.Clean, type text}, {"Completed Quantity", Text.Clean, type text}, {"Total Planned Cost", Text.Clean, type text}, {"WO Status", Text.Clean, type text}, {"WO State", Text.Clean, type text}, {"Revision", Text.Clean, type text}, {"Shipping City", Text.Clean, type text}, {"Shipping State", Text.Clean, type text}, {"Last Operation Scanned", Text.Clean, type text}, {"Last Date Operation Scanned", Text.Clean, type text}, {"Last Completion Date", Text.Clean, type text}, {"Last Completion Create Date", Text.Clean, type text}, {"ActualHours", Text.Clean, type text}, {"PlannedHours", Text.Clean, type text}, {"Operation Currently Working", Text.Clean, type text}, {"Days Since Last Scan", Text.Clean, type text}, {"InActive Days", Text.Clean, type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Cleaned Text",{"WO Status", "WO State", "Completed Quantity", "Order Quantity", "Item Description", "Part Number", "Work Order"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Completed Quantity", Int64.Type}, {"Order Quantity", Int64.Type}}),
+				    #"Grouped Rows" = Table.Group(#"Changed Type2", {"Part Number"}, {{"Completed Quantity", each List.Sum([Completed Quantity]), type nullable number}, {"Order Quantity", each List.Sum([Order Quantity]), type nullable number}, {"all", each _, type table [WO Status=text, WO State=text, Completed Quantity=nullable number, Order Quantity=nullable number, Item Description=text, Part Number=text, Work Order=text]}}),
+				    #"Expanded all" = Table.ExpandTableColumn(#"Grouped Rows", "all", {"WO Status", "WO State", "Item Description"}, {"WO Status", "WO State", "Item Description"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Expanded all")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

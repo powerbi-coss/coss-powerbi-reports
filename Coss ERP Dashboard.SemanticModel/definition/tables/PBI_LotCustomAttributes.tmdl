@@ -1,0 +1,50 @@
+table PBI_LotCustomAttributes
+	lineageTag: 55dc2474-f5d8-4cd8-95a3-cc2a6d34db57
+
+	column PartNum
+		dataType: string
+		lineageTag: f39fcfe0-cfb1-469b-8ed7-d8279f9c6256
+		summarizeBy: none
+		sourceColumn: PartNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotNum
+		dataType: string
+		lineageTag: 8ed11f6b-487e-40dc-b296-4f3e0534d822
+		summarizeBy: none
+		sourceColumn: LotNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overall Length'
+		dataType: string
+		lineageTag: a42cca34-2b2e-4e32-a5cd-2d754790a7de
+		summarizeBy: none
+		sourceColumn: Overall Length
+
+		annotation SummarizationSetBy = Automatic
+
+	column Width
+		dataType: string
+		lineageTag: 11db23d6-49c7-4629-8834-7048847f2644
+		summarizeBy: none
+		sourceColumn: Width
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_LotCustomAttributes = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_LotCustomAttributes = Source{[Schema="dbo",Item="PBI_LotCustomAttributes"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_LotCustomAttributes,{{"LotNum", Text.Trim, type text}, {"PartNum", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,424 @@
+table Date
+	lineageTag: fa105103-17dd-495a-b17a-5a8972a344b5
+
+	column Date
+		dataType: dateTime
+		formatString: d mmmm\, yyyy
+		lineageTag: 1baf22f0-e442-4d16-b270-f5c6def86b0e
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d0ab0cd4-2a71-4696-9d2a-8895e439c5c6
+			defaultHierarchy: LocalDateTable_e1bac661-cfb3-431d-92b7-0ced5aefd237.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column MonthNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 87aae294-0acf-48ab-b535-453386513fe2
+		summarizeBy: sum
+		sourceColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: a3801eab-1230-4f40-84bc-b2bb96397fb6
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthLong
+		dataType: string
+		lineageTag: 799814e1-2ae9-4306-b2aa-d97f761582a3
+		summarizeBy: none
+		sourceColumn: MonthLong
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: b568787b-4c88-4851-836f-080c22a866bf
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cb8cc5e-bcdb-4090-89e1-a289116d9bd1
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthNum
+		dataType: double
+		lineageTag: 7adf1d58-8ad7-4f55-a96f-0b7ba6de48ad
+		summarizeBy: sum
+		sourceColumn: FiscalMonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FiscalMonth
+		dataType: string
+		lineageTag: 74c7165c-0cf2-4d81-8a3b-909a694e079b
+		summarizeBy: none
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthLong
+		dataType: string
+		lineageTag: 3397676b-aadb-41d8-97c3-ce2ca2f8d97b
+		summarizeBy: none
+		sourceColumn: FiscalMonthLong
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: string
+		lineageTag: 48fa3121-c161-4ef8-b033-1f829e74d0ea
+		summarizeBy: none
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: string
+		lineageTag: 74a87c0d-2231-4bac-88ba-397205bfae1b
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurMonthOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d10138b-daee-4a4e-9828-f588b4ba1946
+		summarizeBy: sum
+		sourceColumn: CurMonthOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurQuarterOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: fd6ca47b-9bcb-4857-a458-3f3028c1e355
+		summarizeBy: sum
+		sourceColumn: CurQuarterOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurYearOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: 7373383a-a290-4ccb-bf8b-e88c8bc4cc31
+		summarizeBy: sum
+		sourceColumn: CurYearOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column FutureDate
+		dataType: string
+		lineageTag: 85a87364-c4cf-497f-afa1-3fb1ecb56ce7
+		summarizeBy: none
+		sourceColumn: FutureDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurFiscalYearOffset
+		dataType: string
+		lineageTag: 91b4f4b0-64cb-425a-a6a3-98a0b1d6184e
+		summarizeBy: none
+		sourceColumn: CurFiscalYearOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a8cd399-b146-41fd-842b-251b9d7e544c
+		summarizeBy: sum
+		sourceColumn: MonthYearNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		dataType: string
+		lineageTag: 0d331c8e-c261-4a51-89d5-dbea74eb1802
+		summarizeBy: none
+		sourceColumn: MonthYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearLong
+		dataType: string
+		lineageTag: 66f81073-d0a3-464d-9724-8600697461c7
+		summarizeBy: none
+		sourceColumn: MonthYearLong
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 14243258-22b0-4df0-8fe2-ac5ed8318dd4
+		summarizeBy: sum
+		sourceColumn: WeekdayNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: c960c24b-c115-436d-a0f9-e33e2b1cb4db
+		summarizeBy: none
+		sourceColumn: Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayWeekend
+		dataType: string
+		lineageTag: 021c2ba3-6253-4643-9165-c5804bc140c7
+		summarizeBy: none
+		sourceColumn: WeekdayWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekSequenceNum
+		dataType: double
+		lineageTag: a214c8a1-7e5a-4591-8dd0-a6fd87951ec5
+		summarizeBy: sum
+		sourceColumn: WeekSequenceNum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WeekDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f63a10e0-5099-4c87-b560-8ef77ec166be
+		summarizeBy: none
+		sourceColumn: WeekDate
+
+		variation Variation
+			isDefault
+			relationship: 94a539f5-28c2-4836-916e-0c189edabb40
+			defaultHierarchy: LocalDateTable_316e3d33-bd94-4a36-9394-526edec6ec98.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week of Year'
+		dataType: string
+		lineageTag: 3fdb66ea-c24d-4793-9e73-3b848c163ec3
+		summarizeBy: none
+		sourceColumn: Week of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurWeekOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: 368385c0-a5a3-420b-beff-b6eb98338c73
+		summarizeBy: sum
+		sourceColumn: CurWeekOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 598f3b09-dcd5-46b3-b5a8-15795e8fde80
+		summarizeBy: sum
+		sourceColumn: Day of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag_YTD
+		dataType: string
+		lineageTag: 020c9e9d-f9bd-467e-9ea1-08dbde2db624
+		summarizeBy: none
+		sourceColumn: Flag_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag_MTD
+		dataType: string
+		lineageTag: 8e93515d-c9e2-4fdc-9a6b-69b8f475b6e9
+		summarizeBy: none
+		sourceColumn: Flag_MTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag_QTD
+		dataType: string
+		lineageTag: e46202b8-09e5-4a7c-84db-4240ed33061c
+		summarizeBy: none
+		sourceColumn: Flag_QTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentDayOffset
+		dataType: int64
+		formatString: 0
+		lineageTag: ad6e69ff-f89d-4c5b-8f1b-94342e04b547
+		summarizeBy: sum
+		sourceColumn: CurrentDayOffset
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		lineageTag: af12c4c2-ab02-4f97-80c8-06c4ff6b27cb
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 6161947b-b803-4449-9ae9-be1e87770d6a
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date-542091d0-87fe-4ba0-a188-79bc06563d73 = m
+		mode: import
+		queryGroup: General
+		source = ```
+				let
+				    #"LearnPowerBI.com by Avi Singh" = 1,
+				    StartDate = #date(2011, 1, 1),
+				    EndDate = Date.EndOfYear(DateTime.Date(DateTime.FixedLocalNow())) /*was "#date(2017, 1, 1)" Updated on 201802027: hard Coded End of Year caused some formulas to break, switching to dynamic date*/,
+				    //Used for 'Offset' Column calculations, you may Hard code CurrentDate for testing e.g. #date(2017,9,1)
+				    CurrentDate = DateTime.Date(DateTime.FixedLocalNow()),
+				    // Specify the last month in your Fiscal Year, e.g. if June is the last month of your Fiscal Year, specify 6
+				    FiscalYearEndMonth = 6,
+				    #"==SET PARAMETERS ABOVE==" = 1,
+				    #"==Build Date Column==" = #"==SET PARAMETERS ABOVE==",
+				    ListDates = List.Dates(StartDate, Number.From(EndDate - StartDate)+1, #duration(1,0,0,0)),
+				    #"Converted to Table" = Table.FromList(ListDates, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns as Date" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Date"}}),
+				    // As far as Power BI is concerned, the 'Date' column is all that is needed :-) But we will continue and add a few Human-Friendly Columns
+				    #"Changed Type to Date" = Table.TransformColumnTypes(#"Renamed Columns as Date",{{"Date", type date}}),
+				    #"==Add Calendar Columns==" = #"Changed Type to Date",
+				    #"Added Calendar MonthNum" = Table.AddColumn(#"==Add Calendar Columns==", "MonthNum", each Date.Month([Date]), Int64.Type),
+				    #"Added Month Name" = Table.AddColumn(#"Added Calendar MonthNum", "Month", each Text.Start(Date.MonthName([Date]),3), type text),
+				    #"Added Month Name Long" = Table.AddColumn(#"Added Month Name", "MonthLong", each Date.MonthName([Date]), type text),
+				    #"Added Calendar Quarter" = Table.AddColumn(#"Added Month Name Long", "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date]))),
+				    #"Added Calendar Year" = Table.AddColumn(#"Added Calendar Quarter", "Year", each Date.Year([Date]), Int64.Type),
+				    #"==Add Fiscal Calendar Columns==" = #"Added Calendar Year",
+				    #"Added FiscalMonthNum" = Table.AddColumn(#"==Add Fiscal Calendar Columns==", "FiscalMonthNum", each if [MonthNum] > FiscalYearEndMonth
+				then [MonthNum] - FiscalYearEndMonth
+				else [MonthNum] + (12 - FiscalYearEndMonth), type number),
+				    #"Added FiscalMonth Name" = Table.AddColumn(#"Added FiscalMonthNum", "FiscalMonth", each [Month]),
+				    #"Added FiscalMonth Name Long" = Table.AddColumn(#"Added FiscalMonth Name", "FiscalMonthLong", each [MonthLong]),
+				    #"Added FiscalQuarter" = Table.AddColumn(#"Added FiscalMonth Name Long", "FiscalQuarter", each "FQ" & Text.From(Number.RoundUp([FiscalMonthNum] / 3,0))),
+				    #"Added FiscalYear" = Table.AddColumn(#"Added FiscalQuarter", "FiscalYear", each "FY" & 
+				Text.End(
+				  Text.From(
+				    if [MonthNum] > FiscalYearEndMonth
+				    then [Year] + 1
+				    else [Year]
+				  )
+				  , 2
+				)),
+				
+				    #"==Add Calendar Date Offset Columns==" = #"Added FiscalYear",
+				    // Can be used to for example to show the past 3 months(CurMonthOffset = 0, -1, -2)
+				    #"Added CurMonthOffset" = Table.AddColumn(#"==Add Calendar Date Offset Columns==", "CurMonthOffset", each ( Date.Year([Date]) - Date.Year(CurrentDate) ) * 12
+				+ Date.Month([Date]) - Date.Month(CurrentDate), Int64.Type),
+				    // Can be used to for example to show the past 3 quarters (CurQuarterOffset = 0, -1, -2)
+				    #"Added CurQuarterOffset" = Table.AddColumn(#"Added CurMonthOffset", "CurQuarterOffset", each /*Year Difference*/
+				       ( Date.Year([Date]) - Date.Year(CurrentDate) )*4
+				       /*Quarter Difference*/
+				      + Number.RoundUp(Date.Month([Date]) / 3) 
+				      - Number.RoundUp(Date.Month(CurrentDate) / 3),
+				Int64.Type),
+				    // Can be used to for example to show the past 3 years (CurYearOffset = 0, -1, -2)
+				    #"Added CurYearOffset" = Table.AddColumn(#"Added CurQuarterOffset", "CurYearOffset", each Date.Year([Date]) - Date.Year(CurrentDate), Int64.Type),
+				    // Can be used to for example filter out all future dates
+				    #"Added FutureDate Flag" = Table.AddColumn(#"Added CurYearOffset", "FutureDate", each if [Date] > CurrentDate then "Future" else "Past" ),
+				    // FiscalYearOffset is the only Offset that is different.
+				    // FiscalQuarterOffset = is same as CurQuarterOffset
+				    // FiscalMonthOffset = is same as CurMonthOffset
+				    #"==Add FiscalYearOffset==" = #"Added FutureDate Flag",
+				    #"Filtered Rows to CurrentDate" = Table.SelectRows(#"==Add FiscalYearOffset==", each ([Date] = CurrentDate)),
+				    CurrentFiscalYear = #"Filtered Rows to CurrentDate"{0}[FiscalYear],
+				    #"Continue...Orig Table" = #"==Add FiscalYearOffset==",
+				    #"Added CurFiscalYearOffset" = Table.AddColumn(#"Continue...Orig Table", "CurFiscalYearOffset", each Number.From(Text.Range([FiscalYear],2,2)) - 
+				Number.From(Text.Range(CurrentFiscalYear,2,2))
+				/*Extract the numerical portion, e.g. FY18 = 18*/),
+				    #"==Add General Columns==" = #"Added CurFiscalYearOffset",
+				    // Used as 'Sort by Column' for MonthYear columns
+				    #"Added MonthYearNum" = Table.AddColumn(#"==Add General Columns==", "MonthYearNum", each [Year]*100 + [MonthNum] /*e.g. Sep-2016 would become 201609*/, Int64.Type),
+				    #"Added MonthYear" = Table.AddColumn(#"Added MonthYearNum", "MonthYear", each [Month] & "-" & Text.End(Text.From([Year]),2)),
+				    #"Added MonthYearLong" = Table.AddColumn(#"Added MonthYear", "MonthYearLong", each [Month] & "-" & Text.From([Year])),
+				    #"Added WeekdayNum" = Table.AddColumn(#"Added MonthYearLong", "WeekdayNum", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Added Weekday Name" = Table.AddColumn(#"Added WeekdayNum", "Weekday", each Text.Start(Date.DayOfWeekName([Date]),3), type text),
+				    #"Added WeekdayWeekend" = Table.AddColumn(#"Added Weekday Name", "WeekdayWeekend", each if [WeekdayNum] = 0 or [WeekdayNum] = 6
+				then "Weekend"
+				else "Weekday"),
+				    #"==Improve Ultimate Table" = #"Added WeekdayWeekend",
+				    #"----Add WeekSequenceNum----" = #"==Improve Ultimate Table",
+				    #"Filtered Rows Sundays Only (Start of Week)" = Table.SelectRows(#"----Add WeekSequenceNum----", each ([WeekdayNum] = 0)),
+				    #"Added Index WeekSequenceNum" = Table.AddIndexColumn(#"Filtered Rows Sundays Only (Start of Week)", "WeekSequenceNum", 2, 1),
+				    #"Merged Queries Ultimate Table to WeekSequenceNum" = Table.NestedJoin(#"==Improve Ultimate Table",{"Date"},#"Added Index WeekSequenceNum",{"Date"},"Added Index WeekNum",JoinKind.LeftOuter),
+				    #"Expanded Added Index WeekNum" = Table.ExpandTableColumn(#"Merged Queries Ultimate Table to WeekSequenceNum", "Added Index WeekNum", {"WeekSequenceNum"}, {"WeekSequenceNum"}),
+				    // somehow it ends up being unsorted after Expand Column, should not matter for the end table, but makes it harder to debug and check everything is correct. Thus sorting it.
+				    #"ReSorted Rows by Date" = Table.Sort(#"Expanded Added Index WeekNum",{{"Date", Order.Ascending}}),
+				    #"Filled Down WeekSequenceNum" = Table.FillDown(#"ReSorted Rows by Date",{"WeekSequenceNum"}),
+				    #"Replaced Value WeekSequenceNum null with 1" = Table.ReplaceValue(#"Filled Down WeekSequenceNum",null,1,Replacer.ReplaceValue,{"WeekSequenceNum"}),
+				    #"Inserted Start of Week (WeekDate)" = Table.AddColumn(#"Replaced Value WeekSequenceNum null with 1", "WeekDate", each Date.StartOfWeek([Date]), type date),
+				    // Added 2019-Oct
+				    #"Inserted Week of Year" = Table.AddColumn(#"Inserted Start of Week (WeekDate)", "Week of Year", each Date.WeekOfYear([Date]), Int64.Type),
+				    #"----WeekSequenceNum Complete----" = #"Inserted Week of Year",
+				    Current_WeekSequenceNum = #"----WeekSequenceNum Complete----"{[Date = CurrentDate]}?[WeekSequenceNum],
+				    #"Added Custom CurWeekOffset" = Table.AddColumn(#"----WeekSequenceNum Complete----", "CurWeekOffset", each [WeekSequenceNum] - Current_WeekSequenceNum, Int64.Type),
+				    // Adding a DayofYear 1 to 365
+				    // And YTD, QTD, MTD Columns (can help with showing YTD Numbers across multiple years)
+				    #"==Updates 2019-Feb DayofYear and YTD QTD MTD Columns" = #"Added Custom CurWeekOffset",
+				    // This maybe useful in some DAX Calculations
+				    #"Inserted Day of Year" = Table.AddColumn(#"==Updates 2019-Feb DayofYear and YTD QTD MTD Columns", "Day of Year", each Date.DayOfYear([Date]), Int64.Type),
+				    #"Added Flag_YTD" = Table.AddColumn(#"Inserted Day of Year", "Flag_YTD", each if Date.DayOfYear([Date]) <= Date.DayOfYear(CurrentDate)
+				 then "YTD"
+				 else null),
+				    #"Added Flag_MTD" = Table.AddColumn(#"Added Flag_YTD", "Flag_MTD", each if Date.Day([Date]) <= Date.Day(CurrentDate)
+				 then "MTD"
+				 else null),
+				    #"Added Flag_QTD" = Table.AddColumn(#"Added Flag_MTD", "Flag_QTD", each //Compare Month Number in Quarter (1,2,3) for [Date] and CurrentDate
+				if Number.Mod(Date.Month([Date])-1, 3) + 1
+				<= Number.Mod(Date.Month(CurrentDate)-1, 3) + 1
+				then "QTD"
+				else null),
+				    #"==Update 2019-Mar CurrentDatOffset" = #"Added Flag_QTD",
+				    #"Added CurrentDayOffset" = Table.AddColumn(#"==Update 2019-Mar CurrentDatOffset", "CurrentDayOffset", each [Date] - CurrentDate),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added CurrentDayOffset",{{"CurrentDayOffset", Int64.Type}, {"Date", type date}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type1",{{"Week of Year", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Week", each "WK-"&[Week of Year]),
+				    #"Added Index" = Table.AddIndexColumn(#"Added Custom", "Index", 1, 1, Int64.Type),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Index",{{"Date", type date}})
+				in
+				    #"Changed Type2"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

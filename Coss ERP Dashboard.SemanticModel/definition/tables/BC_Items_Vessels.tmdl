@@ -1,0 +1,48 @@
+table BC_Items_Vessels
+	lineageTag: d6a164d2-1883-434d-a39d-3d27ef5df6e8
+
+	column No
+		dataType: string
+		lineageTag: e487d331-8928-4eac-8c42-5ecb95bf4c55
+		summarizeBy: none
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vessel
+		dataType: string
+		lineageTag: abdedfcc-bb11-4d10-ba81-dd226d808073
+		summarizeBy: none
+		sourceColumn: Vessel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Pack Size'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f63c514-0821-452a-a652-748ede0f4a72
+		summarizeBy: none
+		sourceColumn: Case Pack Size
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_Items_Vessels = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    ERP_InventoryItemCard_table = WebServices{[Name="cossItems",Signature="table"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(ERP_InventoryItemCard_table,{"No", "GlobalDimension1Code","GlobalDimension2Code"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"GlobalDimension1Code", "Vessel"}, {"GlobalDimension2Code", "Case Pack Size"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Case Pack Size", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

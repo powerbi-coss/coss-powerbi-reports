@@ -1,0 +1,31 @@
+table PBI_AdminEMP
+	lineageTag: 1a359b80-783e-47a7-9732-b0ef5a08f58e
+
+	column 'Payroll ID'
+		dataType: string
+		lineageTag: 581563fb-1fb2-46a7-af38-0de82c367084
+		summarizeBy: none
+		sourceColumn: Payroll ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_AdminEMP = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_BOMDetail = Source{[Schema="dbo",Item="PBI_CossPayroll"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_BOMDetail,{{"FirstName", Text.Trim, type text}, {"LastName", Text.Trim, type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Trimmed Text", each [Department] = "ADMIN"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"BusinessDay", type date}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"EmployeeNum","BusinessDay"}),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Removed Other Columns", {{"BusinessDay", type text}}, "en-US"),{"EmployeeNum", "BusinessDay"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Payroll ID"),
+				    #"Removed Duplicates" = Table.Distinct(#"Merged Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

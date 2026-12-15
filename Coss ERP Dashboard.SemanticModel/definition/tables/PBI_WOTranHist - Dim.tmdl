@@ -1,0 +1,64 @@
+table 'PBI_WOTranHist - Dim'
+	lineageTag: e6217152-ab8e-42b8-aa6d-777b555453b2
+
+	column WorkOrder
+		dataType: string
+		lineageTag: 5139e3b0-09eb-4c4a-9181-ddd83ebb33bc
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: string
+		lineageTag: ab6d84ba-90b4-451d-a3e9-68ced6008837
+		summarizeBy: none
+		sourceColumn: LineNumber
+		sortByColumn: LineNumberSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		lineageTag: d7799592-2131-490c-9022-8b327b2c4c3f
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumberSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 96a0e877-47d9-4861-878c-41161d4d8865
+		summarizeBy: none
+		sourceColumn: LineNumberSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PBI_WOTranHist - Dim' = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WOTranHist = Source{[Schema="dbo",Item="PBI_WOTranHist"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_PBI_WOTranHist, each Date.IsInPreviousYear([TransDate]) or Date.IsInCurrentYear([TransDate])),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"WorkOrder", "LineNumber"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Custom" = Table.AddColumn(#"Removed Duplicates", "Key", each [WorkOrder] & "|" & [LineNumber]),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "LineNumberSort", each let
+				    txt = Text.Trim(Text.From([LineNumber])),
+				    dotPos = Text.PositionOf(txt, "."),
+				    majorTxt = if dotPos = -1 then txt else Text.Start(txt, dotPos)
+				in
+				    try Number.FromText(majorTxt) otherwise null),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom1",{{"LineNumberSort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

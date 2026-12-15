@@ -1,0 +1,1159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "BOM Pane Close",
+  "name": "76f34079771640900479",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "d8f615e929c164dfa96e",
+      "6ca0d0564802c2f9af84",
+      "d21cc99205d3f8997068",
+      "89faf6b3a485ecba5930",
+      "b271e3bca9214fbe1ed4",
+      "a2c795fd1fa0e7cd12d7",
+      "0299c540c5be619b74bd",
+      "3d10829b36e30ec81556",
+      "ad47e987902dfe8e1938",
+      "4d6a60092d0755651af9",
+      "085a3d464a26baf33c56",
+      "c902c979a2213dae1865",
+      "5041105e50bedf386b04",
+      "a0cd4d2cd8f0928ab678",
+      "3763579a8db21c841eef"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "c816ff91f5b34313ac11",
+    "sections": {
+      "c816ff91f5b34313ac11": {
+        "visualContainers": {
+          "1dc7d0cfc92250cdd60b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "984eb92cf52eb150a934": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "0c7af7a70e3dc7dea33a": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "f7d323f016eafab525b0": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "54feea820d17c4a68d37": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "244a7021a56870028318": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "becd86ce0fbb482a7e38",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "BOM"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6a9e250e021daa80a2fb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f071d1eb865cd71798cf",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1938179784b24d03e490",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Drawing Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9bac4a0c76b4d9860638",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6462f5de0038d6b45705",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Expiry Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5782f61f7b6865bf5132",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Specification"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cc0d7d172f85bbc6909f",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Originator"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "53fef167ae41a4d6ebd3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Revision"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "BOM"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "559e840b7c9668182b4d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "4929ba38f9f738c152ef": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "f9d3a564a98766537343": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "d1bb67cd8879dda6182e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "496a4992a80f95bd40d0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "BOM Item"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "74707dc3e05cd42ebed7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "Line Number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "38d00dd6976b2cf803c8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "LineDescription"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "687b899c00a5c3dcbcc5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "LineItemType"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8ac95d7d6abf91919827",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_BOMDetail"
+                            }
+                          },
+                          "Property": "ItemQty"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8d611673844d8208008e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ItemUomIdent"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5d7c33c29c07d1708a93",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "InvItemPartNumber"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0c270ea207fbc083247c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_ManInvAnalysis"
+                            }
+                          },
+                          "Property": "Qty_Allocated_WO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "86fc62fa0bd53506b76c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_ManInvAnalysis"
+                            }
+                          },
+                          "Property": "Qty_on_Sales_Order"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e71636fc80683c3868d1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_ManInvAnalysis"
+                            }
+                          },
+                          "Property": "Qty_On_WO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "16cfd4d1bda8145109ef",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "The Measures"
+                        }
+                      },
+                      "Property": "Projected Stock Level"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "56faf6ef576178caae92",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "The Measures"
+                        }
+                      },
+                      "Property": "Total Qty on Hand"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "739fccfe0abd6d972901",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "The Measures"
+                        }
+                      },
+                      "Property": "Total Qty on PO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "aa56538c72dff234c6af",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ManInvAnalysis"
+                        }
+                      },
+                      "Property": "InvItemPartNumber"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "Line Number"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "efca863650561884dbf3": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "74d0d82ed637c724e33e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d263b769583461bbcea5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "524871bbb9892f54076e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_BOMHeader"
+                            }
+                          },
+                          "Property": "BOM"
+                        }
+                      },
+                      "Function": 2
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d4b0d6e48416d5d1eb1c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Type"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "PBI_BOMHeader"
+                            }
+                          },
+                          "Property": "BOM"
+                        }
+                      },
+                      "Function": 2
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Type"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6a69e7c0d9a3987b5a2f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "040de5aeace500f23b21",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "BOM Item"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {}
+            }
+          },
+          "d21cc99205d3f8997068": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0b8b393bef932e245a85",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Originator"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Originator"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "89faf6b3a485ecba5930": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "6ca0d0564802c2f9af84": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ac8fb9dbdc4c7095a1b1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ExpireDate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "05ec9cddc2415e25a8cd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ExpireDate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0610b31d778b66d73962",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ExpireDate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d2749622601ac4987f47",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ExpireDate"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "ExpireDate"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b271e3bca9214fbe1ed4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1b651ecead43a010bc9b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a2c795fd1fa0e7cd12d7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c93011f756d317e832a5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "BOM"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "BOM"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "PBI_BOMHeader.BOM"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "PBI_BOMHeader"
+                              }
+                            },
+                            "Property": "BOM"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "3d10829b36e30ec81556": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ad47e987902dfe8e1938": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "4d6a60092d0755651af9": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "5041105e50bedf386b04": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "c902c979a2213dae1865": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f62377ab7aba69519dff",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "InvItemPartNumber"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMDetail"
+                        }
+                      },
+                      "Property": "InvItemPartNumber"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "d8f615e929c164dfa96e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "a0cd4d2cd8f0928ab678": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "085a3d464a26baf33c56": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "22b256995a2a1d17f1b5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Number"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Number"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "PBI_BOMHeader.Part Number"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "0299c540c5be619b74bd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "78b95e3fd64aa9d28401",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Type"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_BOMHeader"
+                        }
+                      },
+                      "Property": "Part Type"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "3763579a8db21c841eef": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

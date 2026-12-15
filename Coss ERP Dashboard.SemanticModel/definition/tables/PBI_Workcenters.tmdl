@@ -1,0 +1,340 @@
+table PBI_Workcenters
+	lineageTag: 0a0947f7-328d-4033-a824-7dcf6fea5a6d
+
+	column 'Work Center'
+		dataType: string
+		lineageTag: 25f84ffb-2916-44f4-bb69-7f1cc498c359
+		summarizeBy: none
+		sourceColumn: Work Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 8909ebc7-6110-4009-9705-cf059c4bfbbb
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 73580a7a-c041-443b-87db-d5e5bb12a7b4
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workcenter Class'
+		dataType: string
+		lineageTag: 76dbee71-d861-4937-a2ec-c22a968b0095
+		summarizeBy: none
+		sourceColumn: Workcenter Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WorkCenter Type'
+		dataType: string
+		lineageTag: 1a39ca10-309d-4f01-bd3b-2f1bf0b19e47
+		summarizeBy: none
+		sourceColumn: WorkCenter Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unattended
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8ff2a417-ec99-492e-8b6e-576818a5c717
+		summarizeBy: none
+		sourceColumn: Unattended
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workcenter Capacity'
+		dataType: string
+		lineageTag: fd6c51a7-a64c-4641-9364-d5ecaeb94ef3
+		summarizeBy: none
+		sourceColumn: Workcenter Capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCrewOperated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d5df7a2-f66e-4a01-9c57-775d8ea4d45d
+		summarizeBy: none
+		sourceColumn: IsCrewOperated
+
+		annotation SummarizationSetBy = Automatic
+
+	column CrewSize
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d9a63f5-41e2-4352-b50a-1cde2d311a13
+		summarizeBy: sum
+		sourceColumn: CrewSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overhead Type'
+		dataType: string
+		lineageTag: f18b9fc9-8d4b-4c8d-b32f-98f486026f31
+		summarizeBy: none
+		sourceColumn: Overhead Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overhead costing Type'
+		dataType: string
+		lineageTag: 24552c23-b029-469c-9b1e-3a7c298dd9ee
+		summarizeBy: none
+		sourceColumn: Overhead costing Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overhead Cost'
+		dataType: double
+		lineageTag: c1b92572-4859-42f3-9093-54030e2e28c6
+		summarizeBy: sum
+		sourceColumn: Overhead Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overhead Costing Option'
+		dataType: string
+		lineageTag: b58b81c5-80b4-485a-9e48-784a600c3b07
+		summarizeBy: none
+		sourceColumn: Overhead Costing Option
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overhead Rate UOM'
+		dataType: string
+		lineageTag: 65bf0b62-fd58-4a4f-bf97-6122b28e84a0
+		summarizeBy: none
+		sourceColumn: Overhead Rate UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overhead Rate Group UOM'
+		dataType: string
+		lineageTag: 83937872-0148-4a78-a365-272f63bbb811
+		summarizeBy: none
+		sourceColumn: Overhead Rate Group UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Use Additional Overhead Rate'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0bf435c9-ef22-4b4e-97c5-8a61fac981b3
+		summarizeBy: none
+		sourceColumn: Use Additional Overhead Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additional Overhead Type'
+		dataType: string
+		lineageTag: 5d1d99ed-a4e0-488b-8b6d-9f86c46b9fa1
+		summarizeBy: none
+		sourceColumn: Additional Overhead Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additional Overhead Costing Type'
+		dataType: string
+		lineageTag: e118c962-942c-4eb9-8a22-e9692be0a7f0
+		summarizeBy: none
+		sourceColumn: Additional Overhead Costing Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additional Overhead Rate'
+		dataType: double
+		lineageTag: 9bbe816c-6841-4e68-a8a3-158f7df84e0d
+		summarizeBy: sum
+		sourceColumn: Additional Overhead Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Additional Costing Option'
+		dataType: string
+		lineageTag: 08b86e53-4c24-45af-bff7-9b48c7c31897
+		summarizeBy: none
+		sourceColumn: Additional Costing Option
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Additional Overhead Rate UOM'
+		dataType: string
+		lineageTag: 0808e3a3-f3ae-4848-b5aa-e76a45f2925e
+		summarizeBy: none
+		sourceColumn: Additional Overhead Rate UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workcenter Location'
+		dataType: string
+		lineageTag: 423d4ae8-165f-4930-bd92-a68054a62951
+		summarizeBy: none
+		sourceColumn: Workcenter Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 8516b185-107a-4fcb-8eeb-112364a5b582
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overhead Allocation Account'
+		dataType: string
+		lineageTag: bf19ab30-bbba-425b-a200-94c67af45aa6
+		summarizeBy: none
+		sourceColumn: Overhead Allocation Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unlimited Scheduling Capacity'
+		dataType: string
+		lineageTag: d8c8c7a0-0946-4eaf-84a7-ca15ffc5cd8a
+		summarizeBy: none
+		sourceColumn: Unlimited Scheduling Capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 515f3cd5-375a-4a69-b89c-5e40aee46349
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TOOL DESCRIPTION'
+		dataType: string
+		lineageTag: 5562e1ca-04a0-4dcd-b77c-92b3247dd200
+		summarizeBy: none
+		sourceColumn: TOOL DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SERIAL NUMBER'
+		dataType: string
+		lineageTag: 113c1884-d951-48ae-9f6d-d46eb731788d
+		summarizeBy: none
+		sourceColumn: SERIAL NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODEL
+		dataType: string
+		lineageTag: e2f7b181-b4ff-4816-95b6-c100f2400b91
+		summarizeBy: none
+		sourceColumn: MODEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FREQUENCY
+		dataType: string
+		lineageTag: b2786231-d4ea-455d-b955-7a3b181321dc
+		summarizeBy: none
+		sourceColumn: FREQUENCY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LAST CALIBRATION DATE'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8540714-0014-4b24-bf97-5b76df83ce1f
+		summarizeBy: none
+		sourceColumn: LAST CALIBRATION DATE
+
+		variation Variation
+			isDefault
+			relationship: 15dde573-44aa-46da-ab99-a993e866d239
+			defaultHierarchy: LocalDateTable_b4f370fc-92a0-40d7-b429-5b5b747a761b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'CALIBRATION DUE DATE'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 470c664e-4675-4663-8eb0-8f5c00fc6735
+		summarizeBy: none
+		sourceColumn: CALIBRATION DUE DATE
+
+		variation Variation
+			isDefault
+			relationship: 83cf871e-8e5a-433b-94ad-d9e169230bb3
+			defaultHierarchy: LocalDateTable_edff5cbc-fa04-4a73-ade6-1cbdece167a7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ACTIVE
+		dataType: string
+		lineageTag: eb991abf-a548-4be9-9f0c-50ea3e89039f
+		summarizeBy: none
+		sourceColumn: ACTIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column INACTIVE
+		dataType: string
+		lineageTag: 89f34f59-ef01-418a-9e2e-2633d78a25db
+		summarizeBy: none
+		sourceColumn: INACTIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FOR REFERENCE ONLY'
+		dataType: string
+		lineageTag: 3c727267-bd75-48ce-9a38-cf72e8b378bc
+		summarizeBy: none
+		sourceColumn: FOR REFERENCE ONLY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FOR QUALITATIVE TEST ONLY'
+		dataType: string
+		lineageTag: 9dfb07e3-746c-46cb-9c97-85bde77f1119
+		summarizeBy: none
+		sourceColumn: FOR QUALITATIVE TEST ONLY
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOTES
+		dataType: string
+		lineageTag: 4e2bb7ae-17ca-45c9-9b0a-8deb7aba3046
+		summarizeBy: none
+		sourceColumn: NOTES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_Workcenters = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WOStatusRpt = Source{[Schema="dbo",Item="PBI_Workcenters"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_WOStatusRpt,{{"Work Center", Text.Trim, type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Trimmed Text", each ([Workcenter Class] = "INSTRUMENT")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"LAST CALIBRATION DATE", type date}, {"CALIBRATION DUE DATE", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

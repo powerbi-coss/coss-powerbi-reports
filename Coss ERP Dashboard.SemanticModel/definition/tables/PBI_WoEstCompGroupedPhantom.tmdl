@@ -1,0 +1,210 @@
+table PBI_WoEstCompGroupedPhantom
+	lineageTag: 1e65d22e-1c53-4113-974a-6b1a8f298a3f
+
+	column 'Work Order'
+		dataType: string
+		lineageTag: 4664a8c2-53e0-4459-827c-1c60db0c7352
+		summarizeBy: none
+		sourceColumn: Work Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Line'
+		dataType: int64
+		formatString: 0
+		lineageTag: 77072605-c628-49ec-856b-48abd1734891
+		summarizeBy: none
+		sourceColumn: Phantom Line
+
+		annotation SummarizationSetBy = User
+
+	column Estimate
+		dataType: string
+		lineageTag: d539717e-9c41-4791-9c45-e85a27a53d3a
+		summarizeBy: none
+		sourceColumn: Estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimate Cost'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 312b852d-0615-464a-b5fe-f23428dc856d
+		summarizeBy: sum
+		sourceColumn: Estimate Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Cost'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0f698b90-d6bf-4284-8249-fe807447a1ab
+		summarizeBy: sum
+		sourceColumn: Planned Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Cost'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1d7d655f-5d13-4afa-866a-620c30301eb9
+		summarizeBy: sum
+		sourceColumn: Actual Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: 8f25e815-ea27-45e0-a07f-cfe8ac152e33
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Hours'
+		dataType: double
+		lineageTag: 3745ba34-4cfb-4564-a1d1-ee8c05973c41
+		summarizeBy: sum
+		sourceColumn: Planned Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Actual Hours'
+		dataType: double
+		lineageTag: f3460dfa-48a8-4da9-b79d-a334ad627ddf
+		summarizeBy: sum
+		sourceColumn: Actual Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer Id'
+		dataType: string
+		lineageTag: 68431fa8-c75e-4fa7-8bf8-134603dcfb5b
+		summarizeBy: none
+		sourceColumn: Customer Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 03268390-6b32-462e-aef6-86d5621fd4e3
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assembly Number'
+		dataType: string
+		lineageTag: badde6c6-5e6f-4654-9e2a-74aee737e506
+		summarizeBy: none
+		sourceColumn: Assembly Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Qty'
+		dataType: double
+		lineageTag: b0ab12f4-b8be-48df-81b4-8cfafdd2ad97
+		summarizeBy: sum
+		sourceColumn: Order Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlanStartDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0f24563f-c383-458b-a859-089e42de6f00
+		summarizeBy: none
+		sourceColumn: PlanStartDate
+
+		variation Variation
+			isDefault
+			relationship: a6ceba2c-3bd2-4f95-b94a-e16e0852555b
+			defaultHierarchy: LocalDateTable_dc9bb033-9a8e-4416-bc8b-224d7e1a4fb4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b05cce0d-6493-4253-b655-2231cafa1c79
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		variation Variation
+			isDefault
+			relationship: b54e582b-6924-4bbe-9cc5-a8b1da932217
+			defaultHierarchy: LocalDateTable_bb273941-fcbc-44f7-94a7-1141b10ac4a3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFQ Number'
+		dataType: string
+		lineageTag: 126f61ac-f545-4f0c-b589-c81b10f6a5f6
+		summarizeBy: none
+		sourceColumn: RFQ Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO State'
+		dataType: string
+		lineageTag: 6c13103e-66c8-4095-8d4a-cbfd5707a8e4
+		summarizeBy: none
+		sourceColumn: WO State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Status'
+		dataType: string
+		lineageTag: 3408e1e1-c07d-42a2-8238-1900add402fa
+		summarizeBy: none
+		sourceColumn: WO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order'
+		dataType: string
+		lineageTag: 1e406817-31f7-4507-b388-65622983e1e5
+		summarizeBy: none
+		sourceColumn: Sales Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order Line'
+		dataType: string
+		lineageTag: 4d980dbb-056d-4657-80ac-caa68dc29595
+		summarizeBy: none
+		sourceColumn: Sales Order Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phantom Desc'
+		dataType: string
+		lineageTag: 19ac5027-bdc4-40e0-92dc-d842faed5c6f
+		summarizeBy: none
+		sourceColumn: Phantom Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WoEstCompGroupedPhantom = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_WoEstCompGroupedPhantom = Source{[Schema="dbo",Item="PBI_WoEstCompGroupedPhantom"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_PBI_WoEstCompGroupedPhantom, each [WO State] = "Active"),
+				    #"Sorted Rows" = Table.Sort(#"Filtered Rows",{{"Work Order", Order.Ascending}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Sorted Rows",{"Line Item Type"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

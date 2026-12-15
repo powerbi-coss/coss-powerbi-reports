@@ -1,0 +1,290 @@
+table BC_Cust_LedgerEntries
+	lineageTag: 9c543af8-8862-4c23-9e81-6f50c628b489
+
+	column Entry_No
+		dataType: int64
+		formatString: 0
+		lineageTag: c50a949e-6ed3-4918-82ff-1e5df626d026
+		summarizeBy: sum
+		sourceColumn: Entry_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transaction_No
+		dataType: int64
+		formatString: 0
+		lineageTag: 726f4dd2-349a-4d7c-ade2-876ece1c9aa3
+		summarizeBy: sum
+		sourceColumn: Transaction_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_No
+		dataType: string
+		lineageTag: e1472201-0997-41a5-b0bc-c615ba1e2e63
+		summarizeBy: none
+		sourceColumn: Customer_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posting_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 12e20407-0e52-4a45-9919-f032673ab9bd
+		summarizeBy: none
+		sourceColumn: Posting_Date
+
+		variation Variation
+			isDefault
+			relationship: e17c66cc-1e75-48ea-94d4-3b38d8fd22b3
+			defaultHierarchy: LocalDateTable_b5a15779-c077-4f87-94d2-5d0ee05e7ecd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Due_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 57b48463-bca0-40fb-b493-b7076327a4b5
+		summarizeBy: none
+		sourceColumn: Due_Date
+
+		variation Variation
+			isDefault
+			relationship: 397c311a-8ec3-4a99-835a-0b71f5a853fe
+			defaultHierarchy: LocalDateTable_0e0127df-c0e5-4a39-b875-250d23611ad5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Pmt_Discount_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 148b6e16-22ba-4323-8fb0-37e93dd8f8bf
+		summarizeBy: none
+		sourceColumn: Pmt_Discount_Date
+
+		variation Variation
+			isDefault
+			relationship: 5f333227-dc3b-435e-8187-dd1361914e90
+			defaultHierarchy: LocalDateTable_8e5ea1bf-47c2-43d9-abf8-05ed00ed2157.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Document_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6af06317-8235-49e2-b0a8-44accf17c141
+		summarizeBy: none
+		sourceColumn: Document_Date
+
+		variation Variation
+			isDefault
+			relationship: 9073fe06-4d5a-4ae3-93c0-1429eed0cbb9
+			defaultHierarchy: LocalDateTable_1d12aca1-ed09-4978-b4c1-faec3b6d35f5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Document_Type
+		dataType: string
+		lineageTag: 774b0b5b-3370-4291-b155-1b108aa60b57
+		summarizeBy: none
+		sourceColumn: Document_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Document_No
+		dataType: string
+		lineageTag: 58008efe-ee9a-4f45-824c-2a696f185d0e
+		summarizeBy: none
+		sourceColumn: Document_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson_Code
+		dataType: string
+		lineageTag: 505f2ea8-f7e8-445f-836a-c03aa27a8e47
+		summarizeBy: none
+		sourceColumn: Salesperson_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_Code
+		dataType: string
+		lineageTag: 9787ee49-19a6-4aed-9582-8720d103da1c
+		summarizeBy: none
+		sourceColumn: Source_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason_Code
+		dataType: string
+		lineageTag: b639db59-fefb-4e6f-ad98-bf4b6ae4d486
+		summarizeBy: none
+		sourceColumn: Reason_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column IC_Partner_Code
+		dataType: string
+		lineageTag: e33fe033-fea9-4daf-8d37-3c89bf7438ea
+		summarizeBy: none
+		sourceColumn: IC_Partner_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Open
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8ed755b2-f23d-4b0a-9198-236f7328c48c
+		summarizeBy: none
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency_Code
+		dataType: string
+		lineageTag: d6f2f6bc-f9fd-45a7-bbeb-edd515167690
+		summarizeBy: none
+		sourceColumn: Currency_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dimension_Set_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a344067e-8818-4d64-8f31-28002d6684b9
+		summarizeBy: count
+		sourceColumn: Dimension_Set_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 69386823-17a2-4031-b480-f72e83b10fd4
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Debit_Amount
+		dataType: double
+		lineageTag: 8ff3ef1f-bf25-4271-92fb-c89db0d45821
+		summarizeBy: sum
+		sourceColumn: Debit_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Credit_Amount
+		dataType: double
+		lineageTag: 26f25dcb-8bf6-48fd-b887-d730dbaf23e7
+		summarizeBy: sum
+		sourceColumn: Credit_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Remaining_Amount
+		dataType: double
+		lineageTag: 958e8e89-e8dd-4d12-bc82-503ba7fe7ef3
+		summarizeBy: sum
+		sourceColumn: Remaining_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Amount_LCY
+		dataType: double
+		lineageTag: 17960b82-0bf2-4498-bc6d-3f2785f3c842
+		summarizeBy: sum
+		sourceColumn: Amount_LCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Debit_Amount_LCY
+		dataType: double
+		lineageTag: d275faf8-be3b-49e7-8f2f-a1212673dd20
+		summarizeBy: sum
+		sourceColumn: Debit_Amount_LCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Credit_Amount_LCY
+		dataType: double
+		lineageTag: accf5788-e09b-4471-bbd7-2fa428aa8ba6
+		summarizeBy: sum
+		sourceColumn: Credit_Amount_LCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Remaining_Amt_LCY
+		dataType: double
+		lineageTag: acd50161-9a43-49e6-8e49-a00ec72d8e48
+		summarizeBy: sum
+		sourceColumn: Remaining_Amt_LCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Original_Amt_LCY
+		dataType: double
+		lineageTag: 25db0390-5dcc-444d-9bf4-6c6494dd597d
+		summarizeBy: sum
+		sourceColumn: Original_Amt_LCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Customer_Name
+		dataType: string
+		lineageTag: 151bd24e-7792-4b0b-b482-317abdd31f8d
+		summarizeBy: none
+		sourceColumn: Customer_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETag
+		dataType: string
+		lineageTag: b79a259b-581d-4ddc-b1ac-dc2f0d1a4150
+		summarizeBy: none
+		sourceColumn: ETag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_Cust_LedgerEntries = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="Cust_LedgerEntries",Signature="table"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(Table, each ([Document_Type] <> "Payment") and ([Source_Code] = "SALES"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

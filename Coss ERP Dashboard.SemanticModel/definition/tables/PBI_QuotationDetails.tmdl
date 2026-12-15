@@ -1,0 +1,502 @@
+table PBI_QuotationDetails
+	lineageTag: 5a5b6c08-8c1e-43eb-93e9-e93e8ca8bcaa
+
+	column Quote
+		dataType: string
+		lineageTag: 9c3d050b-cc28-40c0-a3b3-390944b009f3
+		summarizeBy: none
+		sourceColumn: Quote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Desc'
+		dataType: string
+		lineageTag: c5d05360-3e9b-48a3-bed2-75fd0db5846d
+		summarizeBy: none
+		sourceColumn: Quote Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustIdent
+		dataType: string
+		lineageTag: 8e745536-1aa5-4df9-a8cb-b78e056fc40d
+		summarizeBy: none
+		sourceColumn: CustIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustName
+		dataType: string
+		lineageTag: ea246803-92b2-4b55-8dab-0b0d67e179ee
+		summarizeBy: none
+		sourceColumn: CustName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreateDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 144381b3-c727-4584-82e5-7a702a6d5801
+		summarizeBy: none
+		sourceColumn: CreateDate
+
+		variation Variation
+			isDefault
+			relationship: fd5101e4-aa65-4036-bca6-a4741a593190
+			defaultHierarchy: LocalDateTable_794761fc-59f5-4af5-b956-3c7ca9df5e03.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuotationState
+		dataType: string
+		lineageTag: 44242575-8657-4bba-ad52-6ecf22f9ff1c
+		summarizeBy: none
+		sourceColumn: QuotationState
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFQNum
+		dataType: string
+		lineageTag: 26e96b79-3e24-44ec-b82f-e39ac33065d6
+		summarizeBy: none
+		sourceColumn: RFQNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0dc1cd3a-5cbf-406b-81d2-4611e83629ed
+		summarizeBy: none
+		sourceColumn: TargetDate
+
+		variation Variation
+			isDefault
+			relationship: 18cfd494-3bf9-46ba-9416-711f454c41c1
+			defaultHierarchy: LocalDateTable_b2641d28-dfea-4aba-9842-0e6377cb58c5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Status'
+		dataType: string
+		lineageTag: 58beb631-9512-421e-bb37-372cf986b81d
+		summarizeBy: none
+		sourceColumn: Quote Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column SendBy
+		dataType: string
+		lineageTag: 72489f78-ec8a-4960-98d3-f143a580e266
+		summarizeBy: none
+		sourceColumn: SendBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column SendTo
+		dataType: string
+		lineageTag: 62153628-2f4b-48d6-a567-b8bf081cf165
+		summarizeBy: none
+		sourceColumn: SendTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SentDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 76d8aaa3-1c62-4fa3-931d-74fd0bd8737f
+		summarizeBy: none
+		sourceColumn: SentDate
+
+		variation Variation
+			isDefault
+			relationship: a4af3fba-9988-42fe-a983-65d6fc8a7d71
+			defaultHierarchy: LocalDateTable_29f1f53c-d25e-49cd-ac65-68e77209e1f6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubTotal
+		dataType: double
+		lineageTag: 927662aa-721a-4bc1-b895-68f6a0582239
+		summarizeBy: sum
+		sourceColumn: SubTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscRate
+		dataType: double
+		lineageTag: afe9564c-6a6a-4584-b050-516c8ef06df0
+		summarizeBy: sum
+		sourceColumn: DiscRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscAmt
+		dataType: double
+		lineageTag: 03983cbf-b208-492f-ac17-e291716b8dda
+		summarizeBy: sum
+		sourceColumn: DiscAmt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalAmt
+		dataType: double
+		lineageTag: 6cff0925-baba-41a2-8b0e-8b62b03e9a1d
+		summarizeBy: sum
+		sourceColumn: TotalAmt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShipSlsPrsn
+		dataType: string
+		lineageTag: f44d4f70-01d3-426b-b8c4-a420c2992091
+		summarizeBy: none
+		sourceColumn: ShipSlsPrsn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Address Id'
+		dataType: string
+		lineageTag: 0b2d035e-1a0f-4940-9a85-c0994835a72f
+		summarizeBy: none
+		sourceColumn: Ship Address Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship City'
+		dataType: string
+		lineageTag: 744013c1-6f33-4a99-ba2f-35c943090331
+		summarizeBy: none
+		sourceColumn: Ship City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Address Id'
+		dataType: string
+		lineageTag: 061eea43-8e18-47c5-b126-4cb2808a44f3
+		summarizeBy: none
+		sourceColumn: Quote Address Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote City'
+		dataType: string
+		lineageTag: f22a7777-8f34-4775-9edf-caf216c9a37a
+		summarizeBy: none
+		sourceColumn: Quote City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Type'
+		dataType: string
+		lineageTag: 13f90468-c92e-4779-a505-c8f2e7d7ea70
+		summarizeBy: none
+		sourceColumn: Quote Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcceptDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4a503372-24df-47a6-901c-e3e46a8b09b9
+		summarizeBy: none
+		sourceColumn: AcceptDate
+
+		variation Variation
+			isDefault
+			relationship: 0195bbf9-46ac-41d1-a48a-de6caa4286d3
+			defaultHierarchy: LocalDateTable_cc626b8a-a7cc-400f-85b0-701762e2d6a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 71b68ccc-1a37-4cc1-b48f-a4ed78a8a9bc
+		summarizeBy: sum
+		sourceColumn: LineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineItemType
+		dataType: string
+		lineageTag: 26c8d935-52dc-40c5-9ef9-874b8ef80870
+		summarizeBy: none
+		sourceColumn: LineItemType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estimate
+		dataType: string
+		lineageTag: de0fc47e-db7b-49a8-993c-8ae0d7337813
+		summarizeBy: none
+		sourceColumn: Estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: e61c1b6c-a7a4-4d8a-9ea7-7f19686b0110
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Line State'
+		dataType: string
+		lineageTag: 4299151d-4dc1-4222-a523-fcd009e5925e
+		summarizeBy: none
+		sourceColumn: Quote Line State
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyOrder
+		dataType: double
+		lineageTag: 76f31f6c-1568-423e-88ab-9e982d0f8fd2
+		summarizeBy: sum
+		sourceColumn: QtyOrder
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: f3d13127-2012-4e1a-ba7c-20aaee8bcfb6
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExtendPrice
+		dataType: double
+		lineageTag: 85b71310-edac-4953-9664-9f9259f61ba7
+		summarizeBy: sum
+		sourceColumn: ExtendPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustPoNum
+		dataType: string
+		lineageTag: 777e4f64-2d87-40bd-96d9-97c58eeb33fd
+		summarizeBy: none
+		sourceColumn: CustPoNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustPoLine
+		dataType: string
+		lineageTag: 8537bb5e-a06f-453e-ac00-7ccafe162108
+		summarizeBy: none
+		sourceColumn: CustPoLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdNum
+		dataType: string
+		lineageTag: e8a927f6-fac5-47dd-abdc-81ebe9725266
+		summarizeBy: none
+		sourceColumn: SaleOrdNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdLineNum
+		dataType: string
+		lineageTag: cc6e3f16-f3fe-44d9-9ef2-1746a4005ac7
+		summarizeBy: none
+		sourceColumn: SaleOrdLineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleOrdLineIdent
+		dataType: string
+		lineageTag: 17577b91-f088-449d-88ef-286d1ad5ea8b
+		summarizeBy: none
+		sourceColumn: SaleOrdLineIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 91c6fbb8-38cd-4940-818a-c10d46c165b1
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Line Status'
+		dataType: string
+		lineageTag: 67dc9922-1016-44f9-8468-72611b3a79ed
+		summarizeBy: none
+		sourceColumn: Quote Line Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedWoNum
+		dataType: string
+		lineageTag: 99e945b8-4aa9-43ba-afe1-52dd09a1bd2d
+		summarizeBy: none
+		sourceColumn: CreatedWoNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedWoIdent
+		dataType: string
+		lineageTag: 4291e1e0-1345-4467-8f90-45818e1b3e84
+		summarizeBy: none
+		sourceColumn: CreatedWoIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quoted Item'
+		dataType: string
+		lineageTag: 7ffa9e9f-29df-418d-b1a7-bfb7fff27b25
+		summarizeBy: none
+		sourceColumn: Quoted Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrawName
+		dataType: string
+		lineageTag: 9cfcf5c1-5572-4a51-aa34-86763eb0f4be
+		summarizeBy: none
+		sourceColumn: DrawName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MFG PartNumber'
+		dataType: string
+		lineageTag: dc0ec8eb-1523-4108-8ef7-885067e8f583
+		summarizeBy: none
+		sourceColumn: MFG PartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrawNumber
+		dataType: string
+		lineageTag: 18ba1903-f4e6-43c9-8f57-4ac7fd2b2430
+		summarizeBy: none
+		sourceColumn: DrawNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimate Status'
+		dataType: string
+		lineageTag: 9b28675b-4173-42e0-a6d5-59295620d663
+		summarizeBy: none
+		sourceColumn: Estimate Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Owner'
+		dataType: string
+		lineageTag: cef09e8a-3ba6-4353-8e2e-2edcfac78a4c
+		summarizeBy: none
+		sourceColumn: Quote Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimate Owner'
+		dataType: string
+		lineageTag: 99e02d1f-e021-4abe-a209-7181103b2b5c
+		summarizeBy: none
+		sourceColumn: Estimate Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		lineageTag: 1486b069-3ea8-48ed-9c2d-8bcd557eda6e
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CommissionRate
+		dataType: double
+		lineageTag: b473fc0e-9138-4766-b3c9-3ff7f49e8526
+		summarizeBy: sum
+		sourceColumn: CommissionRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Configuration
+		dataType: string
+		lineageTag: 816c7c14-e444-4009-8e0d-76471c454655
+		summarizeBy: none
+		sourceColumn: Configuration
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Config Owner'
+		dataType: string
+		lineageTag: 2a72b87a-4391-45ac-be64-4b43b4dc0ac4
+		summarizeBy: none
+		sourceColumn: Config Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Config Total Cost'
+		dataType: double
+		lineageTag: 308992f6-d1da-4261-bd81-dd3060c8567e
+		summarizeBy: sum
+		sourceColumn: Config Total Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProjectNum
+		dataType: string
+		lineageTag: e49b8227-2426-400b-aff2-9c6dc6bf1af6
+		summarizeBy: none
+		sourceColumn: ProjectNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Desc'
+		dataType: string
+		lineageTag: 222272c7-67cd-4c43-a32a-2c1c5318f57f
+		summarizeBy: none
+		sourceColumn: Project Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetFlag
+		dataType: string
+		lineageTag: f0109f96-810a-496a-b11e-5eedfb86b710
+		summarizeBy: none
+		sourceColumn: TargetFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_QuotationDetails = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_QuoteDetail = Source{[Schema="dbo",Item="PBI_QuoteDetail"]}[Data]
+				in
+				    dbo_PBI_QuoteDetail
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

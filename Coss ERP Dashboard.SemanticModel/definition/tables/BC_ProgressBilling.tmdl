@@ -1,0 +1,397 @@
+table BC_ProgressBilling
+	lineageTag: 2a768dae-21e0-4a20-9199-c8cf3e429a2d
+
+	column id
+		dataType: string
+		lineageTag: 5a85cfa6-822b-436a-b3ce-c4fd19fad3c2
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesOrderNo
+		dataType: string
+		lineageTag: b658abb8-7633-4023-9337-563df0b60e3f
+		summarizeBy: none
+		sourceColumn: salesOrderNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column lineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b1650c8-ace7-4192-837b-11e3cf9afe81
+		summarizeBy: sum
+		sourceColumn: lineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemNo
+		dataType: string
+		lineageTag: bfd7a534-e4e9-4c9e-940d-a02dcec33dee
+		summarizeBy: none
+		sourceColumn: itemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: d1e86ac2-db8a-452c-add5-301a691047ea
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column description2
+		dataType: string
+		lineageTag: fec65a2c-5675-4056-8305-4a3eccb23416
+		summarizeBy: none
+		sourceColumn: description2
+
+		annotation SummarizationSetBy = Automatic
+
+	column locationCode
+		dataType: string
+		lineageTag: 7709f0d9-09ea-4b62-b093-791463282820
+		summarizeBy: none
+		sourceColumn: locationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitOfMeasureCode
+		dataType: string
+		lineageTag: 66d9f6b3-8ca6-4b20-9187-a0d171ac4606
+		summarizeBy: none
+		sourceColumn: unitOfMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: f791b053-dd80-4bed-89aa-b68d8b850447
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitPrice
+		dataType: double
+		lineageTag: fc98262d-892d-4a3c-9968-ec12e6b72856
+		summarizeBy: sum
+		sourceColumn: unitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantityShipped
+		dataType: double
+		lineageTag: 25a5dae9-928c-4530-9f7d-59d2348c5680
+		summarizeBy: sum
+		sourceColumn: quantityShipped
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantityInvoiced
+		dataType: double
+		lineageTag: 4a24a6eb-4d5e-431c-a887-1018ecd138de
+		summarizeBy: sum
+		sourceColumn: quantityInvoiced
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipmentDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5e51a497-6ca9-4b55-a18a-a04bdbe36c15
+		summarizeBy: none
+		sourceColumn: shipmentDate
+
+		variation Variation
+			isDefault
+			relationship: 78164d60-f9aa-468d-b024-de292dc5e88b
+			defaultHierarchy: LocalDateTable_f01678b0-b26b-4732-bd1f-598f22e4eeb5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contractValue
+		dataType: double
+		lineageTag: 7913ab53-521d-41e0-b3ca-8677528a1599
+		summarizeBy: sum
+		sourceColumn: contractValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column billed
+		dataType: double
+		lineageTag: 12dce7df-1d89-463f-a7a0-651870a09a13
+		summarizeBy: sum
+		sourceColumn: billed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credited
+		dataType: double
+		lineageTag: 384afcf3-9fa1-4dda-9633-dc089955b2ca
+		summarizeBy: sum
+		sourceColumn: credited
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column draft
+		dataType: double
+		lineageTag: ed65e1f0-a827-431d-a71e-d5b7aa1867c7
+		summarizeBy: sum
+		sourceColumn: draft
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deducted
+		dataType: double
+		lineageTag: 9a127df6-40d8-4ae0-b45a-6fd05d52c095
+		summarizeBy: sum
+		sourceColumn: deducted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column netBilled
+		dataType: double
+		lineageTag: 2c2934ba-ce82-4897-b364-021b575299fc
+		summarizeBy: sum
+		sourceColumn: netBilled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column outstandingToDeduct
+		dataType: double
+		lineageTag: 51089083-6984-4ac3-b4dc-7274377c6938
+		summarizeBy: sum
+		sourceColumn: outstandingToDeduct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column remaining
+		dataType: double
+		lineageTag: 027aabd6-c85a-4499-bd17-230b5be53ef4
+		summarizeBy: sum
+		sourceColumn: remaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column percentBilled
+		dataType: double
+		lineageTag: 2fba0c7e-5af5-4f7c-8f7b-27762e4456e9
+		summarizeBy: sum
+		sourceColumn: percentBilled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column contractStatus
+		dataType: string
+		lineageTag: bdece914-503e-4114-aaf2-0c8b09f5c443
+		summarizeBy: none
+		sourceColumn: contractStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column sellToCustomerNo
+		dataType: string
+		lineageTag: 13bea8d0-573c-4fcf-b988-778996fd0809
+		summarizeBy: none
+		sourceColumn: sellToCustomerNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sellToCustomerName
+		dataType: string
+		lineageTag: 37bb7725-0099-44f9-a79a-dcdffae7a49a
+		summarizeBy: none
+		sourceColumn: sellToCustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column billToCustomerNo
+		dataType: string
+		lineageTag: 90d84d07-9af9-4b05-88b8-0191de978ad2
+		summarizeBy: none
+		sourceColumn: billToCustomerNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column externalDocumentNo
+		dataType: string
+		lineageTag: 75174775-8a47-4c2d-ab16-cdf1c716c0eb
+		summarizeBy: none
+		sourceColumn: externalDocumentNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column yourReference
+		dataType: string
+		lineageTag: 7d148699-6da2-452e-970c-252cba586072
+		summarizeBy: none
+		sourceColumn: yourReference
+
+		annotation SummarizationSetBy = Automatic
+
+	column salespersonCode
+		dataType: string
+		lineageTag: 0cb401ad-fa54-4aa8-b1eb-db11a0dc516b
+		summarizeBy: none
+		sourceColumn: salespersonCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f38e59fa-101d-4f78-acb3-2753940e4ce4
+		summarizeBy: none
+		sourceColumn: orderDate
+
+		variation Variation
+			isDefault
+			relationship: e4c69446-b8c0-4108-a235-834d7a9d2e59
+			defaultHierarchy: LocalDateTable_727b2ee5-ba92-44ae-a604-1c4ff702bb74.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orderStatus
+		dataType: string
+		lineageTag: 488fe121-503c-48a2-97aa-70702b72621b
+		summarizeBy: none
+		sourceColumn: orderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencyCode
+		dataType: string
+		lineageTag: cfc465c1-e06b-4926-b81b-8d62ce2b40e3
+		summarizeBy: none
+		sourceColumn: currencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountDimensionValue
+		dataType: string
+		lineageTag: 5690412a-0786-48e9-be74-c76c6529dba4
+		summarizeBy: none
+		sourceColumn: accountDimensionValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column workOrderDimensionValue
+		dataType: string
+		lineageTag: 5e6a1be4-e70e-4a84-9461-f4fbe4802fad
+		summarizeBy: none
+		sourceColumn: workOrderDimensionValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension1Code
+		dataType: string
+		lineageTag: aad097d7-f74a-4a65-b7b5-9f149823d06b
+		summarizeBy: none
+		sourceColumn: shortcutDimension1Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension2Code
+		dataType: string
+		lineageTag: bdce509f-559c-4cb0-8b75-07c31339003e
+		summarizeBy: none
+		sourceColumn: shortcutDimension2Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastModifiedDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c8ffd3e-ae6b-461a-966a-18199e970b44
+		summarizeBy: none
+		sourceColumn: lastModifiedDateTime
+
+		variation Variation
+			isDefault
+			relationship: d9d1532d-e225-4fb5-b158-1420a89f6577
+			defaultHierarchy: LocalDateTable_5bf4316e-b27b-4766-bca6-f982618def07.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETag
+		dataType: string
+		lineageTag: fdc0d094-4589-43e6-9eab-294f60c51b91
+		summarizeBy: none
+		sourceColumn: ETag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: e8d6ed67-d594-41be-b3f9-464797f7d9c8
+		summarizeBy: none
+		sourceColumn: Project
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SO Num-Lines'
+		dataType: string
+		lineageTag: 86d4ddba-9f3a-463e-b56d-ba6b3a50d4ed
+		summarizeBy: none
+		sourceColumn: SO Num-Lines
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_ProgressBilling = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="COSSProgressBillingLines",Signature="table"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(Table, "workOrderDimensionValue", "workOrderNo - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "workOrderNo - Copy", Splitter.SplitTextByEachDelimiter({"-"}, QuoteStyle.Csv, false), {"workOrderNo - Copy.1", "workOrderNo - Copy.2"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"workOrderNo - Copy.1", type text}, {"workOrderNo - Copy.2", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"workOrderNo - Copy.2"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"workOrderNo - Copy.1", "Project"}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Renamed Columns", "salesOrderNo", "salesOrderNo - Copy"),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Duplicated Column1", "lineNo", "lineNo - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Duplicated Column2", {{"lineNo - Copy", type text}}, "en-US"),{"salesOrderNo - Copy", "lineNo - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"SO Num-Lines")
+				in
+				    #"Merged Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

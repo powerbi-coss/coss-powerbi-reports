@@ -1,0 +1,93 @@
+table PBI_WOwithNextOps
+	lineageTag: 7cc08347-6ce8-4a1f-98e3-6c453625f4a1
+
+	column WONum
+		dataType: string
+		lineageTag: 866b1538-8df4-4374-9f3f-d83331df9f95
+		summarizeBy: none
+		sourceColumn: WONum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Op'
+		dataType: string
+		lineageTag: e7e344a9-9960-4fb0-86ef-96936d54c9e2
+		summarizeBy: none
+		sourceColumn: Current Op
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Next Op'
+		dataType: string
+		lineageTag: 865f66b6-5c40-4c8f-8366-a68879de3ee0
+		summarizeBy: none
+		sourceColumn: Next Op
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operation
+		dataType: string
+		lineageTag: 17ea7129-85e6-4b37-9a22-fcf6af1306ba
+		summarizeBy: none
+		sourceColumn: Operation
+		sortByColumn: 'Order Op Num - Copy'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 901ad786-d61d-4171-96a2-5384663cdaa4
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Op Num - Copy'
+		dataType: int64
+		formatString: 0
+		lineageTag: d6d8f509-dc8d-4fdf-b85b-85f2803b4ebd
+		summarizeBy: sum
+		sourceColumn: Order Op Num - Copy
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOwithNextOps = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_EstimateHeader = Source{[Schema="dbo",Item="PBI_WOwithNextOps"]}[Data],
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(dbo_PBI_EstimateHeader, {"WONum", "MaxCompLN", "CompOpNum", "NextOpNum"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Attribute", "Order"}, {"Value", "Operation"}}),
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Renamed Columns", {{"MaxCompLN", type text}}, "en-US"),{{"WONum", Text.Trim, type text}, {"MaxCompLN", Text.Trim, type text}, {"CompOpNum", Text.Trim, type text}, {"NextOpNum", Text.Trim, type text}, {"Order", Text.Trim, type text}, {"Operation", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"WONum", Text.Clean, type text}, {"MaxCompLN", Text.Clean, type text}, {"CompOpNum", Text.Clean, type text}, {"NextOpNum", Text.Clean, type text}, {"Order", Text.Clean, type text}, {"Operation", Text.Clean, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Cleaned Text",{{"MaxCompLN", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"CompOpNum", "Current Operation"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","Opnum","",Replacer.ReplaceText,{"Order"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Order", Int64.Type}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type1", "MaxCompLN", "MaxCompLN - Copy"),
+				    #"Added to Column" = Table.TransformColumns(#"Duplicated Column", {{"MaxCompLN - Copy", each _ + 1, type number}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added to Column",{"WONum", "MaxCompLN", "Current Operation", "MaxCompLN - Copy", "NextOpNum", "Order", "Operation"}),
+				    #"Added Custom" = Table.AddColumn(#"Reordered Columns", "Order Op Num", each [MaxCompLN]+[Order]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Order"}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Removed Columns",{"WONum", "MaxCompLN", "Current Operation", "MaxCompLN - Copy", "NextOpNum", "Order Op Num", "Operation"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Reordered Columns1",{{"MaxCompLN - Copy", "NextOpNo"}, {"NextOpNum", "NextOp"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns2", "Index", 0, 1, Int64.Type),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Added Index", "Order Op Num", "Order Op Num - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Duplicated Column1", {{"MaxCompLN", type text}}, "en-US"),{"MaxCompLN", "Current Operation"},Combiner.CombineTextByDelimiter(" - ", QuoteStyle.None),"Current Op"),
+				    #"Merged Columns1" = Table.CombineColumns(Table.TransformColumnTypes(#"Merged Columns", {{"NextOpNo", type text}}, "en-US"),{"NextOpNo", "NextOp"},Combiner.CombineTextByDelimiter(" - ", QuoteStyle.None),"Next Op"),
+				    #"Merged Columns2" = Table.CombineColumns(Table.TransformColumnTypes(#"Merged Columns1", {{"Order Op Num", type text}}, "en-US"),{"Order Op Num", "Operation"},Combiner.CombineTextByDelimiter(" - ", QuoteStyle.None),"Operation.1"),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Merged Columns2",{{"Operation.1", "Operation"}})
+				in
+				    #"Renamed Columns3"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

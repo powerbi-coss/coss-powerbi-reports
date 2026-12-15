@@ -1,0 +1,364 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "bacf8a2f045420a96357",
+  "position": {
+    "x": 49.708737864077676,
+    "y": 79.001386962552019,
+    "z": 10000,
+    "height": 603.60610263522892,
+    "width": 1216.9764216366159,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Full Name"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Full Name",
+              "nativeQueryRef": "Full Name1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Employee Class"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Employee Class",
+              "nativeQueryRef": "Employee Class"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Employee Location"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Employee Location",
+              "nativeQueryRef": "Employee Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Department",
+              "nativeQueryRef": "Department1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Division"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Division",
+              "nativeQueryRef": "Division"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "BusinessDay"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.BusinessDay",
+              "nativeQueryRef": "BusinessDay"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Clock In"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Clock In",
+              "nativeQueryRef": "Clock In"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "WO"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.WO",
+              "nativeQueryRef": "WO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "WO Login"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.WO Login",
+              "nativeQueryRef": "WO Login"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "InvItemPartNumber"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.InvItemPartNumber",
+              "nativeQueryRef": "InvItemPartNumber"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "Operation"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.Operation",
+              "nativeQueryRef": "Operation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "WorkCenter"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.WorkCenter",
+              "nativeQueryRef": "WorkCenter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CurrentlyWorking"
+                    }
+                  },
+                  "Property": "WO Operation Time"
+                }
+              },
+              "queryRef": "PBI_CurrentlyWorking.WO Operation Time",
+              "nativeQueryRef": "WO Operation Time"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.76421636615811D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CurrentlyWorking.Clock In"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Currently Working'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

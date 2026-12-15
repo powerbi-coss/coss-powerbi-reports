@@ -1,0 +1,71 @@
+/// Put the BC Enviroment Name
+expression BC_Enviroment = "DEMO" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4c2c756e-9218-4eec-95fb-bafee9515302
+	queryGroup: General
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Server = "SRV-COSS01" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cb415d2d-2317-4c8d-ad30-7dadbb39deae
+	queryGroup: General
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Database = "COSSMANU" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bac12875-e815-4de2-8946-701f8b667869
+	queryGroup: General
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// Add company name will be showing on title
+expression CompanyName = "COSS Manufacturing" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: cc155642-75a2-4e38-af7f-48258507990f
+	queryGroup: General
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+/// Put the BC Company Name
+expression BC_Company = "COSSMANU" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f9aa91d7-b70e-4f00-b18f-4084e38c3220
+	queryGroup: General
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Dashboard_Version = "V.3.1.0" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 08d9e4bf-33e6-4847-bbac-6ceb52412672
+	queryGroup: General
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression BC_SalesPrice =
+		let
+		    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+		    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+		    Company = Envirnoment{[Name=BC_Company]}[Data],
+		    WebServices = Company{[Name="WebServices"]}[Data],
+		    cossSalesPrice_table = WebServices{[Name="cossSalesPrice",Signature="table"]}[Data],
+		    #"Filtered Rows" = Table.SelectRows(cossSalesPrice_table, each ([salesType] = "Customer")),
+		    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"systemCreatedAt", "systemCreatedBy", "systemId", "systemModifiedAt", "systemModifiedBy", "vatBusPostingGrPrice", "itemNo_Link", "unitOfMeasureCode_Link", "ETag", "unitOfMeasureCode", "minimumQuantity", "allowInvoiceDisc", "allowLineDisc", "coupledToDataverse", "endingDate", "priceIncludesVAT", "salesType", "startingDate", "currencyCode", "variantCode"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"salesCode", "Customer No"}}),
+		    #"Merged Columns" = Table.CombineColumns(#"Renamed Columns",{"itemNo", "Customer No"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Sale Price Code")
+		in
+		    #"Merged Columns"
+	lineageTag: e49a1533-9855-4f1e-bb08-790a450da870
+	queryGroup: 'Business Central'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

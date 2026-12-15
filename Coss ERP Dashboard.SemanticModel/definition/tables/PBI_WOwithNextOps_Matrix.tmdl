@@ -1,0 +1,108 @@
+table PBI_WOwithNextOps_Matrix
+	lineageTag: 5dfdcfc4-c777-4acd-bd90-4f8c95f4c49f
+
+	measure 'Shape Fill Color' = ```
+			
+			VAR OneWO =
+			    HASONEVALUE ( PBI_WOwithNextOps_Matrix[WONum])
+			RETURN
+			IF ( OneWO, "#FFFFFF00", "#FFFFFF" )
+			
+			```
+		lineageTag: 2ade8b34-0614-41dd-aad4-dc9f1ed56345
+
+	measure 'WO Select Hint Text' = ```
+			
+			IF (
+			    HASONEVALUE ( PBI_WOwithNextOps_Matrix[WONum] ),
+			    BLANK(),
+			    "Select ONE Work Order to view the steps progress"
+			)
+			
+			```
+		lineageTag: 49dc642f-75ad-4380-8eb3-decd16ce7fee
+
+	column WONum
+		dataType: string
+		lineageTag: 77b3c311-d0fd-4a90-a1f6-e055e78401b6
+		summarizeBy: none
+		sourceColumn: WONum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxCompLN
+		dataType: int64
+		formatString: 0
+		lineageTag: 83918028-2f58-490f-a32a-256ae8a300b0
+		summarizeBy: sum
+		sourceColumn: MaxCompLN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Operation'
+		dataType: string
+		lineageTag: 87e18a24-3c60-4373-b027-b37cacb3eab7
+		summarizeBy: none
+		sourceColumn: Current Operation
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextOpNum
+		dataType: string
+		lineageTag: 2d4980f7-4d9b-4136-837d-8b3542e47dfd
+		summarizeBy: none
+		sourceColumn: NextOpNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: string
+		lineageTag: 90b2ede0-6a61-4a02-9784-c49a83969a5f
+		summarizeBy: none
+		sourceColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operation
+		dataType: string
+		lineageTag: 438fc964-96c9-4200-8a0f-7d34abd66f75
+		summarizeBy: none
+		sourceColumn: Operation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_WOwithNextOps_Matrix = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_EstimateHeader = Source{[Schema="dbo",Item="PBI_WOwithNextOps"]}[Data],
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(dbo_PBI_EstimateHeader, {"WONum", "MaxCompLN", "CompOpNum", "NextOpNum"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Attribute", "Order"}, {"Value", "Operation"}}),
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Renamed Columns", {{"MaxCompLN", type text}}, "en-US"),{{"WONum", Text.Trim, type text}, {"MaxCompLN", Text.Trim, type text}, {"CompOpNum", Text.Trim, type text}, {"NextOpNum", Text.Trim, type text}, {"Order", Text.Trim, type text}, {"Operation", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"WONum", Text.Clean, type text}, {"MaxCompLN", Text.Clean, type text}, {"CompOpNum", Text.Clean, type text}, {"NextOpNum", Text.Clean, type text}, {"Order", Text.Clean, type text}, {"Operation", Text.Clean, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Cleaned Text",{{"MaxCompLN", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"CompOpNum", "Current Operation"}}),
+				    #"Replaced Value" = Table.TransformColumns(
+				    #"Renamed Columns1",
+				    {{"Order",
+				        each
+				            let
+				                prefix = "Opnum",
+				                n = try Number.FromText(Text.AfterDelimiter(_, prefix)) otherwise null
+				            in
+				                if n = null then _
+				                else prefix & Text.PadStart(Text.From(n), 2, "0"),
+				        type text
+				    }}
+				)
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

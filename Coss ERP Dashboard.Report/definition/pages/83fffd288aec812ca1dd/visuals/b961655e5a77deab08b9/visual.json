@@ -1,0 +1,923 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b961655e5a77deab08b9",
+  "position": {
+    "x": 49.820359281437128,
+    "y": 197.36526946107784,
+    "z": 19000,
+    "height": 486.70658682634735,
+    "width": 1217.7245508982037,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollHeaders"
+                    }
+                  },
+                  "Property": "EmployeeNum"
+                }
+              },
+              "queryRef": "PBI_CossPayRollHeaders.EmployeeNum",
+              "nativeQueryRef": "Employee",
+              "active": true,
+              "displayName": "Employee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollHeaders"
+                    }
+                  },
+                  "Property": "Full Name"
+                }
+              },
+              "queryRef": "PBI_CossPayRollHeaders.Full Name",
+              "nativeQueryRef": "Full Name1",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Employee Group"
+                }
+              },
+              "queryRef": "PBI_CossPayRollLines.Employee Group",
+              "nativeQueryRef": "Employee Group",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Employee Class"
+                }
+              },
+              "queryRef": "PBI_CossPayRollLines.Employee Class",
+              "nativeQueryRef": "Employee Class",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Division"
+                }
+              },
+              "queryRef": "PBI_CossPayRollLines.Division",
+              "nativeQueryRef": "Division1",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Location"
+                }
+              },
+              "queryRef": "PBI_CossPayRollLines.Location",
+              "nativeQueryRef": "Location",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollHeaders"
+                    }
+                  },
+                  "Property": "BusinessDay"
+                }
+              },
+              "queryRef": "PBI_CossPayRollHeaders.BusinessDay",
+              "nativeQueryRef": "BusinessDay",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WOTranHist"
+                    }
+                  },
+                  "Property": "WorkOrder"
+                }
+              },
+              "queryRef": "PBI_WOTranHist.WorkOrder",
+              "nativeQueryRef": "WorkOrder",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "Description"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Min(PBI_CossPayRollLines.Description)",
+              "nativeQueryRef": "Description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_WOTranHist"
+                        }
+                      },
+                      "Property": "Employee Hours"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_WOTranHist.Employee Hours)",
+              "nativeQueryRef": "WO Emp Hrs",
+              "displayName": "WO Emp Hrs"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "TransInTime"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PBI_CossPayRollLines (2).TransInTime)",
+              "nativeQueryRef": "In",
+              "displayName": "In"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "CalcInTime"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PBI_CossPayRollLines (2).CalcInTime)",
+              "nativeQueryRef": "PayIn",
+              "displayName": "PayIn"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "TransOutTime"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Min(PBI_CossPayRollLines (2).TransOutTime)",
+              "nativeQueryRef": "Out",
+              "displayName": "Out"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "CalcOutTime"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Min(PBI_CossPayRollLines (2).CalcOutTime)",
+              "nativeQueryRef": "PayOut",
+              "displayName": "PayOut"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "Reg Pay Hours"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_CossPayRollLines (2).Reg Pay Hours)",
+              "nativeQueryRef": "Reg Pay Hrs",
+              "displayName": "Reg Pay Hrs"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_CossPayRollLines"
+                        }
+                      },
+                      "Property": "Overtime Pay Hours"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PBI_CossPayRollLines (2).Overtime Pay Hours)",
+              "nativeQueryRef": "Overtime Pay Hrs",
+              "displayName": "Overtime Pay Hrs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "The Measures"
+                    }
+                  },
+                  "Property": "Daily PR Rate"
+                }
+              },
+              "queryRef": "The Measures.Daily PR Rate",
+              "nativeQueryRef": "Emp Eff. %",
+              "displayName": "Emp Eff. %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PBI_CossPayRollHeaders"
+                  }
+                },
+                "Property": "Full Name"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "PBI_CossPayRollHeaders.EmployeeNum"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollHeaders"
+                    }
+                  },
+                  "Property": "EmployeeNum"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_CossPayRollHeaders.Full Name"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollHeaders"
+                    }
+                  },
+                  "Property": "Full Name"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_CossPayRollLines.Employee Group"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Employee Group"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_CossPayRollLines.Employee Class"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Employee Class"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_CossPayRollLines.Division"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Division"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_CossPayRollLines.Location"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollLines"
+                    }
+                  },
+                  "Property": "Location"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_CossPayRollHeaders.BusinessDay"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_CossPayRollHeaders"
+                    }
+                  },
+                  "Property": "BusinessDay"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_WOTranHist.WorkOrder"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WOTranHist"
+                    }
+                  },
+                  "Property": "WorkOrder"
+                }
+              }
+            ],
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabular'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "perRowLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "rowSubtotalsPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollHeaders.EmployeeNum"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollHeaders.Full Name"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_WOTranHist.WorkOrder"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollHeaders.BusinessDay"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollLines.Employee Class"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollLines.Employee Group"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollLines.Division"
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollLines.Location"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Min(PBI_CossPayRollLines (2).TransInTime)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Min(PBI_CossPayRollLines (2).CalcInTime)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Min(PBI_CossPayRollLines (2).TransOutTime)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Min(PBI_CossPayRollLines (2).CalcOutTime)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "54.052897943736305D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PBI_CossPayRollLines (2).Reg Pay Hours)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70.83068608866583D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PBI_CossPayRollLines (2).Overtime Pay Hours)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.47439312372153D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PBI_WOTranHist.Employee Hours)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "181.13961393802134D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollHeaders.Full Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65.48797408734455D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollHeaders.EmployeeNum"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "105.79310271512519D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_CossPayRollLines.Employee Group"
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Employee Time Attendance'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter8b5d67de00a4c745e8c0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_CurrentlyWorking"
+              }
+            },
+            "Property": "BusinessDay"
+          }
+        },
+        "type": "RelativeDate",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

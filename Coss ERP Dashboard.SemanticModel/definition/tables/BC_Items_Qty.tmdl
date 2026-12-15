@@ -1,0 +1,1609 @@
+table BC_Items_Qty
+	lineageTag: 904b6428-0071-42ca-a398-fb080a6f114a
+
+	column No
+		dataType: string
+		lineageTag: f4a80193-4420-4c52-a36b-8177ed89659f
+		summarizeBy: none
+		sourceColumn: No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Part_#
+		dataType: string
+		lineageTag: 17691964-9b5a-4289-8026-903af4e4fef9
+		summarizeBy: none
+		sourceColumn: Part_#
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inventory
+		dataType: double
+		lineageTag: 99126559-9cde-4737-9d87-2cbacf60f3a2
+		summarizeBy: sum
+		sourceColumn: Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Purch_Order
+		dataType: double
+		lineageTag: 17b6d098-5543-4139-aaf6-a7dd5e3e19be
+		summarizeBy: sum
+		sourceColumn: Qty_on_Purch_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Sales_Order
+		dataType: double
+		lineageTag: 6523fb89-7b1f-42b1-8daf-1e3522e11400
+		summarizeBy: sum
+		sourceColumn: Qty_on_Sales_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Reorder_Point
+		dataType: double
+		lineageTag: fde0cb04-ec80-478a-9095-68ced7d195c1
+		summarizeBy: sum
+		sourceColumn: Reorder_Point
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Item_Category_Code
+		dataType: string
+		lineageTag: 7146eeef-0700-4767-93f9-49722c920de4
+		summarizeBy: none
+		sourceColumn: Item_Category_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 3c04bb96-98c7-4ae8-b30f-543f3d110120
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description_2
+		dataType: string
+		lineageTag: e5ed2bf5-02ec-4659-a268-c5bd10ca95da
+		summarizeBy: none
+		sourceColumn: Description_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Blocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a5aca503-d583-46ae-b3fd-b8454b0226e8
+		summarizeBy: none
+		sourceColumn: Blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: dbe93191-b1c9-4c77-963b-2de8494f28ed
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base_Unit_of_Measure
+		dataType: string
+		lineageTag: de44b699-f336-41c2-8d8f-ad4a97ba9e2c
+		summarizeBy: none
+		sourceColumn: Base_Unit_of_Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_Date_Modified
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e59f8c93-2754-4a71-910e-107e15cca054
+		summarizeBy: none
+		sourceColumn: Last_Date_Modified
+
+		variation Variation
+			isDefault
+			relationship: 6770d153-3eb7-48dd-be87-0e0b8887740f
+			defaultHierarchy: LocalDateTable_a1e01d17-bb07-4588-97a8-6e41a7ef5391.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GTIN
+		dataType: string
+		lineageTag: 221c3880-0050-400c-a6f2-69ac0235848f
+		summarizeBy: none
+		sourceColumn: GTIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer_Code
+		dataType: string
+		lineageTag: 4bbf7dc6-a578-4b40-ab7d-de87dac3bd34
+		summarizeBy: none
+		sourceColumn: Manufacturer_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service_Item_Group
+		dataType: string
+		lineageTag: a22c1943-9a2e-41a9-bf74-9998e54afc47
+		summarizeBy: none
+		sourceColumn: Service_Item_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Automatic_Ext_Texts
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 28a16222-0968-4ed7-80e9-14c57d4c7b32
+		summarizeBy: none
+		sourceColumn: Automatic_Ext_Texts
+
+		annotation SummarizationSetBy = Automatic
+
+	column Common_Item_No
+		dataType: string
+		lineageTag: 305c6050-3997-45f2-8786-950307537baa
+		summarizeBy: none
+		sourceColumn: Common_Item_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purchasing_Code
+		dataType: string
+		lineageTag: b26aa1e2-e16b-40aa-a996-49d1b819c591
+		summarizeBy: none
+		sourceColumn: Purchasing_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariantMandatoryDefaultYes
+		dataType: string
+		lineageTag: 11f2469c-7b66-4bc6-8288-fc9606460efd
+		summarizeBy: none
+		sourceColumn: VariantMandatoryDefaultYes
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariantMandatoryDefaultNo
+		dataType: string
+		lineageTag: b1a52843-c6fc-4272-8597-4949cf39b271
+		summarizeBy: none
+		sourceColumn: VariantMandatoryDefaultNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shelf_No
+		dataType: string
+		lineageTag: f15cbfdf-1713-46cd-90ab-7fe4a18bcef2
+		summarizeBy: none
+		sourceColumn: Shelf_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created_From_Nonstock_Item
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6e1877d8-5e27-48b2-9f9e-414d29726be5
+		summarizeBy: none
+		sourceColumn: Created_From_Nonstock_Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Search_Description
+		dataType: string
+		lineageTag: a87cfa72-c206-47fa-9581-7be67d99d772
+		summarizeBy: none
+		sourceColumn: Search_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryNonFoundation
+		dataType: double
+		lineageTag: 528aac62-9159-46dc-9484-ec28e78a873f
+		summarizeBy: sum
+		sourceColumn: InventoryNonFoundation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Prod_Order
+		dataType: double
+		lineageTag: 24a2b8b6-00e3-486f-ae4a-9515b2c4cced
+		summarizeBy: sum
+		sourceColumn: Qty_on_Prod_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Component_Lines
+		dataType: double
+		lineageTag: a1028b6f-9ea5-456c-9efd-7efc83cd7d7e
+		summarizeBy: sum
+		sourceColumn: Qty_on_Component_Lines
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Service_Order
+		dataType: double
+		lineageTag: 8fafc7ed-93ed-482a-9d4c-21d30aa2bb64
+		summarizeBy: sum
+		sourceColumn: Qty_on_Service_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Job_Order
+		dataType: double
+		lineageTag: c2feb194-f7b2-4058-8922-deba0165f0a0
+		summarizeBy: sum
+		sourceColumn: Qty_on_Job_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Assembly_Order
+		dataType: double
+		lineageTag: 9b1ce325-0513-493d-92fb-b2355b359f30
+		summarizeBy: sum
+		sourceColumn: Qty_on_Assembly_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Asm_Component
+		dataType: double
+		lineageTag: 0ab10ef8-dfef-4a13-a04c-58e8b27a17f8
+		summarizeBy: sum
+		sourceColumn: Qty_on_Asm_Component
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockoutWarningDefaultYes
+		dataType: string
+		lineageTag: 08d4de9e-c74f-4198-a2e0-3ec2e4c41dc5
+		summarizeBy: none
+		sourceColumn: StockoutWarningDefaultYes
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutWarningDefaultNo
+		dataType: string
+		lineageTag: d940005b-d881-448e-b4d1-fe2c502a608d
+		summarizeBy: none
+		sourceColumn: StockoutWarningDefaultNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreventNegInventoryDefaultYes
+		dataType: string
+		lineageTag: 36be2091-1bf8-4f3a-a3a1-26eb4c5359ca
+		summarizeBy: none
+		sourceColumn: PreventNegInventoryDefaultYes
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreventNegInventoryDefaultNo
+		dataType: string
+		lineageTag: 185b5cd3-4117-4376-a9bc-80112d76625b
+		summarizeBy: none
+		sourceColumn: PreventNegInventoryDefaultNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Net_Weight
+		dataType: double
+		lineageTag: 5e905104-7bb6-46bd-914e-92547b1dc755
+		summarizeBy: sum
+		sourceColumn: Net_Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gross_Weight
+		dataType: double
+		lineageTag: 6ad8d772-3c57-48d3-9066-d779779621df
+		summarizeBy: sum
+		sourceColumn: Gross_Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_Volume
+		dataType: double
+		lineageTag: 06b2a631-7347-4197-bf3c-15ddfa278b75
+		summarizeBy: sum
+		sourceColumn: Unit_Volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SAT_Item_Classification
+		dataType: string
+		lineageTag: 9fc569a9-c07f-4f9b-9ef5-117445f73d8d
+		summarizeBy: none
+		sourceColumn: SAT_Item_Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAT_Hazardous_Material
+		dataType: string
+		lineageTag: 24200406-2c95-4d4e-8741-d28a2fe614fb
+		summarizeBy: none
+		sourceColumn: SAT_Hazardous_Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAT_Packaging_Type
+		dataType: string
+		lineageTag: 7004e699-cb48-4376-88d8-a5a90dcda1ac
+		summarizeBy: none
+		sourceColumn: SAT_Packaging_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAT_Material_Type
+		dataType: string
+		lineageTag: 9672ac8c-6bf8-405d-9a0e-3ed41cc68f50
+		summarizeBy: none
+		sourceColumn: SAT_Material_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Over_Receipt_Code
+		dataType: string
+		lineageTag: 01aeed61-3c4d-4b4b-a975-34fa50352464
+		summarizeBy: none
+		sourceColumn: Over_Receipt_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trans_Ord_Receipt_Qty
+		dataType: double
+		lineageTag: 0e41f5e8-f0ee-47b3-8f84-c3e5a5962b4d
+		summarizeBy: sum
+		sourceColumn: Trans_Ord_Receipt_Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Trans_Ord_Shipment_Qty
+		dataType: double
+		lineageTag: 5f47fbfa-0b74-4e20-bfad-4d8e36659bb1
+		summarizeBy: sum
+		sourceColumn: Trans_Ord_Shipment_Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Costing_Method
+		dataType: string
+		lineageTag: b2a3d56f-7d3b-4913-81ac-72746d4e2a2f
+		summarizeBy: none
+		sourceColumn: Costing_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standard_Cost
+		dataType: double
+		lineageTag: 53b4de51-b419-4572-9855-b3eae35dc032
+		summarizeBy: sum
+		sourceColumn: Standard_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_Cost
+		dataType: double
+		lineageTag: 583899b4-6b4f-45d2-ab37-eb3d9abef996
+		summarizeBy: sum
+		sourceColumn: Unit_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Indirect_Cost_Percent
+		dataType: double
+		lineageTag: 0a5c553b-0a2e-4a01-acc7-2535f6c8599e
+		summarizeBy: sum
+		sourceColumn: Indirect_Cost_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Last_Direct_Cost
+		dataType: double
+		lineageTag: b12bee63-2464-4060-81be-16c9a002a69f
+		summarizeBy: sum
+		sourceColumn: Last_Direct_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Net_Invoiced_Qty
+		dataType: double
+		lineageTag: 3c3c6371-8bd8-442b-b425-5044de05e0b3
+		summarizeBy: sum
+		sourceColumn: Net_Invoiced_Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost_is_Adjusted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77235f95-1b6b-4379-840d-d28d491ad9db
+		summarizeBy: none
+		sourceColumn: Cost_is_Adjusted
+
+		annotation SummarizationSetBy = Automatic
+
+	column Excluded_from_Cost_Adjustment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3517d134-1bf2-478c-863b-66115a9711be
+		summarizeBy: none
+		sourceColumn: Excluded_from_Cost_Adjustment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost_is_Posted_to_G_L
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9f5ad3c1-8737-45ae-b7d3-bc2946180a48
+		summarizeBy: none
+		sourceColumn: Cost_is_Posted_to_G_L
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inventory_Value_Zero
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a8970cf8-3d66-484a-8c60-f3b6881f929f
+		summarizeBy: none
+		sourceColumn: Inventory_Value_Zero
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialPurchPriceListTxt
+		dataType: string
+		lineageTag: 7102d23e-77a2-4f25-9252-bb01c0b72afd
+		summarizeBy: none
+		sourceColumn: SpecialPurchPriceListTxt
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialPurchPricesAndDiscountsTxt
+		dataType: string
+		lineageTag: 81acb10c-85d3-4eba-995f-43939746b369
+		summarizeBy: none
+		sourceColumn: SpecialPurchPricesAndDiscountsTxt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gen_Prod_Posting_Group
+		dataType: string
+		lineageTag: b13bdd22-e4ed-499f-becc-902ab0950320
+		summarizeBy: none
+		sourceColumn: Gen_Prod_Posting_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAT_Prod_Posting_Group
+		dataType: string
+		lineageTag: 36bfdb87-aef1-4058-b527-b0455a788a18
+		summarizeBy: none
+		sourceColumn: VAT_Prod_Posting_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tax_Group_Code
+		dataType: string
+		lineageTag: dbee4223-3665-4c17-8970-ebe39cc1739b
+		summarizeBy: none
+		sourceColumn: Tax_Group_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inventory_Posting_Group
+		dataType: string
+		lineageTag: f8b51bb8-96d6-4ae1-bdcb-6201a9fbf011
+		summarizeBy: none
+		sourceColumn: Inventory_Posting_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Default_Deferral_Template_Code
+		dataType: string
+		lineageTag: e77c3a5b-5fce-4e1b-b2de-3dadbf7f5ca9
+		summarizeBy: none
+		sourceColumn: Default_Deferral_Template_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tariff_No
+		dataType: string
+		lineageTag: 869b2417-8cc5-4546-8536-5e27c4cf5652
+		summarizeBy: none
+		sourceColumn: Tariff_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_Region_of_Origin_Code
+		dataType: string
+		lineageTag: 56952820-ccf1-4e48-8668-77dfda326251
+		summarizeBy: none
+		sourceColumn: Country_Region_of_Origin_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Price
+		dataType: double
+		lineageTag: aea68472-1bf3-4214-9c47-d7b7f429b9f5
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CalcUnitPriceExclVAT
+		dataType: double
+		lineageTag: 06db383e-a98e-44a5-9671-b2ed56188348
+		summarizeBy: sum
+		sourceColumn: CalcUnitPriceExclVAT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Price_Includes_VAT
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 419b9733-a6a8-42d2-8d34-399ade20914c
+		summarizeBy: none
+		sourceColumn: Price_Includes_VAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price_Profit_Calculation
+		dataType: string
+		lineageTag: 9b0246dd-7c7f-49fb-bc5b-479299236b1a
+		summarizeBy: none
+		sourceColumn: Price_Profit_Calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit_Percent
+		dataType: double
+		lineageTag: dca43c06-7d55-46c9-b152-41bcaeafc542
+		summarizeBy: sum
+		sourceColumn: Profit_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SpecialSalesPriceListTxt
+		dataType: string
+		lineageTag: 75dd9136-ad88-4b5d-a422-813338253c30
+		summarizeBy: none
+		sourceColumn: SpecialSalesPriceListTxt
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialPricesAndDiscountsTxt
+		dataType: string
+		lineageTag: 23548c8f-9dbf-44b3-9925-ef57b62b6aae
+		summarizeBy: none
+		sourceColumn: SpecialPricesAndDiscountsTxt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Allow_Invoice_Disc
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b4467cb2-5c5f-4241-9cce-c493a8fdeaa7
+		summarizeBy: none
+		sourceColumn: Allow_Invoice_Disc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item_Disc_Group
+		dataType: string
+		lineageTag: da91663d-c4ba-48d6-89bf-b7f478d3e896
+		summarizeBy: none
+		sourceColumn: Item_Disc_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_Unit_of_Measure
+		dataType: string
+		lineageTag: c111a281-8bbf-4117-953e-8274f1f7d9c1
+		summarizeBy: none
+		sourceColumn: Sales_Unit_of_Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_Blocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e6616fe9-5a48-4cfd-9471-36627a732ad8
+		summarizeBy: none
+		sourceColumn: Sales_Blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service_Blocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 65f12b15-98a4-4375-b2af-9a64d6fcc6b4
+		summarizeBy: none
+		sourceColumn: Service_Blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application_Wksh_User_ID
+		dataType: string
+		lineageTag: 6d18b3ea-1d0b-43c5-a39f-1082ba61e742
+		summarizeBy: none
+		sourceColumn: Application_Wksh_User_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAT_Bus_Posting_Gr_Price
+		dataType: string
+		lineageTag: 0bd37fd2-60a3-404e-81cb-e926935457aa
+		summarizeBy: none
+		sourceColumn: VAT_Bus_Posting_Gr_Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenishment_System
+		dataType: string
+		lineageTag: 825d1cd2-20ac-4b50-93c0-374cef716247
+		summarizeBy: none
+		sourceColumn: Replenishment_System
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lead_Time_Calculation
+		dataType: string
+		lineageTag: cf1efc3e-6732-4bc8-bc9f-7d51008471d5
+		summarizeBy: none
+		sourceColumn: Lead_Time_Calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor_No
+		dataType: string
+		lineageTag: ee3e912e-b706-4250-b997-ca090857cd60
+		summarizeBy: none
+		sourceColumn: Vendor_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor_Item_No
+		dataType: string
+		lineageTag: b8ee1174-5853-437a-b53b-7c3c5121fe41
+		summarizeBy: none
+		sourceColumn: Vendor_Item_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purch_Unit_of_Measure
+		dataType: string
+		lineageTag: ae336bf3-c780-44d1-8548-f7731e04b110
+		summarizeBy: none
+		sourceColumn: Purch_Unit_of_Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purchasing_Blocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7871f578-52ba-4a97-ac01-2b2bafc51669
+		summarizeBy: none
+		sourceColumn: Purchasing_Blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturing_Policy
+		dataType: string
+		lineageTag: caf852c0-7c62-4eef-8fe6-38e39f5aa716
+		summarizeBy: none
+		sourceColumn: Manufacturing_Policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Routing_No
+		dataType: string
+		lineageTag: 3ccac7f8-78e8-4f23-b3d0-6b2d364dd19a
+		summarizeBy: none
+		sourceColumn: Routing_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Production_BOM_No
+		dataType: string
+		lineageTag: c5e04580-334d-40e5-bbec-55dc579cbcce
+		summarizeBy: none
+		sourceColumn: Production_BOM_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rounding_Precision
+		dataType: double
+		lineageTag: 890a1e7b-6b2c-4096-b38b-3dd264ccdbec
+		summarizeBy: sum
+		sourceColumn: Rounding_Precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Flushing_Method
+		dataType: string
+		lineageTag: 4420be16-89e2-4a4f-9881-c42bc7153e91
+		summarizeBy: none
+		sourceColumn: Flushing_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Overhead_Rate
+		dataType: double
+		lineageTag: 1ef91717-8ef5-4bbc-9cca-519b7ece9756
+		summarizeBy: sum
+		sourceColumn: Overhead_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Scrap_Percent
+		dataType: double
+		lineageTag: f42bca23-a037-4ab7-b90a-b93e429402e8
+		summarizeBy: sum
+		sourceColumn: Scrap_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lot_Size
+		dataType: double
+		lineageTag: f111a74c-7cf9-4a62-94de-a5ff2e8347dd
+		summarizeBy: sum
+		sourceColumn: Lot_Size
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Assembly_Policy
+		dataType: string
+		lineageTag: ee0419d7-57ac-4cfc-9abf-9d45ad80b995
+		summarizeBy: none
+		sourceColumn: Assembly_Policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssemblyBOM
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9af67222-a3a1-413c-a0bc-e02ece87595c
+		summarizeBy: none
+		sourceColumn: AssemblyBOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reordering_Policy
+		dataType: string
+		lineageTag: 87d542ca-6aaf-4de7-b3ac-32276dbbf618
+		summarizeBy: none
+		sourceColumn: Reordering_Policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reserve
+		dataType: string
+		lineageTag: 13ff7d67-bcfb-4378-9d80-9baa23a1749d
+		summarizeBy: none
+		sourceColumn: Reserve
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Tracking_Policy
+		dataType: string
+		lineageTag: 6fcc55b8-bd8b-446e-ba0a-96ac5cedf142
+		summarizeBy: none
+		sourceColumn: Order_Tracking_Policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stockkeeping_Unit_Exists
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bce3755a-735a-4965-ac73-f6bc5dc6e731
+		summarizeBy: none
+		sourceColumn: Stockkeeping_Unit_Exists
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dampener_Period
+		dataType: string
+		lineageTag: 5c2a8a65-d519-494b-b37f-87181edd8a4c
+		summarizeBy: none
+		sourceColumn: Dampener_Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dampener_Quantity
+		dataType: double
+		lineageTag: b4e752c1-335b-496c-8612-cfe9cbb7b586
+		summarizeBy: sum
+		sourceColumn: Dampener_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Critical
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3c1e6e40-86a0-4f9d-8ba2-791e4bbd027b
+		summarizeBy: none
+		sourceColumn: Critical
+
+		annotation SummarizationSetBy = Automatic
+
+	column Safety_Lead_Time
+		dataType: string
+		lineageTag: 4eee05a3-758d-4838-b272-ebdb11108018
+		summarizeBy: none
+		sourceColumn: Safety_Lead_Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Safety_Stock_Quantity
+		dataType: double
+		lineageTag: a5fc617a-2520-444d-950e-5cd95c572448
+		summarizeBy: sum
+		sourceColumn: Safety_Stock_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Include_Inventory
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2929de07-1a96-48e8-b861-e0b401cb8881
+		summarizeBy: none
+		sourceColumn: Include_Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot_Accumulation_Period
+		dataType: string
+		lineageTag: 31c4cf35-f0dd-4407-a4dc-03393824483c
+		summarizeBy: none
+		sourceColumn: Lot_Accumulation_Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rescheduling_Period
+		dataType: string
+		lineageTag: 77c9ed87-4e49-4bdc-9449-8887632601ab
+		summarizeBy: none
+		sourceColumn: Rescheduling_Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reorder_Quantity
+		dataType: double
+		lineageTag: aa66b13e-b334-44dd-a577-3c17d179ceeb
+		summarizeBy: sum
+		sourceColumn: Reorder_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Maximum_Inventory
+		dataType: double
+		lineageTag: f0fd4916-29ba-408d-931f-ca13daf55488
+		summarizeBy: sum
+		sourceColumn: Maximum_Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Overflow_Level
+		dataType: double
+		lineageTag: ea6a2bd6-835b-4dc1-b504-75737f759960
+		summarizeBy: sum
+		sourceColumn: Overflow_Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Time_Bucket
+		dataType: string
+		lineageTag: cad4a847-eb62-429d-b3a8-b18f63ee0a27
+		summarizeBy: none
+		sourceColumn: Time_Bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minimum_Order_Quantity
+		dataType: double
+		lineageTag: 080e6fb1-98de-406a-a3a7-89eb9831a347
+		summarizeBy: sum
+		sourceColumn: Minimum_Order_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Maximum_Order_Quantity
+		dataType: double
+		lineageTag: 9be040aa-79c0-474b-9db1-9d1f85cec138
+		summarizeBy: sum
+		sourceColumn: Maximum_Order_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Order_Multiple
+		dataType: double
+		lineageTag: ab5af9a4-e76a-4f3a-9885-9242164a5d17
+		summarizeBy: sum
+		sourceColumn: Order_Multiple
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Item_Tracking_Code
+		dataType: string
+		lineageTag: 26fbc5f6-1155-42b8-96c0-6cb3f8e710fe
+		summarizeBy: none
+		sourceColumn: Item_Tracking_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serial_Nos
+		dataType: string
+		lineageTag: a1c3c41d-45f8-4016-b0ad-cba7194612be
+		summarizeBy: none
+		sourceColumn: Serial_Nos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot_Nos
+		dataType: string
+		lineageTag: 822f8159-8657-4298-9acd-d53af23b3111
+		summarizeBy: none
+		sourceColumn: Lot_Nos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiration_Calculation
+		dataType: string
+		lineageTag: 9c1ba3d6-1fb5-4c80-a462-4cba60d0b4a7
+		summarizeBy: none
+		sourceColumn: Expiration_Calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse_Class_Code
+		dataType: string
+		lineageTag: 9b7fa0f7-e706-4767-b24e-c0b27cadd917
+		summarizeBy: none
+		sourceColumn: Warehouse_Class_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Special_Equipment_Code
+		dataType: string
+		lineageTag: d1d50d95-3121-4e39-9e1d-196751981115
+		summarizeBy: none
+		sourceColumn: Special_Equipment_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Put_away_Template_Code
+		dataType: string
+		lineageTag: c86861e0-c2d9-40ff-8338-adc807dffe7d
+		summarizeBy: none
+		sourceColumn: Put_away_Template_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Put_away_Unit_of_Measure_Code
+		dataType: string
+		lineageTag: aeb4df50-f9f9-4749-8ebf-e226c8c3d94c
+		summarizeBy: none
+		sourceColumn: Put_away_Unit_of_Measure_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phys_Invt_Counting_Period_Code
+		dataType: string
+		lineageTag: 6538a45b-7456-46ae-8ab0-306aedf67336
+		summarizeBy: none
+		sourceColumn: Phys_Invt_Counting_Period_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_Phys_Invt_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 53db9f2b-a7df-469e-afba-610a8287b671
+		summarizeBy: none
+		sourceColumn: Last_Phys_Invt_Date
+
+		variation Variation
+			isDefault
+			relationship: 336787b1-fa6e-45ac-b2df-7159a154c4bb
+			defaultHierarchy: LocalDateTable_8f7cceb3-4319-4b33-87e4-d495c03dafc6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Last_Counting_Period_Update
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 966d3e57-b9fc-4042-b9fd-ab679a2811b6
+		summarizeBy: none
+		sourceColumn: Last_Counting_Period_Update
+
+		variation Variation
+			isDefault
+			relationship: 7ea698be-2e10-4e57-8236-06db07e45d2f
+			defaultHierarchy: LocalDateTable_8d34adf8-ce3e-4e78-bd07-9b1840875fbb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Next_Counting_Start_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2835a7aa-c65e-48bc-b811-e6fc6e77644b
+		summarizeBy: none
+		sourceColumn: Next_Counting_Start_Date
+
+		variation Variation
+			isDefault
+			relationship: 491f96d2-2b6c-4d95-9e21-e3a5136d7113
+			defaultHierarchy: LocalDateTable_c1285e39-c710-4867-a70a-33620bd0a8a2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Next_Counting_End_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 51704587-d266-40c8-a531-e2d873fe6093
+		summarizeBy: none
+		sourceColumn: Next_Counting_End_Date
+
+		variation Variation
+			isDefault
+			relationship: 171de904-d92a-4e8c-ae28-92d92e72bca0
+			defaultHierarchy: LocalDateTable_85f197b7-6fc9-4e3c-be9d-33bf551451f1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Identifier_Code
+		dataType: string
+		lineageTag: 256f8595-7f46-4a1a-a555-b29d32bf8a67
+		summarizeBy: none
+		sourceColumn: Identifier_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Use_Cross_Docking
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9ef8c6de-d58e-40b8-ab1c-e165c88d09be
+		summarizeBy: none
+		sourceColumn: Use_Cross_Docking
+
+		annotation SummarizationSetBy = Automatic
+
+	column Global_Dimension_1_Filter
+		dataType: string
+		lineageTag: 2e0c2c16-3d2a-4014-a4e1-36e5027bdff6
+		summarizeBy: none
+		sourceColumn: Global_Dimension_1_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Global_Dimension_2_Filter
+		dataType: string
+		lineageTag: 6a98c332-00bb-409d-b4d7-a1390e17f507
+		summarizeBy: none
+		sourceColumn: Global_Dimension_2_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location_Filter
+		dataType: string
+		lineageTag: 0fb5634c-4db1-446b-806d-8296fd56c9a5
+		summarizeBy: none
+		sourceColumn: Location_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Drop_Shipment_Filter
+		dataType: string
+		lineageTag: e3455a95-f922-4695-9ded-ac630a982a1b
+		summarizeBy: none
+		sourceColumn: Drop_Shipment_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variant_Filter
+		dataType: string
+		lineageTag: 94c37c4f-1808-4e69-8799-88d4531890b4
+		summarizeBy: none
+		sourceColumn: Variant_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot_No_Filter
+		dataType: string
+		lineageTag: 9d3e4797-db11-4d8e-a857-a0227e5bb981
+		summarizeBy: none
+		sourceColumn: Lot_No_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serial_No_Filter
+		dataType: string
+		lineageTag: a10dfcaf-cfc9-42c6-b33b-58302eec6044
+		summarizeBy: none
+		sourceColumn: Serial_No_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_of_Measure_Filter
+		dataType: string
+		lineageTag: c9b10830-a728-43e2-a052-cd8ad31338dc
+		summarizeBy: none
+		sourceColumn: Unit_of_Measure_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Package_No_Filter
+		dataType: string
+		lineageTag: fed875ea-4452-4b92-a4dd-562d76a8b313
+		summarizeBy: none
+		sourceColumn: Package_No_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Filter
+		dataType: string
+		lineageTag: f35e66a9-873b-4e87-be8d-2295146a6571
+		summarizeBy: none
+		sourceColumn: Date_Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service_Commitment_Option
+		dataType: string
+		lineageTag: 28e3a5fd-f34e-4dc6-b5fb-23a59a271860
+		summarizeBy: none
+		sourceColumn: Service_Commitment_Option
+
+		annotation SummarizationSetBy = Automatic
+
+	column UsageDataSupplierRefExists
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67c113bc-dae2-4e3f-99d7-923428f54808
+		summarizeBy: none
+		sourceColumn: UsageDataSupplierRefExists
+
+		annotation SummarizationSetBy = Automatic
+
+	column GHG_Credit
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d35b9f5-a981-44ff-b732-e2b259e29615
+		summarizeBy: none
+		sourceColumn: GHG_Credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carbon_Credit_Per_UOM
+		dataType: double
+		lineageTag: bb2c25dd-adec-4679-8827-0d1b7f58844b
+		summarizeBy: sum
+		sourceColumn: Carbon_Credit_Per_UOM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sust_Cert_No
+		dataType: string
+		lineageTag: b5366953-3991-4adc-bc13-213a4c386b63
+		summarizeBy: none
+		sourceColumn: Sust_Cert_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sust_Cert_Name
+		dataType: string
+		lineageTag: 3a176e89-39bf-4a6e-8681-9dceafe157af
+		summarizeBy: none
+		sourceColumn: Sust_Cert_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_in_Transit
+		dataType: double
+		lineageTag: 826ccb71-8eab-44ef-ac5e-e773dd5b2f54
+		summarizeBy: sum
+		sourceColumn: Qty_in_Transit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Allow_Whse_Overpick
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 20192df8-9919-44f8-a889-cb63951394bb
+		summarizeBy: none
+		sourceColumn: Allow_Whse_Overpick
+
+		annotation SummarizationSetBy = Automatic
+
+	column Production_Blocked
+		dataType: string
+		lineageTag: 36a2f980-a697-41e9-a4ae-51d940057caf
+		summarizeBy: none
+		sourceColumn: Production_Blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Default_Sust_Account
+		dataType: string
+		lineageTag: a60b47bd-2d7a-4e37-91ae-d1e54587cadc
+		summarizeBy: none
+		sourceColumn: Default_Sust_Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column Default_CO2_Emission
+		dataType: double
+		lineageTag: 86647f74-e8ac-4b40-b983-54b14f628fbc
+		summarizeBy: sum
+		sourceColumn: Default_CO2_Emission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Default_CH4_Emission
+		dataType: double
+		lineageTag: 17d79daf-e87d-4899-b900-72e4c20d779a
+		summarizeBy: sum
+		sourceColumn: Default_CH4_Emission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Default_N2O_Emission
+		dataType: double
+		lineageTag: 4f5231a0-2f09-47c2-9a33-478539c5cfd8
+		summarizeBy: sum
+		sourceColumn: Default_N2O_Emission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CO2e_per_Unit
+		dataType: double
+		lineageTag: f5b7cb55-4be6-43d1-9982-a4d2044ab3c6
+		summarizeBy: sum
+		sourceColumn: CO2e_per_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statistics_Group
+		dataType: int64
+		formatString: 0
+		lineageTag: 4aa3b3fd-048e-4f3f-b54a-ca9d638603e9
+		summarizeBy: sum
+		sourceColumn: Statistics_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item_of_Concern
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 224f4ea6-caa4-40e2-a0b7-323074125cbb
+		summarizeBy: none
+		sourceColumn: Item_of_Concern
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recyclability_Percentage
+		dataType: double
+		lineageTag: 7bb52feb-b45a-4ab5-9d12-00e5772f36a8
+		summarizeBy: sum
+		sourceColumn: Recyclability_Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Energy_Efficiency_Rating
+		dataType: string
+		lineageTag: 9e4017cf-43fd-442c-b5ab-4d019ac7b423
+		summarizeBy: none
+		sourceColumn: Energy_Efficiency_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column End_of_Life_Information
+		dataType: string
+		lineageTag: a15ce1f1-4d0a-4a1d-a977-00ee697cc48b
+		summarizeBy: none
+		sourceColumn: End_of_Life_Information
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_of_Emission_Data
+		dataType: string
+		lineageTag: 9c61bdd6-a110-4fb4-bf83-bcdc7f2f9dc3
+		summarizeBy: none
+		sourceColumn: Source_of_Emission_Data
+
+		annotation SummarizationSetBy = Automatic
+
+	column Emission_Verified
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a5674529-e7b4-40ed-9652-59ef57e2a461
+		summarizeBy: none
+		sourceColumn: Emission_Verified
+
+		annotation SummarizationSetBy = Automatic
+
+	column CBAM_Compliance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1df436ca-09fa-48af-ba63-c585c039e04c
+		summarizeBy: none
+		sourceColumn: CBAM_Compliance
+
+		annotation SummarizationSetBy = Automatic
+
+	column EPR_Category
+		dataType: string
+		lineageTag: 5c36fcc0-47f4-4858-897b-c80a579f5695
+		summarizeBy: none
+		sourceColumn: EPR_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material_Composition_No
+		dataType: string
+		lineageTag: 320c3e1b-4d97-4e24-a194-f8456bc3b8d9
+		summarizeBy: none
+		sourceColumn: Material_Composition_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_EPR_Weight
+		dataType: double
+		lineageTag: 06835354-3773-44b3-b3d7-58077578979b
+		summarizeBy: sum
+		sourceColumn: Total_EPR_Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EPR_Fees_Per_Unit
+		dataType: double
+		lineageTag: 0fb628ca-5819-4e13-8687-ba8a7327b2b6
+		summarizeBy: sum
+		sourceColumn: EPR_Fees_Per_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column End_of_Life_Disposal_Req
+		dataType: string
+		lineageTag: 7dcef455-6cee-498a-a19f-582cea8685a0
+		summarizeBy: none
+		sourceColumn: End_of_Life_Disposal_Req
+
+		annotation SummarizationSetBy = Automatic
+
+	column No_2
+		dataType: string
+		lineageTag: ad35e190-d85a-4f19-b96d-e64fb9d503de
+		summarizeBy: none
+		sourceColumn: No_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alternative_Item_No
+		dataType: string
+		lineageTag: 7a48d504-3601-44b4-942d-1ed39efc42d2
+		summarizeBy: none
+		sourceColumn: Alternative_Item_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_on_Blanket_Sales_Order
+		dataType: double
+		lineageTag: b3e54b53-5b57-4b77-882e-648c14707d80
+		summarizeBy: sum
+		sourceColumn: Qty_on_Blanket_Sales_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_on_Blanket_Purch_Order
+		dataType: double
+		lineageTag: 863923a9-8fce-4ca0-8a43-9c133c1e592f
+		summarizeBy: sum
+		sourceColumn: Qty_on_Blanket_Purch_Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Wthldg_Tax_Prod_Post_Group
+		dataType: string
+		lineageTag: f8136fb3-a130-405d-bc34-576aa4cbe535
+		summarizeBy: none
+		sourceColumn: Wthldg_Tax_Prod_Post_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carbon_Tracking_Method
+		dataType: string
+		lineageTag: 0c36c8ef-db8e-458d-8885-87edd97729c5
+		summarizeBy: none
+		sourceColumn: Carbon_Tracking_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Classification_Type
+		dataType: string
+		lineageTag: dbc36cbf-1e56-433b-af3e-0f7bcb9ac89f
+		summarizeBy: none
+		sourceColumn: Product_Classification_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Classification_Code
+		dataType: string
+		lineageTag: 8bfb1b90-ce97-45c7-89a8-59ce5a1f9de9
+		summarizeBy: none
+		sourceColumn: Product_Classification_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Classification_Name
+		dataType: string
+		lineageTag: 40d05503-6a51-4cdd-84c9-a96616a467ff
+		summarizeBy: none
+		sourceColumn: Product_Classification_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vessel
+		dataType: string
+		lineageTag: ea93f9e9-1bbe-4aa9-a6e0-a93116805f1d
+		summarizeBy: none
+		sourceColumn: Vessel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Pack Size'
+		dataType: int64
+		formatString: 0
+		lineageTag: d889e284-21fe-41b9-af41-848668c93a52
+		summarizeBy: sum
+		sourceColumn: Case Pack Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column EUDR_Relevant
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 635f5afc-a340-4082-ad26-bfbd53159f5c
+		summarizeBy: none
+		sourceColumn: EUDR_Relevant
+
+		annotation SummarizationSetBy = Automatic
+
+	column EUDR_Commodity
+		dataType: string
+		lineageTag: 8e757266-6b40-4f2b-a8e2-56a8f214aea1
+		summarizeBy: none
+		sourceColumn: EUDR_Commodity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BC_Items_Qty = m
+		mode: import
+		queryGroup: 'Business Central'
+		source =
+				let
+				    Source = Dynamics365BusinessCentral.ApiContentsWithOptions(null, null, null, [UseReadOnlyReplica = null]),
+				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
+				    Company = Envirnoment{[Name=BC_Company]}[Data],
+				    WebServices = Company{[Name="WebServices"]}[Data],
+				    Table = WebServices{[Name="ERP_InventoryItemCard",Signature="table"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(Table,{"Sales_Unit_of_Measure_Link", "Purch_Unit_of_Measure_Link", "Item_Tracking_Code_Link", "Serial_Nos_Link", "Lot_Nos_Link", "Put_away_Unit_of_Measure_Code_Link", "ETag"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each [No] <> null and [No] <> ""),
+				        #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"No"}, BC_Items_Vessels, {"No"}, "BC_Items_Vessels", JoinKind.LeftOuter),
+				    #"Expanded BC_Items_Vessels" = Table.ExpandTableColumn(#"Merged Queries", "BC_Items_Vessels", {"Vessel", "Case Pack Size"}, {"Vessel", "Case Pack Size"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded BC_Items_Vessels",{{"Case Pack Size", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

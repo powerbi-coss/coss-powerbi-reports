@@ -1,0 +1,450 @@
+table PBI_ExternalOperations
+	lineageTag: f4189f38-c079-40ce-a613-2a98fcc739b4
+
+	measure 'Not Finished Transactions' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( 'PBI_ExternalOperations'[TransPoNumber] ),
+			    FILTER (
+			        'PBI_ExternalOperations',
+			        NOT ISBLANK ( 'PBI_ExternalOperations'[Outstanding Qty] )
+			            && 'PBI_ExternalOperations'[Outstanding Qty] <> 0
+			    )
+			)
+		formatString: 0
+		lineageTag: 01ef5123-577e-4faa-a5a2-e5d7245014e6
+
+	measure 'Completed Transactions' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( 'PBI_ExternalOperations'[TransPoNumber] ),
+			    FILTER (
+			        'PBI_ExternalOperations',
+			        NOT ISBLANK ( 'PBI_ExternalOperations'[Outstanding Qty] )
+			            && 'PBI_ExternalOperations'[Outstanding Qty] = 0
+			    )
+			)
+		formatString: 0
+		lineageTag: bc68a426-5474-4d3e-a6f6-808b5f83c0c1
+
+	measure 'Trans PO Count' = DISTINCTCOUNT(PBI_ExternalOperations[TransPoNumber])
+		formatString: 0
+		lineageTag: b3536378-ca8f-46a7-a1cd-80d1aa8f002b
+
+	measure OutstandingFlag
+		lineageTag: 28df75c7-1528-418f-b49b-6f9230cf95bd
+
+	column WO
+		dataType: string
+		lineageTag: dabc855f-15a8-47bf-ba57-2b970d71f400
+		summarizeBy: none
+		sourceColumn: WO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Number'
+		dataType: string
+		lineageTag: 0363b367-5afa-4399-9b46-a39647d9bcc3
+		summarizeBy: none
+		sourceColumn: Line Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransInvItemIdNum
+		dataType: string
+		lineageTag: 26a920c9-3abb-4a0a-a186-0134827666c4
+		summarizeBy: none
+		sourceColumn: TransInvItemIdNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 04faf8a0-a82f-419a-8461-82322843d6d7
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransType
+		dataType: string
+		lineageTag: 30b9161c-f6af-423f-a81c-6748316786b9
+		summarizeBy: none
+		sourceColumn: TransType
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransQuantity
+		dataType: double
+		lineageTag: c96db504-593f-4618-a9d9-975338c81c55
+		summarizeBy: sum
+		sourceColumn: TransQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UofM
+		dataType: string
+		lineageTag: ed7aa854-b19e-4ac4-879d-f62bb36f8e73
+		summarizeBy: none
+		sourceColumn: UofM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f533a97c-f3f0-4ae2-bfdd-d1703cea1023
+		summarizeBy: none
+		sourceColumn: ExpectDate
+
+		variation Variation
+			isDefault
+			relationship: 8c95e7ae-4613-4410-8403-785c6489b2af
+			defaultHierarchy: LocalDateTable_453e414a-2952-4b66-aa65-fe111c0ef003.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedCost
+		dataType: double
+		lineageTag: 9122b9ca-e045-4165-82df-38fc5795b6b1
+		summarizeBy: sum
+		sourceColumn: ExpectedCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TransPoNumber
+		dataType: string
+		lineageTag: fc5d029d-2a4b-43a8-8cb6-277c06cbcc78
+		summarizeBy: none
+		sourceColumn: TransPoNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransPoLineNum
+		dataType: string
+		lineageTag: 17dfc12a-db13-4172-a0bf-c4c350f1b649
+		summarizeBy: none
+		sourceColumn: TransPoLineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransPoLineIdent
+		dataType: string
+		lineageTag: 1066ed85-f2bc-45c5-bfb6-6efe336a3e6e
+		summarizeBy: none
+		sourceColumn: TransPoLineIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransPoRcpNum
+		dataType: string
+		lineageTag: b3b74437-992d-4539-8b09-83b1d5f483f9
+		summarizeBy: none
+		sourceColumn: TransPoRcpNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransPoRcpLineSeq
+		dataType: string
+		lineageTag: faab456f-38d4-41e5-b167-149bcc052d96
+		summarizeBy: none
+		sourceColumn: TransPoRcpLineSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransPayTrxNum
+		dataType: string
+		lineageTag: c8001d36-2e36-45b8-88c9-fec155583612
+		summarizeBy: none
+		sourceColumn: TransPayTrxNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBillable
+		dataType: string
+		lineageTag: 9d0a2969-73e7-4f49-8bd0-1a813db9ce8b
+		summarizeBy: none
+		sourceColumn: IsBillable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Complete'
+		dataType: string
+		lineageTag: 41593445-cd4c-42ac-bea1-2b64dfb5c5ab
+		summarizeBy: none
+		sourceColumn: Service Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 911388b5-5c35-4352-826e-2cc9f8ff1d89
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		variation Variation
+			isDefault
+			relationship: ed94f442-a03c-4ddf-adb1-003932119b18
+			defaultHierarchy: LocalDateTable_e1784962-1ca6-4744-9ea0-fb9d427135dc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: db6435e5-49f2-45c0-9093-2467451f08ad
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNum
+		dataType: string
+		lineageTag: 15790a92-e9ef-46ad-a070-41e5732b8b91
+		summarizeBy: none
+		sourceColumn: EmployeeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualCost
+		dataType: double
+		lineageTag: 08a3388f-1290-479a-876d-0a0e7fb6c070
+		summarizeBy: sum
+		sourceColumn: ActualCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RequestTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6e69ba18-e063-44ab-9998-0b5730fcdd4b
+		summarizeBy: none
+		sourceColumn: RequestTime
+
+		variation Variation
+			isDefault
+			relationship: 3fefedee-8b3a-4768-807c-55904348ff02
+			defaultHierarchy: LocalDateTable_3e80df8b-500e-45ce-b50d-d161ca7bb4c4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromSplit
+		dataType: string
+		lineageTag: 9a0842c0-fbc8-47ac-84bd-fa42dcec5669
+		summarizeBy: none
+		sourceColumn: FromSplit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Comp Qty'
+		dataType: double
+		lineageTag: 1f446992-4541-4bd6-abfe-20f3e001d740
+		summarizeBy: sum
+		sourceColumn: WO Comp Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WO Create Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5e0a25aa-d860-4c55-a9a4-f06e251d4154
+		summarizeBy: none
+		sourceColumn: WO Create Date
+
+		variation Variation
+			isDefault
+			relationship: b0936dcb-7d16-40ad-83c6-e9bfd7088240
+			defaultHierarchy: LocalDateTable_208e584e-0e11-4ab2-a1e0-2684bbd4cc23.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Number'
+		dataType: string
+		lineageTag: 6356a29b-a97b-41f8-ab90-12fd9a7db3eb
+		summarizeBy: none
+		sourceColumn: Customer Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 3bd8a96e-ada4-41fc-81f6-243e93d01337
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Due Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 73e2070d-a037-4f29-8fd3-72bd9cfa3a50
+		summarizeBy: none
+		sourceColumn: WO Due Date
+
+		variation Variation
+			isDefault
+			relationship: 9b3e4829-3064-49c7-8d25-26c29a1b854e
+			defaultHierarchy: LocalDateTable_91484140-e82e-4ce5-9592-e9557069896d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO BC Item'
+		dataType: string
+		lineageTag: 59ae0eac-d92e-4dd3-9282-ce58f713eb72
+		summarizeBy: none
+		sourceColumn: WO BC Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Part number'
+		dataType: string
+		lineageTag: 1ef0c217-64af-44b9-b5e8-4a1e03931e82
+		summarizeBy: none
+		sourceColumn: WO Part number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Planned Start Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 956cfba5-a7b9-46a1-ba97-a30b5b03b34a
+		summarizeBy: none
+		sourceColumn: WO Planned Start Date
+
+		variation Variation
+			isDefault
+			relationship: d5e2c9a9-ab27-40e9-8e7b-1500407a1dec
+			defaultHierarchy: LocalDateTable_a8d9c1f1-080e-48d5-a2d6-b373ab277dda.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revision
+		dataType: string
+		lineageTag: 12848a29-5b3d-47ec-80de-e7e1c2df198f
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order'
+		dataType: string
+		lineageTag: 5f0bfffc-01f9-4e84-807b-3466d74fceaa
+		summarizeBy: none
+		sourceColumn: Sales Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Total Plnd Cost'
+		dataType: double
+		lineageTag: 600597d9-d52e-444b-8fcf-72485631f960
+		summarizeBy: sum
+		sourceColumn: WO Total Plnd Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WO State'
+		dataType: string
+		lineageTag: 5ae2d0e9-026d-483b-a06f-e829663535c5
+		summarizeBy: none
+		sourceColumn: WO State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Status'
+		dataType: string
+		lineageTag: e87c9afa-a797-4e54-a1af-e10e7ee0492f
+		summarizeBy: none
+		sourceColumn: WO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WO Ord Qty'
+		dataType: double
+		lineageTag: ea112805-8795-4575-8d1d-10f1b8fb1660
+		summarizeBy: sum
+		sourceColumn: WO Ord Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Last Service Out'
+		dataType: string
+		lineageTag: 3b1bf6e9-4f4f-4931-99b3-ffea91e245dd
+		summarizeBy: none
+		sourceColumn: Last Service Out
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outstanding Qty'
+		dataType: double
+		lineageTag: 872bdb82-102a-4232-bfc9-00c676512b6c
+		summarizeBy: sum
+		sourceColumn: Outstanding Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Trans Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: bc5e8078-9f97-4856-802d-ccd02a9b412c
+		summarizeBy: sum
+		sourceColumn: Trans Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransType_Display =
+			
+			SWITCH(
+			    'PBI_ExternalOperations'[TransType],
+			    "SendOut", "01 SendOut",
+			    "Receive", "02 Receive",
+			    'PBI_ExternalOperations'[TransType]
+			)
+		lineageTag: 11e0351b-e3aa-47e1-a29f-30e8f10b31bf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outstanding Flag' =
+			
+			IF ( 'PBI_ExternalOperations'[Outstanding Qty] = 0, "No", "Yes" )
+		lineageTag: a4cb5ded-faca-43be-8f7a-f4c16fefc481
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_ExternalOperations = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_ExternalOperations = Source{[Schema="dbo",Item="PBI_ExternalOperations"]}[Data],
+				    #"Sorted Rows" = Table.Sort(dbo_PBI_ExternalOperations,{{"WO", Order.Descending}}),
+				    #"Sorted Rows1" = Table.Sort(#"Sorted Rows",{{"TransDate", Order.Ascending}}),
+				    #"Grouped Rows" = Table.Group(#"Sorted Rows1", {"WO", "Line Number"}, {{"Outstanding Qty", each List.Sum([TransQuantity]), type nullable number}, {"All", each _, type table [WO=nullable text, Line Number=nullable text, TransInvItemIdNum=nullable text, Service=nullable text, TransType=nullable text, TransQuantity=nullable number, UofM=nullable text, ExpectDate=nullable datetime, ExpectedCost=number, TransPoNumber=nullable text, TransPoLineNum=nullable text, TransPoLineIdent=nullable text, TransPoRcpNum=nullable text, TransPoRcpLineSeq=nullable text, TransPayTrxNum=nullable text, IsBillable=text, Service Complete=text, TransDate=datetime, Comment=nullable text, EmployeeNum=nullable text, ActualCost=number, RequestTime=datetime, FromSplit=text, WO Comp Qty=number, WO Create Date=datetime, Customer Number=nullable text, Customer Name=nullable text, WO Due Date=datetime, WO BC Item=nullable text, WO Part number=nullable text, WO Planned Start Date=nullable datetime, Revision=nullable text, Sales Order=nullable text, WO Total Plnd Cost=number, WO State=nullable text, WO Status=nullable text, WO Ord Qty=number, Last Service Out=nullable text]}, {"Trans Count", each Table.RowCount(_), Int64.Type}}),
+				    #"Sorted Rows3" = Table.Sort(#"Grouped Rows",{{"Trans Count", Order.Descending}}),
+				    #"Sorted Rows2" = Table.Sort(#"Sorted Rows3",{{"WO", Order.Ascending}, {"Line Number", Order.Ascending}, {"Trans Count", Order.Descending}}),
+				    #"Expanded All" = Table.ExpandTableColumn(#"Sorted Rows2", "All", {"TransInvItemIdNum", "Service", "TransType", "TransQuantity", "UofM", "ExpectDate", "ExpectedCost", "TransPoNumber", "TransPoLineNum", "TransPoLineIdent", "TransPoRcpNum", "TransPoRcpLineSeq", "TransPayTrxNum", "IsBillable", "Service Complete", "TransDate", "Comment", "EmployeeNum", "ActualCost", "RequestTime", "FromSplit", "WO Comp Qty", "WO Create Date", "Customer Number", "Customer Name", "WO Due Date", "WO BC Item", "WO Part number", "WO Planned Start Date", "Revision", "Sales Order", "WO Total Plnd Cost", "WO State", "WO Status", "WO Ord Qty", "Last Service Out"}, {"TransInvItemIdNum", "Service", "TransType", "TransQuantity", "UofM", "ExpectDate", "ExpectedCost", "TransPoNumber", "TransPoLineNum", "TransPoLineIdent", "TransPoRcpNum", "TransPoRcpLineSeq", "TransPayTrxNum", "IsBillable", "Service Complete", "TransDate", "Comment", "EmployeeNum", "ActualCost", "RequestTime", "FromSplit", "WO Comp Qty", "WO Create Date", "Customer Number", "Customer Name", "WO Due Date", "WO BC Item", "WO Part number", "WO Planned Start Date", "Revision", "Sales Order", "WO Total Plnd Cost", "WO State", "WO Status", "WO Ord Qty", "Last Service Out"})
+				in
+				    #"Expanded All"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

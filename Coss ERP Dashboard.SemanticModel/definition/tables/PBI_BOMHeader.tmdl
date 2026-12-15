@@ -1,0 +1,311 @@
+table PBI_BOMHeader
+	lineageTag: a009258f-5445-4e1f-9549-78cc2475ea87
+
+	column BOMident
+		dataType: string
+		lineageTag: 9a4b8ea4-9168-4402-a654-549e2eadaa6f
+		summarizeBy: none
+		sourceColumn: BOMident
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOM
+		dataType: string
+		lineageTag: 0db19d82-21de-420b-b1fa-65939cb5c154
+		summarizeBy: none
+		sourceColumn: BOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: fbc7e1b0-df39-4d7a-8798-b25bbf27f1d6
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 0d5657cc-012d-47d6-b3b1-4ea15638cc58
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BOM BC Item'
+		dataType: string
+		lineageTag: bbc1f5cc-fba2-4905-9ac0-59f024c9daf9
+		summarizeBy: none
+		sourceColumn: BOM BC Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BOM Item'
+		dataType: string
+		lineageTag: b28e4180-7eff-433d-adc9-87cbc068f17a
+		summarizeBy: none
+		sourceColumn: BOM Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BOM Item Description'
+		dataType: string
+		lineageTag: 7fa8b717-6de6-452f-b43d-57d60734d657
+		summarizeBy: none
+		sourceColumn: BOM Item Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufacturing Location'
+		dataType: string
+		lineageTag: 567e72b0-91db-42b6-807b-0dc4d8a22713
+		summarizeBy: none
+		sourceColumn: Manufacturing Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Number'
+		dataType: string
+		lineageTag: 0e4aa0f8-8a8f-4ceb-b63e-ce58ba688ad4
+		summarizeBy: none
+		sourceColumn: Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawing Number'
+		dataType: string
+		lineageTag: 6897b32a-7a36-46ae-8330-83d74a7b7287
+		summarizeBy: none
+		sourceColumn: Drawing Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawing Name'
+		dataType: string
+		lineageTag: 56d4b3ee-86f4-4a43-8660-9bbea63e6986
+		summarizeBy: none
+		sourceColumn: Drawing Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Type'
+		dataType: string
+		lineageTag: 638dde9b-01a6-40fe-acc7-755b6e500875
+		summarizeBy: none
+		sourceColumn: Part Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 7cb0da0e-8a29-40b6-889c-f15b2d5bff97
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Create Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 57860802-19c5-4b4c-87a6-6641c99aae20
+		summarizeBy: none
+		sourceColumn: Create Date
+
+		variation Variation
+			isDefault
+			relationship: 2c8d0ae1-6277-4b33-a570-f6604606be97
+			defaultHierarchy: LocalDateTable_156a9937-3023-40be-8ecf-379b585cf408.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 41a64065-2985-45bf-85c8-be813e571a3b
+		summarizeBy: none
+		sourceColumn: Effective Date
+
+		variation Variation
+			isDefault
+			relationship: 752b92cd-46cb-47f7-bd9b-623ccb58ceb7
+			defaultHierarchy: LocalDateTable_c314773d-e2fb-4efd-9d14-71d759c0a3dd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d77581e7-be41-4635-b9e9-9f6ab984280b
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		variation Variation
+			isDefault
+			relationship: 60eb8db2-d406-4061-8562-329cc484a83d
+			defaultHierarchy: LocalDateTable_ef5a9a1d-3ba7-449c-b2d7-a849ae2dfcb3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculated Stock Unit Cost'
+		dataType: double
+		lineageTag: 6a52bd61-4250-48da-acd3-a94f73c360d1
+		summarizeBy: sum
+		sourceColumn: Calculated Stock Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revision
+		dataType: string
+		lineageTag: 5107783d-69a2-47ac-ad4d-c707da371eb5
+		summarizeBy: none
+		sourceColumn: Revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specification
+		dataType: string
+		lineageTag: a2115912-d2f1-4a47-ac96-6a11ff04c8a0
+		summarizeBy: none
+		sourceColumn: Specification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Originator
+		dataType: string
+		lineageTag: 9e7bab3e-fd5d-430d-84f2-56e19f4d130a
+		summarizeBy: none
+		sourceColumn: Originator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Type'
+		dataType: string
+		lineageTag: 667496c3-e859-4a40-93da-5cc868a39255
+		summarizeBy: none
+		sourceColumn: Source Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceIdent
+		dataType: string
+		lineageTag: 5ee0407c-6e5a-4768-a4b4-5fad9b5b6f06
+		summarizeBy: none
+		sourceColumn: SourceIdent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Number'
+		dataType: string
+		lineageTag: cc2cc1e0-bce6-4aa3-943f-6059109ad4af
+		summarizeBy: none
+		sourceColumn: Source Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Material Item Number'
+		dataType: string
+		lineageTag: 7cda2055-75f7-4d55-b813-529b5e61ad65
+		summarizeBy: none
+		sourceColumn: Primary Material Item Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Update Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 171fd5e0-9a50-4167-89c7-596c03c71db2
+		summarizeBy: none
+		sourceColumn: Last Update Date
+
+		variation Variation
+			isDefault
+			relationship: 79086310-2194-4b66-b41c-3815c2519567
+			defaultHierarchy: LocalDateTable_56b45c7e-7e63-4d23-a33d-e187ded755fd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BOM Material Cost'
+		dataType: double
+		lineageTag: 8b731dd7-b579-41a8-a00e-0f0edb93003c
+		summarizeBy: sum
+		sourceColumn: BOM Material Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BOM Operation Cost'
+		dataType: double
+		lineageTag: 8d307b5c-063c-42c9-8259-db02ad037444
+		summarizeBy: sum
+		sourceColumn: BOM Operation Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BOM Labor Cost'
+		dataType: double
+		lineageTag: d90008ad-5832-4811-8916-23625207818d
+		summarizeBy: sum
+		sourceColumn: BOM Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BOM Overhead Cost'
+		dataType: double
+		lineageTag: eddf8a69-0b1e-45eb-8d62-7957f41289f4
+		summarizeBy: sum
+		sourceColumn: BOM Overhead Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BOM Hours'
+		dataType: double
+		lineageTag: d353cba5-eeb5-423b-981c-47ca670953e6
+		summarizeBy: sum
+		sourceColumn: BOM Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BOM Total Planned Cost'
+		dataType: double
+		lineageTag: ef9648bc-840d-4695-b1b0-1dc7d6c839aa
+		summarizeBy: sum
+		sourceColumn: BOM Total Planned Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Product Weight'
+		dataType: string
+		lineageTag: 5239da0a-2a6a-48e5-9ec6-a8c901e310ea
+		summarizeBy: none
+		sourceColumn: Product Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_BOMHeader = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_BOMHeader = Source{[Schema="dbo",Item="PBI_BOMHeader"]}[Data]
+				in
+				    dbo_PBI_BOMHeader
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,26 @@
+table DashboardVersion
+	lineageTag: b4d836de-a23c-4b2f-b194-c7e24f853db9
+
+	column Dashboard_Version
+		dataType: string
+		lineageTag: ed1ee6f8-99da-4ad5-8812-a61e5de9fe68
+		summarizeBy: none
+		sourceColumn: Dashboard_Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DashboardVersion = m
+		mode: import
+		queryGroup: General
+		source =
+				let
+				    Source = Dashboard_Version,
+				    #"Converted to Table" = #table(1, {{Source}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Dashboard_Version"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

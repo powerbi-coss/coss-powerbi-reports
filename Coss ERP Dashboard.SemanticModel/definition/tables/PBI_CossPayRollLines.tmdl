@@ -1,0 +1,426 @@
+table PBI_CossPayRollLines
+	lineageTag: 950b6700-25e6-4d6d-9185-b5e1a575d230
+
+	column EmployeeNum
+		dataType: string
+		lineageTag: 05679606-66be-4090-8d2e-abcf1a118ea5
+		summarizeBy: none
+		sourceColumn: EmployeeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessDay
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f4e7b84-81c1-47fb-962b-d718f7438235
+		summarizeBy: none
+		sourceColumn: BusinessDay
+
+		variation Variation
+			isDefault
+			relationship: 898a5388-8e60-42e6-a6db-0f0659f3ed24
+			defaultHierarchy: LocalDateTable_e7628ba2-309a-4ad3-af9a-b6096653657a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TransInTime
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: 99060378-897b-4fb2-8ef3-43c97055a6ef
+		summarizeBy: none
+		sourceColumn: TransInTime
+
+		variation Variation
+			isDefault
+			relationship: 991239e2-2405-448f-a227-101438617de7
+			defaultHierarchy: LocalDateTable_508c52b8-1d90-4fdb-a340-0776d3140936.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransOutTime
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: 8c14eaaf-d882-479b-aa0d-25e54e01adc0
+		summarizeBy: none
+		sourceColumn: TransOutTime
+
+		variation Variation
+			isDefault
+			relationship: 6f280730-9558-48f6-ae97-8444080db96a
+			defaultHierarchy: LocalDateTable_bbea50e7-eefc-4ff0-8717-64cd99a98223.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalcInTime
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: e9bcfe8b-67e3-4dc1-8a6b-4fcf59cad5cf
+		summarizeBy: none
+		sourceColumn: CalcInTime
+
+		variation Variation
+			isDefault
+			relationship: b7232d40-c4c3-4f58-8bac-b2b19f2e42d5
+			defaultHierarchy: LocalDateTable_792407c6-cf44-4dc5-a711-5e6d5ca4fd4c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalcOutTime
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: 9298bcfe-828b-4ca7-ae2d-d11e22b43b2d
+		summarizeBy: none
+		sourceColumn: CalcOutTime
+
+		variation Variation
+			isDefault
+			relationship: a5ceace5-9ebd-4171-a536-1a13419ebdc0
+			defaultHierarchy: LocalDateTable_801250bd-1637-4a4b-9fe4-659d5f00374f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column RevisedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bdf4aaa-d95e-4f2f-9730-ed93733fa82d
+		summarizeBy: sum
+		sourceColumn: RevisedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Original Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fba02e4c-c571-410d-8be0-a18405a744a4
+		summarizeBy: none
+		sourceColumn: Original Time
+
+		variation Variation
+			isDefault
+			relationship: a5bab1b7-3eaf-4ad4-a5ed-aaee07ef2f62
+			defaultHierarchy: LocalDateTable_58227af3-4cb1-47ee-b1db-bfa066dc568e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalPayTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: fcb49c1e-e267-40de-a2b1-84727edef5f5
+		summarizeBy: sum
+		sourceColumn: TotalPayTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: a118b1f8-81a3-4ce7-ac42-a577f923851f
+		summarizeBy: sum
+		sourceColumn: RegTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 40446eb7-1c70-480e-9c2d-022875e5032e
+		summarizeBy: sum
+		sourceColumn: OverTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: 7b732c77-6e5a-4885-90bc-450569ecba23
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Pay Hours'
+		dataType: double
+		lineageTag: 69201f6a-25a0-4076-b6d0-c2a0de9953e7
+		summarizeBy: sum
+		sourceColumn: Total Pay Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Reg Pay Hours'
+		dataType: double
+		lineageTag: a2696008-6881-49df-b061-da6d6bfe62a0
+		summarizeBy: sum
+		sourceColumn: Reg Pay Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overtime Pay Hours'
+		dataType: double
+		lineageTag: 11dd6a78-3c40-4013-8dec-1874c61fcac0
+		summarizeBy: sum
+		sourceColumn: Overtime Pay Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RegPayRatePerHour
+		dataType: double
+		lineageTag: ce56320f-7718-484f-a192-a1311250469c
+		summarizeBy: sum
+		sourceColumn: RegPayRatePerHour
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OverPayRatePerHour
+		dataType: double
+		lineageTag: 3e57e99b-758f-4787-afab-f5e3d7385aac
+		summarizeBy: sum
+		sourceColumn: OverPayRatePerHour
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClosedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: f2924e5e-b509-475e-b52b-b2c919877f00
+		summarizeBy: sum
+		sourceColumn: ClosedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignedPayCode
+		dataType: string
+		lineageTag: e248a425-907d-46b8-8552-5c830ea525c2
+		summarizeBy: none
+		sourceColumn: AssignedPayCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignedPayCodeOt
+		dataType: string
+		lineageTag: c10782e0-b1f0-4dfa-b13a-ce7d46ea3c84
+		summarizeBy: none
+		sourceColumn: AssignedPayCodeOt
+
+		annotation SummarizationSetBy = Automatic
+
+	column NonworkingFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 707620d8-2cbd-4cbe-a7c4-78f7f6a55eac
+		summarizeBy: none
+		sourceColumn: NonworkingFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: e3ee18fe-e1e9-40f9-a438-4afe0ce857c9
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: b35a572a-7769-4785-a893-53a09a2f47ce
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		lineageTag: 6eaece6b-4df9-407a-ab4d-b7658eed91e7
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: e3f75d86-07f5-4ef0-a2e0-faf5ff5c25e2
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned Employee Group'
+		dataType: string
+		lineageTag: 2878909d-0fc5-46ba-a02c-ad4de8c65b2f
+		summarizeBy: none
+		sourceColumn: Assigned Employee Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Group'
+		dataType: string
+		lineageTag: 9076344c-ad5c-4e57-b0f1-07b94b80e947
+		summarizeBy: none
+		sourceColumn: Employee Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoginTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3a989126-6c10-429d-af7f-69e01228a8dd
+		summarizeBy: none
+		sourceColumn: LoginTime
+
+		variation Variation
+			isDefault
+			relationship: f6809556-e1cd-4367-bd46-c7fbf4eda189
+			defaultHierarchy: LocalDateTable_9f5a2ecc-b3af-47f5-ad5f-a84ae0cdf14f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedLoginTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 35afed64-70fd-4265-bdb0-c910b9f3afc1
+		summarizeBy: none
+		sourceColumn: ExpectedLoginTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column ActualLoginTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 49db17c7-ddde-47df-9892-e04e1cefbaec
+		summarizeBy: none
+		sourceColumn: ActualLoginTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column MinutesLate
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee5e5d0-655e-49c0-8beb-9e766ef2e7c3
+		summarizeBy: sum
+		sourceColumn: MinutesLate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogoutTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8fcb91c8-1430-4e06-b3a8-85eaee50df07
+		summarizeBy: none
+		sourceColumn: LogoutTime
+
+		variation Variation
+			isDefault
+			relationship: 8ba9d144-184b-4839-aba4-cb09021f9a44
+			defaultHierarchy: LocalDateTable_8dd686ad-7a26-4d00-aa77-24e01911313b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedLogoutTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 6f7a11d8-6a72-4bde-a82b-fe61dc616708
+		summarizeBy: none
+		sourceColumn: ExpectedLogoutTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column ActualLogOutTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 9459dbc6-5257-4049-9d5c-ce08b63790ad
+		summarizeBy: none
+		sourceColumn: ActualLogOutTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column MinutesLeftEarly
+		dataType: int64
+		formatString: 0
+		lineageTag: ec8246aa-2562-416a-aafd-f46eab5abdf7
+		summarizeBy: sum
+		sourceColumn: MinutesLeftEarly
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Class'
+		dataType: string
+		lineageTag: 1600e27a-52ec-441e-b116-3d282a61acb7
+		summarizeBy: none
+		sourceColumn: Employee Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 978c60e8-ae34-471c-b0ce-ae43d33343b0
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Location'
+		dataType: string
+		lineageTag: 532df469-3d2a-4a5f-a8f2-ae67ae517a1f
+		summarizeBy: none
+		sourceColumn: Employee Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 38b4ab90-b84f-464d-8953-890445da54b9
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payroll ID'
+		dataType: string
+		lineageTag: 3db4b48d-daae-46f6-bffd-1aeeda958c8c
+		summarizeBy: none
+		sourceColumn: Payroll ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_CossPayRollLines = m
+		mode: import
+		queryGroup: SQL-Query-WO
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    dbo_PBI_BOMDetail = Source{[Schema="dbo",Item="PBI_CossPayroll"]}[Data],
+				    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_BOMDetail,{{"FirstName", Text.Trim, type text}, {"LastName", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"FirstName", Text.Clean, type text}, {"LastName", Text.Clean, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Cleaned Text",{{"BusinessDay", type date}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 1, 1, Int64.Type),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Added Index", "BusinessDay", "BusinessDay - Copy"),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "EmployeeNum", "EmployeeNum - Copy"),
+				    #"Merged Columns" = Table.CombineColumns(Table.TransformColumnTypes(#"Duplicated Column1", {{"BusinessDay - Copy", type text}}, "en-US"),{"EmployeeNum - Copy", "BusinessDay - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Payroll ID"),
+				    #"Merged Columns1" = Table.CombineColumns(#"Merged Columns",{"FirstName", "LastName"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Full Name")
+				in
+				    #"Merged Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
