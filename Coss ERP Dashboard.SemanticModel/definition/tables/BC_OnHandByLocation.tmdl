@@ -1,9 +1,9 @@
 table BC_OnHandByLocation
-	lineageTag: 2c4750c8-a482-4387-841b-2efbb729c62a
+	lineageTag: b6652337-c136-4b34-b37a-97912ab4a7cd
 
 	column itemNo
 		dataType: string
-		lineageTag: d09069ec-80e6-43ab-ad4b-76478c24e215
+		lineageTag: 004d7124-3624-47b3-af84-9efef9f824f9
 		summarizeBy: none
 		sourceColumn: itemNo
 
@@ -11,7 +11,7 @@ table BC_OnHandByLocation
 
 	column variantCode
 		dataType: string
-		lineageTag: 06b178e2-28a5-4ba8-a86b-c10aac77523b
+		lineageTag: 23a53935-4c6f-4656-970f-ec5449977dd3
 		summarizeBy: none
 		sourceColumn: variantCode
 
@@ -19,7 +19,7 @@ table BC_OnHandByLocation
 
 	column locationCode
 		dataType: string
-		lineageTag: 32f9e193-292d-4967-bd14-fca9ee7cda3b
+		lineageTag: 77ef2710-2941-4d49-ac2a-3994d9cd09be
 		summarizeBy: none
 		sourceColumn: locationCode
 
@@ -27,7 +27,7 @@ table BC_OnHandByLocation
 
 	column quantityBase
 		dataType: double
-		lineageTag: 8cc8628e-af40-45bd-b2da-7053576d8381
+		lineageTag: cd44a807-1d62-49a3-a7e5-331e6a18ff25
 		summarizeBy: sum
 		sourceColumn: quantityBase
 
@@ -37,7 +37,7 @@ table BC_OnHandByLocation
 
 	column partNo
 		dataType: string
-		lineageTag: ef012702-c764-4932-91d3-97673a40716b
+		lineageTag: fef7fd34-6135-493e-9af3-00562ee56a42
 		summarizeBy: none
 		sourceColumn: partNo
 
@@ -45,7 +45,7 @@ table BC_OnHandByLocation
 
 	column description
 		dataType: string
-		lineageTag: bf767bf2-759c-42f3-892b-32831782d8ee
+		lineageTag: efc266c5-fef7-4d6a-9cc2-1291a59c2b43
 		summarizeBy: none
 		sourceColumn: description
 
@@ -53,7 +53,7 @@ table BC_OnHandByLocation
 
 	column itemCategory
 		dataType: string
-		lineageTag: 4a654734-cb24-4244-b633-3a82598791e5
+		lineageTag: 3d743a4d-f5c7-4ca7-8ffe-99de6ba77290
 		summarizeBy: none
 		sourceColumn: itemCategory
 
@@ -61,7 +61,7 @@ table BC_OnHandByLocation
 
 	column unitCost
 		dataType: double
-		lineageTag: 56358ce6-f5ee-4ef6-a5c2-fc5d2a78ba38
+		lineageTag: 0861aad1-b474-4550-9b71-097388f1931a
 		summarizeBy: sum
 		sourceColumn: unitCost
 
@@ -71,7 +71,7 @@ table BC_OnHandByLocation
 
 	column commonItemNo
 		dataType: string
-		lineageTag: b9ded948-9a37-4c87-969a-f49e901a0589
+		lineageTag: b9307444-7c3e-4157-8bd9-5dd0e8829a0a
 		summarizeBy: none
 		sourceColumn: commonItemNo
 
@@ -79,7 +79,7 @@ table BC_OnHandByLocation
 
 	column shelfNo
 		dataType: string
-		lineageTag: 33aafc34-3403-4040-a61b-361294fb4c07
+		lineageTag: 8dd8b205-dad3-47d5-88f1-26531e2e72d6
 		summarizeBy: none
 		sourceColumn: shelfNo
 
@@ -87,7 +87,7 @@ table BC_OnHandByLocation
 
 	column ETag
 		dataType: string
-		lineageTag: 7db22fe8-caf9-4140-9a9a-84f312205e28
+		lineageTag: c99f20fd-7cd0-4437-895d-02554536dc57
 		summarizeBy: none
 		sourceColumn: ETag
 
@@ -102,7 +102,7 @@ table BC_OnHandByLocation
 				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
 				    Company = Envirnoment{[Name=BC_Company]}[Data],
 				    WebServices = Company{[Name="WebServices"]}[Data],
-				    Table = WebServices{[Name="cossOnHandByLocation",Signature="table"]}[Data]
+				    Table = WebServices{[Name="cossOnHandByLocations",Signature="table"]}[Data]
 				in
 				    Table
 

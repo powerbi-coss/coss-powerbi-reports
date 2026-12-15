@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "9980a62d3b53b2e48628",
   "position": {
     "x": 15.953978906999042,
@@ -20,15 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PBI_PhantomWOs"
+                      "Entity": "PBI_WOTranHist"
                     }
                   },
-                  "Property": "WO"
+                  "Property": "WorkOrder"
                 }
               },
-              "queryRef": "PBI_PhantomWOs.WO",
-              "nativeQueryRef": "WO",
-              "active": true
+              "queryRef": "PBI_WOTranHist.WorkOrder",
+              "nativeQueryRef": "Work Order",
+              "active": true,
+              "displayName": "Work Order"
             }
           ]
         }

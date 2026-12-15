@@ -1,0 +1,446 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c4dcf983ad4cada708ea",
+  "position": {
+    "x": 54.515205962600653,
+    "y": 72.232647900445869,
+    "z": 12000,
+    "height": 606.48166633393225,
+    "width": 744.13256138949885,
+    "tabOrder": 23002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "documentNo"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.documentNo",
+              "nativeQueryRef": "Document No",
+              "displayName": "Document No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "partNo"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.partNo",
+              "nativeQueryRef": "Part_#",
+              "displayName": "Part_#"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.description",
+              "nativeQueryRef": "Description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "buyFromVendorNo"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.buyFromVendorNo",
+              "nativeQueryRef": "Vendor",
+              "displayName": "Vendor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "expectedReceiptDate"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.expectedReceiptDate",
+              "nativeQueryRef": "Expt. Receipt Date",
+              "displayName": "Expt. Receipt Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "postingDate"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.postingDate",
+              "nativeQueryRef": "Posted Date",
+              "displayName": "Posted Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                    }
+                  },
+                  "Property": "Calculation (Days)"
+                }
+              },
+              "queryRef": "BC_PostedPurchaseReceiptLinesforSM.Calculation (Days)",
+              "nativeQueryRef": "Calculation (Days)",
+              "displayName": "Late Posted (Days)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+                        }
+                      },
+                      "Property": "quantity"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(BC_PostedPurchaseReceiptLinesforSM.quantity)",
+              "nativeQueryRef": "Qty",
+              "displayName": "Qty"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00828F'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CEE3E6'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "307.12285001675156D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PBI_ManInvAnalysis.Description)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "171.18374558303887D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PBI_ManInvAnalysis.#Projected Stock Level"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(PBI_ManInvAnalysis.BC_Items_Qty.Qty_on_Sales_Order)"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Items List'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportSectionab8c8ccd08a64e3711ab'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "divider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'This list is to show '"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "customizeSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "15c5d109a2279485ec8d",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BC_PostedPurchaseReceiptLinesforSM"
+              }
+            },
+            "Property": "Order_No"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

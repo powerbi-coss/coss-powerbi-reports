@@ -551,6 +551,14 @@ table PBI_WorkOrderHeader
 
 		annotation SummarizationSetBy = Automatic
 
+	column Comment
+		dataType: string
+		lineageTag: c07b3126-0e41-42b3-b1b4-6d9563a75989
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
 	hierarchy 'Create Date Hierarchy'
 		lineageTag: e2f08bd2-e40a-4b17-870d-60129b7a5884
 

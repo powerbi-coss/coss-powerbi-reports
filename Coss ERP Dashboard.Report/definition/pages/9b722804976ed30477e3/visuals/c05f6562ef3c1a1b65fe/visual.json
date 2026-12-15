@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "c05f6562ef3c1a1b65fe",
   "position": {
     "x": 16.524329692154915,
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PBI_ManInvAnalysis (2)"
+                      "Entity": "PBI_ManInvAnalysis"
                     }
                   },
                   "Property": "BC_Items_Qty.Item_Category_Code"
                 }
               },
-              "queryRef": "PBI_ManInvAnalysis (2).BC_Items_Qty.Item_Category_Code",
+              "queryRef": "PBI_ManInvAnalysis.BC_Items_Qty.Item_Category_Code",
               "nativeQueryRef": "Item Category Code",
               "active": true,
               "displayName": "Item Category Code"

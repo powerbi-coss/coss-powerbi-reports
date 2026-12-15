@@ -551,7 +551,7 @@ table BC_SalesInvoiceLine
 
 	column cossPlannedDeliveryDate
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 89f17847-f979-48dc-90b2-04062f3d62d6
 		summarizeBy: none
 		sourceColumn: cossPlannedDeliveryDate
@@ -653,6 +653,14 @@ table BC_SalesInvoiceLine
 
 		annotation SummarizationSetBy = Automatic
 
+	column shipToState
+		dataType: string
+		lineageTag: 51e4cbff-f4b1-4097-b44e-c39f9235d8e6
+		summarizeBy: none
+		sourceColumn: shipToState
+
+		annotation SummarizationSetBy = Automatic
+
 	partition BC_SalesInvoiceLine = m
 		mode: import
 		queryGroup: 'Business Central'
@@ -669,9 +677,11 @@ table BC_SalesInvoiceLine
 				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Multiplication",{{"Multiplication", "Direct Cost"}}),
 				    #"Cleaned Text" = Table.TransformColumns(#"Renamed Columns",{{"DocumentNo", Text.Clean, type text}}),
 				    #"Trimmed Text" = Table.TransformColumns(#"Cleaned Text",{{"DocumentNo", Text.Trim, type text}}),
-				    #"Renamed Columns1" = Table.RenameColumns(#"Trimmed Text",{{"deliveryStatus", "Delivery Status"}, {"delayDays", "Delay Days"}})
+				    #"Renamed Columns1" = Table.RenameColumns(#"Trimmed Text",{{"deliveryStatus", "Delivery Status"}, {"delayDays", "Delay Days"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns1", {"orderNo"}, BC_SalesOrder, {"number"}, "BC_SalesOrder", JoinKind.LeftOuter),
+				    #"Expanded BC_SalesOrder" = Table.ExpandTableColumn(#"Merged Queries", "BC_SalesOrder", {"shipToState"}, {"shipToState"})
 				in
-				    #"Renamed Columns1"
+				    #"Expanded BC_SalesOrder"
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -1,43 +1,59 @@
 table BC_OnHandByBinLocation
-	lineageTag: d03a0c29-af04-4ca4-903f-f9f5160bb4a6
+	isHidden
+	lineageTag: f4667ecf-0e10-4e26-a515-e617d2b3792e
 
 	column itemNo
 		dataType: string
-		lineageTag: 69781a7a-3549-4a24-bbea-502f849f38a1
+		isHidden
+		lineageTag: 6d127012-175f-4491-8116-d688c8efc457
 		summarizeBy: none
 		sourceColumn: itemNo
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column variantCode
 		dataType: string
-		lineageTag: f7ed6cf8-5295-4c30-a989-5ad5f1af2d7b
+		isHidden
+		lineageTag: e7c53149-296a-469f-9370-bd21a6c7766c
 		summarizeBy: none
 		sourceColumn: variantCode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column locationCode
 		dataType: string
-		lineageTag: 2234a5d8-83db-49cc-acc7-3e9f57c36a25
+		isHidden
+		lineageTag: 991cf04f-3d65-43a0-802c-7d0067c3064c
 		summarizeBy: none
 		sourceColumn: locationCode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column binCode
 		dataType: string
-		lineageTag: f4ce58bf-bbc5-42a2-b1d6-a4198371dc16
+		isHidden
+		lineageTag: 5bf2c4b6-a2ce-4bf8-84d4-ef050029681f
 		summarizeBy: none
 		sourceColumn: binCode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column quantityBase
 		dataType: double
-		lineageTag: ef9a457f-3145-4f13-9b34-295c6f8d5cfa
+		isHidden
+		lineageTag: b8ccc46b-2c63-4a18-aece-dbef72cdf1d7
 		summarizeBy: sum
 		sourceColumn: quantityBase
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -45,41 +61,56 @@ table BC_OnHandByBinLocation
 
 	column zoneCode
 		dataType: string
-		lineageTag: 5d4ce118-4fbd-4712-94ba-36eeece78ba6
+		isHidden
+		lineageTag: 3c3484da-cc9f-46ed-8f99-d1571a40b9a3
 		summarizeBy: none
 		sourceColumn: zoneCode
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column partNo
 		dataType: string
-		lineageTag: 1a04dd09-fbb1-4790-b05a-ce443c2d0642
+		isHidden
+		lineageTag: 1fba0caf-b15b-46d8-8d69-63523eb0bce6
 		summarizeBy: none
 		sourceColumn: partNo
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column description
 		dataType: string
-		lineageTag: 5b65bbd4-6231-4c06-b35f-6d614053fab4
+		isHidden
+		lineageTag: d5fef855-8ecf-4bff-ad09-514a35b24ab3
 		summarizeBy: none
 		sourceColumn: description
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column itemCategory
 		dataType: string
-		lineageTag: ade424ba-b1b5-4e88-bb1b-7a1709c658fc
+		isHidden
+		lineageTag: 3f91dd7c-b8b1-4da5-9e6c-435f02011507
 		summarizeBy: none
 		sourceColumn: itemCategory
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column unitCost
 		dataType: double
-		lineageTag: 246dfba4-89de-4863-814f-b369a3b8aa3c
+		isHidden
+		lineageTag: e479af2b-8127-4acc-b3c0-d201ade33709
 		summarizeBy: sum
 		sourceColumn: unitCost
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -87,25 +118,34 @@ table BC_OnHandByBinLocation
 
 	column commonItemNo
 		dataType: string
-		lineageTag: 8603ce5f-8977-495f-b0fc-eb0253d58485
+		isHidden
+		lineageTag: 6a5f5f95-a35f-4347-9b5e-3fa67a13e40a
 		summarizeBy: none
 		sourceColumn: commonItemNo
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column shelfNo
 		dataType: string
-		lineageTag: 049bbcab-3246-454b-b81f-5ed84460313e
+		isHidden
+		lineageTag: bdeeb3d5-a764-45f1-a8c6-7a67b00edc85
 		summarizeBy: none
 		sourceColumn: shelfNo
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column ETag
 		dataType: string
-		lineageTag: 19b26a21-f89d-47ba-9055-144a1d6c1b48
+		isHidden
+		lineageTag: 084b228c-4672-43e6-87a9-54ff345157a9
 		summarizeBy: none
 		sourceColumn: ETag
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -118,9 +158,11 @@ table BC_OnHandByBinLocation
 				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
 				    Company = Envirnoment{[Name=BC_Company]}[Data],
 				    WebServices = Company{[Name="WebServices"]}[Data],
-				    Table = WebServices{[Name="cossOnHandByBinLocation",Signature="table"]}[Data]
+				    Table = WebServices{[Name="cossOnHandByBinLocations",Signature="table"]}[Data]
 				in
 				    Table
+
+	changedProperty = IsHidden
 
 	annotation PBI_NavigationStepName = Navigation
 

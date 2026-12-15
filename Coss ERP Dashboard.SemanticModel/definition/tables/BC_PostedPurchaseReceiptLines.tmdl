@@ -1,404 +1,6 @@
 table BC_PostedPurchaseReceiptLines
 	lineageTag: c3bc2c60-df90-4128-ad51-4d1f123422aa
 
-	column Document_No
-		dataType: string
-		lineageTag: fadb5bae-a6dc-444b-968a-b0f0712e0ab4
-		summarizeBy: none
-		sourceColumn: Document_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column COSS_Buy_from_Vendor_Name
-		dataType: string
-		lineageTag: 66d57d4d-4337-407c-bc48-dd343de67f41
-		summarizeBy: none
-		sourceColumn: COSS_Buy_from_Vendor_Name
-
-		annotation SummarizationSetBy = Automatic
-
-	column Line_No
-		dataType: int64
-		formatString: 0
-		lineageTag: 3259ba04-a823-4743-a49a-4d2d7feb46ed
-		summarizeBy: sum
-		sourceColumn: Line_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Buy_from_Vendor_No
-		dataType: string
-		lineageTag: ccceecc6-ce5d-4a61-8792-6a4513e7aec9
-		summarizeBy: none
-		sourceColumn: Buy_from_Vendor_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Type
-		dataType: string
-		lineageTag: bbba85da-5cb3-4b7c-b380-918c26716c45
-		summarizeBy: none
-		sourceColumn: Type
-
-		annotation SummarizationSetBy = Automatic
-
-	column No
-		dataType: string
-		lineageTag: e039819d-9c52-4596-b26b-8294a4df4848
-		summarizeBy: none
-		sourceColumn: No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Part_#
-		dataType: string
-		lineageTag: a2e1372a-2171-4835-80d0-3112d684cd42
-		summarizeBy: none
-		sourceColumn: Part_#
-
-		annotation SummarizationSetBy = Automatic
-
-	column Variant_Code
-		dataType: string
-		lineageTag: 59c19798-6d49-49eb-acda-d0d9d4868e24
-		summarizeBy: none
-		sourceColumn: Variant_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Description
-		dataType: string
-		lineageTag: b67c530f-4a5f-4987-9bf2-3117d8126115
-		summarizeBy: none
-		sourceColumn: Description
-
-		annotation SummarizationSetBy = Automatic
-
-	column Description_2
-		dataType: string
-		lineageTag: 87802fcb-da6d-4790-8c72-6b70896948a3
-		summarizeBy: none
-		sourceColumn: Description_2
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_1_Code
-		dataType: string
-		lineageTag: c712dfbf-aa95-4836-bf26-e82cc3423fd0
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_1_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_2_Code
-		dataType: string
-		lineageTag: a43efa0a-68fe-4530-bf61-be8f5100e9a9
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_2_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Location_Code
-		dataType: string
-		lineageTag: 1b63b35b-55de-4658-8d8b-2e65f092ce82
-		summarizeBy: none
-		sourceColumn: Location_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Quantity
-		dataType: double
-		lineageTag: 0014d5e3-8c35-4682-9173-33c1ccbd3ba1
-		summarizeBy: sum
-		sourceColumn: Quantity
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Serial_No
-		dataType: string
-		lineageTag: 7c02ad7c-36a7-4d75-a723-0f20a54b5303
-		summarizeBy: none
-		sourceColumn: Serial_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Direct_Unit_Cost
-		dataType: double
-		lineageTag: 03fcaf71-2caf-48ad-84fc-0b7b4cef90fd
-		summarizeBy: sum
-		sourceColumn: Direct_Unit_Cost
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Received_Amount
-		dataType: double
-		lineageTag: 990190a0-842c-44ed-8957-ca321873017f
-		summarizeBy: sum
-		sourceColumn: Received_Amount
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Qty_Rcd_Not_Invoiced
-		dataType: double
-		lineageTag: 340cf2ff-736e-428f-88e5-1a9d8a85f780
-		summarizeBy: sum
-		sourceColumn: Qty_Rcd_Not_Invoiced
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Unbilled_Amount
-		dataType: double
-		lineageTag: 834bd4ff-462a-490c-aeaf-7a0d4d18dc4e
-		summarizeBy: sum
-		sourceColumn: Unbilled_Amount
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Posted_Date
-		dataType: dateTime
-		formatString: Short Date
-		lineageTag: 5f8dedaa-6be4-463e-8981-d140f37674d6
-		summarizeBy: none
-		sourceColumn: Posted_Date
-
-		variation Variation
-			isDefault
-			relationship: 88dadf31-7eda-4c85-b391-bfe1472df899
-			defaultHierarchy: LocalDateTable_e9e27e26-b11c-43fd-84ee-d31f0d52ff8a.'Date Hierarchy'
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
-	column Unit_of_Measure_Code
-		dataType: string
-		lineageTag: a53e436e-4d48-46d7-8301-4a7f1996c797
-		summarizeBy: none
-		sourceColumn: Unit_of_Measure_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Unit_of_Measure
-		dataType: string
-		lineageTag: 6b0e0bf9-e64f-410f-b66b-82a1581af43a
-		summarizeBy: none
-		sourceColumn: Unit_of_Measure
-
-		annotation SummarizationSetBy = Automatic
-
-	column Appl_to_Item_Entry
-		dataType: int64
-		formatString: 0
-		lineageTag: 108958b5-f497-4ae1-b379-65a47df647fc
-		summarizeBy: sum
-		sourceColumn: Appl_to_Item_Entry
-
-		annotation SummarizationSetBy = Automatic
-
-	column Order_No
-		dataType: string
-		lineageTag: b6401cdd-9cdb-49ac-a59d-4ad0b7e982b9
-		summarizeBy: none
-		sourceColumn: Order_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Job_No
-		dataType: string
-		lineageTag: 3fc0a6c8-7715-45ab-8772-c9d9a47f45c8
-		summarizeBy: none
-		sourceColumn: Job_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Prod_Order_No
-		dataType: string
-		lineageTag: bd76b2a2-ee73-4d5c-9ace-87ffb11acd4d
-		summarizeBy: none
-		sourceColumn: Prod_Order_No
-
-		annotation SummarizationSetBy = Automatic
-
-	column Expected_Receipt_Date
-		dataType: dateTime
-		formatString: Long Date
-		lineageTag: 503b2775-a325-4b25-b43e-d17dcf7b1518
-		summarizeBy: none
-		sourceColumn: Expected_Receipt_Date
-
-		variation Variation
-			isDefault
-			relationship: d0e68ca8-9389-472b-b8b2-5b9a24940839
-			defaultHierarchy: LocalDateTable_c2616e83-b3ed-409c-bb42-6e68ed07621d.'Date Hierarchy'
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
-	column Quantity_Invoiced
-		dataType: double
-		lineageTag: 621d59b8-fff1-4643-bb32-9ef79c461cd8
-		summarizeBy: sum
-		sourceColumn: Quantity_Invoiced
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Shortcut_Dimension_3_Code
-		dataType: string
-		lineageTag: 5253a6e0-6503-4363-8e09-4ba065e1092e
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_3_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_4_Code
-		dataType: string
-		lineageTag: 16919a00-4072-459f-9452-3f4b3149afe2
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_4_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_5_Code
-		dataType: string
-		lineageTag: 66757e09-f498-4f3d-a4e9-9c414b586653
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_5_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_6_Code
-		dataType: string
-		lineageTag: beedefc3-26c7-4e12-a900-ccc1110718e8
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_6_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_7_Code
-		dataType: string
-		lineageTag: 3ff9e59c-41e3-4eef-a595-c1376582d80e
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_7_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_8_Code
-		dataType: string
-		lineageTag: dc1e7b5b-6d34-4cbe-a988-313b3f200df1
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_8_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_9_Code
-		dataType: string
-		lineageTag: e93feb26-1127-4368-83e8-4fc018e756ea
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_9_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_10_Code
-		dataType: string
-		lineageTag: b83b4c8b-782e-4b75-94c0-cbd4fbff5e37
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_10_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_11_Code
-		dataType: string
-		lineageTag: d4e025f2-8e18-479f-bbdf-414736f99c77
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_11_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_12_Code
-		dataType: string
-		lineageTag: a7190c5a-51a2-45da-b5ea-d226a43e63f5
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_12_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_13_Code
-		dataType: string
-		lineageTag: ca6339c1-b500-48d4-a4de-1876f14915b0
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_13_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_14_Code
-		dataType: string
-		lineageTag: c412d0cc-5c96-460c-b9e0-7e0bc15a18aa
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_14_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_15_Code
-		dataType: string
-		lineageTag: 7ceee1ea-f73d-4b6d-96c7-3aaa658a1df4
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_15_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_16_Code
-		dataType: string
-		lineageTag: 2fadcbbb-d0a9-4c18-9320-370da56333fb
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_16_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_17_Code
-		dataType: string
-		lineageTag: ae7c48a5-1f53-4e01-b460-09a8dba2aebc
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_17_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_18_Code
-		dataType: string
-		lineageTag: 7603d1db-987f-40da-8bf5-395227431c66
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_18_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_19_Code
-		dataType: string
-		lineageTag: 1f5c863a-79c6-4cd6-88b5-68630e94b46f
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_19_Code
-
-		annotation SummarizationSetBy = Automatic
-
-	column Shortcut_Dimension_20_Code
-		dataType: string
-		lineageTag: 5a5ab530-9c3f-4cc2-bbf9-ae68d83854be
-		summarizeBy: none
-		sourceColumn: Shortcut_Dimension_20_Code
-
-		annotation SummarizationSetBy = Automatic
-
 	column ETag
 		dataType: string
 		lineageTag: a7592dad-196b-43f6-88d6-cc689c5d3ffb
@@ -407,68 +9,1286 @@ table BC_PostedPurchaseReceiptLines
 
 		annotation SummarizationSetBy = Automatic
 
-	column Plate_Width
+	column documentNo
 		dataType: string
-		lineageTag: 90b3ee14-00d8-4909-b474-b97b8612dc71
+		lineageTag: 426c5052-faca-4702-9caa-e89f0951183e
 		summarizeBy: none
-		sourceColumn: Plate_Width
+		sourceColumn: documentNo
 
 		annotation SummarizationSetBy = Automatic
 
-	column Plate_Length
-		dataType: string
-		lineageTag: 6cc4de24-86bb-49ba-89d5-3f274db594a0
-		summarizeBy: none
-		sourceColumn: Plate_Length
+	column lineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 09ed4e2f-18d8-4f24-8d1c-a26abfb1c175
+		summarizeBy: sum
+		sourceColumn: lineNo
 
 		annotation SummarizationSetBy = Automatic
 
-	column Plate_THK
+	column buyFromVendorNo
 		dataType: string
-		lineageTag: 1afe46f3-be72-451f-a53a-039580af302f
+		lineageTag: c316c30d-40b4-461e-bda3-40e5fcd87494
 		summarizeBy: none
-		sourceColumn: Plate_THK
+		sourceColumn: buyFromVendorNo
 
 		annotation SummarizationSetBy = Automatic
 
-	column Plate_Qty_Pcs
+	column buyFromVendorName
 		dataType: string
-		lineageTag: d6247e25-b376-45b0-81ea-966363204b27
+		lineageTag: 8a341ae4-d14c-4e61-88c3-ccb142cd24fb
 		summarizeBy: none
-		sourceColumn: Plate_Qty_Pcs
+		sourceColumn: buyFromVendorName
 
 		annotation SummarizationSetBy = Automatic
 
-	column Plate_Height
+	column type
 		dataType: string
-		lineageTag: 73942ef5-ba41-4919-b7b2-d8b895fa06bd
+		lineageTag: 2f6ace57-c4f0-43e5-a5af-df4bccdf73cf
 		summarizeBy: none
-		sourceColumn: Plate_Height
+		sourceColumn: type
 
 		annotation SummarizationSetBy = Automatic
 
-	column Plate_Diameter
+	column no
 		dataType: string
-		lineageTag: fb0c1c74-4729-4ad7-aca9-3b1c8f781eb5
+		lineageTag: f38f0492-a849-430e-909c-8e48ca8d2301
 		summarizeBy: none
-		sourceColumn: Plate_Diameter
+		sourceColumn: no
 
 		annotation SummarizationSetBy = Automatic
 
-	column Vendor_Shipment_No
+	column partNo
 		dataType: string
-		lineageTag: 086cdf04-e14f-4d57-bbc6-e5c866ed14af
+		lineageTag: 02012823-6f01-4384-8ab4-e322b462f29a
 		summarizeBy: none
-		sourceColumn: Vendor_Shipment_No
+		sourceColumn: partNo
 
 		annotation SummarizationSetBy = Automatic
 
-	column EUDR_Relevant
+	column locationCode
+		dataType: string
+		lineageTag: 7c30e1a5-f78d-4585-a3d4-264e65e34cbf
+		summarizeBy: none
+		sourceColumn: locationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column postingGroup
+		dataType: string
+		lineageTag: 6d76ae1a-f342-43c4-96e7-0c215bc9042d
+		summarizeBy: none
+		sourceColumn: postingGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column expectedReceiptDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 86a3d900-cf75-4bd8-a4f5-8b25b75958cc
+		summarizeBy: none
+		sourceColumn: expectedReceiptDate
+
+		variation Variation
+			isDefault
+			relationship: 7d3020f1-7eee-4c77-bfc8-48b561a9ede4
+			defaultHierarchy: LocalDateTable_481e488e-0420-401c-bfa4-03beec66408d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column description
+		dataType: string
+		lineageTag: d4362b49-e752-4fbd-ad21-d8ec3c84a74a
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column description2
+		dataType: string
+		lineageTag: 89adef63-5813-4010-8e4f-af87b257924a
+		summarizeBy: none
+		sourceColumn: description2
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitOfMeasure
+		dataType: string
+		lineageTag: 11c4befb-0374-42e1-90ee-8107f4361c0e
+		summarizeBy: none
+		sourceColumn: unitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: 4633fb95-fbac-4b24-a468-068c2bb30960
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column directUnitCost
+		dataType: double
+		lineageTag: 5de557d9-0b33-4a8f-ac39-e9a8ad6f76c7
+		summarizeBy: sum
+		sourceColumn: directUnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitCostLCY
+		dataType: double
+		lineageTag: fdc3fba7-e318-4857-9a6e-34e742d2d990
+		summarizeBy: sum
+		sourceColumn: unitCostLCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat
+		dataType: double
+		lineageTag: f0ab6b56-fc22-496f-8514-536f1c2c744b
+		summarizeBy: sum
+		sourceColumn: vat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lineDiscount
+		dataType: double
+		lineageTag: 472e5aaf-3acd-49c3-8f73-5d290b005909
+		summarizeBy: sum
+		sourceColumn: lineDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitPriceLCY
+		dataType: double
+		lineageTag: 4708e98c-cf00-4cd6-90c4-09f363ad1307
+		summarizeBy: sum
+		sourceColumn: unitPriceLCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column allowInvoiceDisc
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 64c4f138-7f48-46ea-a71b-4260d30a6c8a
+		lineageTag: d6302cda-9c3a-4811-a73e-56a5c9facd28
 		summarizeBy: none
-		sourceColumn: EUDR_Relevant
+		sourceColumn: allowInvoiceDisc
+
+		annotation SummarizationSetBy = Automatic
+
+	column grossWeight
+		dataType: double
+		lineageTag: 16b4b91a-f910-4a15-86de-650c3255b6f0
+		summarizeBy: sum
+		sourceColumn: grossWeight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column netWeight
+		dataType: double
+		lineageTag: a5bfcd3f-8530-41df-9c1a-1cfe904f7a30
+		summarizeBy: sum
+		sourceColumn: netWeight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitsPerParcel
+		dataType: double
+		lineageTag: 86e9ae74-3bf8-4abf-ad48-b77c4c1247d0
+		summarizeBy: sum
+		sourceColumn: unitsPerParcel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitVolume
+		dataType: double
+		lineageTag: c187e0f1-ef16-47c7-a958-70a388aca45d
+		summarizeBy: sum
+		sourceColumn: unitVolume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column applToItemEntry
+		dataType: int64
+		formatString: 0
+		lineageTag: 80fdcf63-fea3-4f89-889b-9f400d129e42
+		summarizeBy: sum
+		sourceColumn: applToItemEntry
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemRcptEntryNo
+		dataType: int64
+		formatString: 0
+		lineageTag: fb427817-2202-4563-b534-a6553b6bc17b
+		summarizeBy: sum
+		sourceColumn: itemRcptEntryNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension1Code
+		dataType: string
+		lineageTag: e245e0cf-bbd5-461a-9e16-cecd356f2634
+		summarizeBy: none
+		sourceColumn: shortcutDimension1Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension2Code
+		dataType: string
+		lineageTag: 6f1a4394-43be-449a-9fb4-3d5ee84f4a61
+		summarizeBy: none
+		sourceColumn: shortcutDimension2Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobNo
+		dataType: string
+		lineageTag: 16beb955-3559-4f77-94cd-65c0551bc864
+		summarizeBy: none
+		sourceColumn: jobNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column indirectCost
+		dataType: double
+		lineageTag: 478073bf-70bf-48db-a2f4-3a74b36ac500
+		summarizeBy: sum
+		sourceColumn: indirectCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qtyRcdNotInvoiced
+		dataType: double
+		lineageTag: 3717fc9a-18aa-49b7-9582-300f2b486cc6
+		summarizeBy: sum
+		sourceColumn: qtyRcdNotInvoiced
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantityInvoiced
+		dataType: double
+		lineageTag: 27d1756f-d949-4f07-9d25-1155710b0487
+		summarizeBy: sum
+		sourceColumn: quantityInvoiced
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column orderNo
+		dataType: string
+		lineageTag: db1af09b-d343-497a-b4ee-a8a73824a468
+		summarizeBy: none
+		sourceColumn: orderNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: d6bcb784-24d1-4baf-a222-506d9b36fceb
+		summarizeBy: sum
+		sourceColumn: orderLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column payToVendorNo
+		dataType: string
+		lineageTag: 91efb73a-73f9-4ee8-9cb4-e5242dbd155a
+		summarizeBy: none
+		sourceColumn: payToVendorNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendorItemNo
+		dataType: string
+		lineageTag: 7d2e4a1e-a2af-4c98-8b17-536ae8c39cc4
+		summarizeBy: none
+		sourceColumn: vendorItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesOrderNo
+		dataType: string
+		lineageTag: 5ffde785-1724-450a-9413-092db91f0a1e
+		summarizeBy: none
+		sourceColumn: salesOrderNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesOrderLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ee288f8-3d0c-44a1-a8f8-a4cb7c7543c5
+		summarizeBy: sum
+		sourceColumn: salesOrderLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column genBusPostingGroup
+		dataType: string
+		lineageTag: 9bbabebd-7583-484b-aa47-674d2f415ae7
+		summarizeBy: none
+		sourceColumn: genBusPostingGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column genProdPostingGroup
+		dataType: string
+		lineageTag: bf2b8754-7071-4575-ba52-cbdef2b4c4ea
+		summarizeBy: none
+		sourceColumn: genProdPostingGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column vatCalculationType
+		dataType: string
+		lineageTag: 393088b2-af64-4e3c-aa1e-141e99fd2c3f
+		summarizeBy: none
+		sourceColumn: vatCalculationType
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactionType
+		dataType: string
+		lineageTag: 4f96e4fa-4a4e-4d4b-af43-a390c8785140
+		summarizeBy: none
+		sourceColumn: transactionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column transportMethod
+		dataType: string
+		lineageTag: a1b311af-0ec4-465e-827f-ebdf5fc802e7
+		summarizeBy: none
+		sourceColumn: transportMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column attachedToLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 88b65de2-d494-4706-b765-48e19ad06ce7
+		summarizeBy: sum
+		sourceColumn: attachedToLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column entryPoint
+		dataType: string
+		lineageTag: de466d9a-46cd-47ca-b5fa-cd5ba6c9be17
+		summarizeBy: none
+		sourceColumn: entryPoint
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: 05f4872c-2fe8-4dd6-a262-81f90ad4e8c5
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactionSpecification
+		dataType: string
+		lineageTag: 153486dd-3f8c-40a7-b1da-fc05b1bae768
+		summarizeBy: none
+		sourceColumn: transactionSpecification
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxAreaCode
+		dataType: string
+		lineageTag: b51a9f52-acc2-45ca-b36c-8e5de13eb46e
+		summarizeBy: none
+		sourceColumn: taxAreaCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxLiable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f23b37e9-7eb9-4633-a74b-84090ec89709
+		summarizeBy: none
+		sourceColumn: taxLiable
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxGroupCode
+		dataType: string
+		lineageTag: 5b5c327a-5a92-4b54-a523-faab0a0cca0e
+		summarizeBy: none
+		sourceColumn: taxGroupCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column useTax
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47aaa015-a707-48b1-9201-5ff2d61dd623
+		summarizeBy: none
+		sourceColumn: useTax
+
+		annotation SummarizationSetBy = Automatic
+
+	column vatBusPostingGroup
+		dataType: string
+		lineageTag: 3d88a5a0-bd68-47dc-853a-232d30927dfb
+		summarizeBy: none
+		sourceColumn: vatBusPostingGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column vatProdPostingGroup
+		dataType: string
+		lineageTag: 1d21c1b3-09fe-43c8-9eb1-0ffafef72785
+		summarizeBy: none
+		sourceColumn: vatProdPostingGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column currencyCode
+		dataType: string
+		lineageTag: 32b2c670-9775-4743-abe9-3ce61c90f8d8
+		summarizeBy: none
+		sourceColumn: currencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column blanketOrderNo
+		dataType: string
+		lineageTag: c358d4cf-12ec-4544-bda3-cf486ae6d05b
+		summarizeBy: none
+		sourceColumn: blanketOrderNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column blanketOrderLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c6bf92d-4fb6-4d2e-bf8e-5d6bc05cd98f
+		summarizeBy: sum
+		sourceColumn: blanketOrderLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vatBaseAmount
+		dataType: double
+		lineageTag: e1d2af7a-0759-470e-b177-303961ecc91a
+		summarizeBy: sum
+		sourceColumn: vatBaseAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitCost
+		dataType: double
+		lineageTag: a1320bdc-8cae-4197-bb99-af3b9e531e03
+		summarizeBy: sum
+		sourceColumn: unitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column icPartnerRefType
+		dataType: string
+		lineageTag: 9fdee1e0-4b73-47b1-b88c-44ea96a1cddc
+		summarizeBy: none
+		sourceColumn: icPartnerRefType
+
+		annotation SummarizationSetBy = Automatic
+
+	column icPartnerReference
+		dataType: string
+		lineageTag: a5c3726c-cfa0-40aa-871c-af49c01b1a8d
+		summarizeBy: none
+		sourceColumn: icPartnerReference
+
+		annotation SummarizationSetBy = Automatic
+
+	column postingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa05396f-4c8d-4d59-aa59-dd30a71e9aad
+		summarizeBy: none
+		sourceColumn: postingDate
+
+		variation Variation
+			isDefault
+			relationship: 9f8a2501-0ba7-4c01-9688-261de61cae2f
+			defaultHierarchy: LocalDateTable_dfb330ab-9c0f-4da3-872b-e63b8d0badff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column icItemReferenceNo
+		dataType: string
+		lineageTag: c82b7515-53c1-4b38-8a17-b3bddc60237d
+		summarizeBy: none
+		sourceColumn: icItemReferenceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimensionSetID
+		dataType: int64
+		formatString: 0
+		lineageTag: f3e3c9e4-b0a1-4d5a-9064-ee8ee40a63b6
+		summarizeBy: count
+		sourceColumn: dimensionSetID
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobTaskNo
+		dataType: string
+		lineageTag: e90a3143-d233-4893-890f-435e43be36f4
+		summarizeBy: none
+		sourceColumn: jobTaskNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobLineType
+		dataType: string
+		lineageTag: b74cc08b-5b31-4af3-bb1e-9bffb0ccce9e
+		summarizeBy: none
+		sourceColumn: jobLineType
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobUnitPrice
+		dataType: double
+		lineageTag: 50587c2a-22cd-4ac0-862a-4eff716a757d
+		summarizeBy: sum
+		sourceColumn: jobUnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobTotalPrice
+		dataType: double
+		lineageTag: ff3084df-aff8-4940-b719-d227983953c2
+		summarizeBy: sum
+		sourceColumn: jobTotalPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobLineAmount
+		dataType: double
+		lineageTag: f672e6f4-74be-478a-9d6a-603d6206b5e8
+		summarizeBy: sum
+		sourceColumn: jobLineAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobLineDiscountAmount
+		dataType: double
+		lineageTag: f7c2ff4e-4a3a-4f82-a13d-9c3303b24959
+		summarizeBy: sum
+		sourceColumn: jobLineDiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobLineDiscount
+		dataType: double
+		lineageTag: 1eafdd9e-6279-4d59-914b-334f9f150432
+		summarizeBy: sum
+		sourceColumn: jobLineDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobUnitPriceLCY
+		dataType: double
+		lineageTag: 88904cb3-256c-4279-a4a9-93d257f7da39
+		summarizeBy: sum
+		sourceColumn: jobUnitPriceLCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobTotalPriceLCY
+		dataType: double
+		lineageTag: 56d716fc-b66b-474e-9cca-187bc07d1bb4
+		summarizeBy: sum
+		sourceColumn: jobTotalPriceLCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobLineAmountLCY
+		dataType: double
+		lineageTag: a08451cd-59e7-4cc7-b3e3-9d42f79e30db
+		summarizeBy: sum
+		sourceColumn: jobLineAmountLCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobLineDiscAmountLCY
+		dataType: double
+		lineageTag: 529b9f98-a00c-4b6a-b3c9-d05d090109eb
+		summarizeBy: sum
+		sourceColumn: jobLineDiscAmountLCY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobCurrencyFactor
+		dataType: double
+		lineageTag: 2b351650-ae5a-4b7f-8098-e0fb28ac863b
+		summarizeBy: sum
+		sourceColumn: jobCurrencyFactor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jobCurrencyCode
+		dataType: string
+		lineageTag: 35206ec6-fe64-4018-bb6e-a343656e30d0
+		summarizeBy: none
+		sourceColumn: jobCurrencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column prodOrderNo
+		dataType: string
+		lineageTag: 23fbe4cf-fd6d-480b-86be-46c2d3cf1519
+		summarizeBy: none
+		sourceColumn: prodOrderNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column variantCode
+		dataType: string
+		lineageTag: fd3eb9b6-2972-4260-a449-dd0aa291cfb1
+		summarizeBy: none
+		sourceColumn: variantCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column binCode
+		dataType: string
+		lineageTag: a584cc33-b3d8-4147-934f-afbb837badc4
+		summarizeBy: none
+		sourceColumn: binCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtyPerUnitOfMeasure
+		dataType: double
+		lineageTag: f721eac9-9fd2-4f29-b2d7-1c10ad10e440
+		summarizeBy: sum
+		sourceColumn: qtyPerUnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unitOfMeasureCode
+		dataType: string
+		lineageTag: 8654e820-aa76-4920-8222-c9a7c47b95db
+		summarizeBy: none
+		sourceColumn: unitOfMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantityBase
+		dataType: double
+		lineageTag: 2290362c-aedb-40c6-b3be-0ed734b7d9a7
+		summarizeBy: sum
+		sourceColumn: quantityBase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qtyInvoicedBase
+		dataType: double
+		lineageTag: 57e983a5-8f2a-46a9-8df0-de5096e689c8
+		summarizeBy: sum
+		sourceColumn: qtyInvoicedBase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column faPostingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 951ee8fc-06e4-4fd4-96ab-18b40583bfc4
+		summarizeBy: none
+		sourceColumn: faPostingDate
+
+		variation Variation
+			isDefault
+			relationship: 291fb698-3b45-4830-9789-9811e2d98c8e
+			defaultHierarchy: LocalDateTable_bcfb9c5e-ef19-4210-a1ee-3b03a074a4e3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column faPostingType
+		dataType: string
+		lineageTag: 860bf6b0-3c72-45f6-bf32-bb5d4210a0e2
+		summarizeBy: none
+		sourceColumn: faPostingType
+
+		annotation SummarizationSetBy = Automatic
+
+	column depreciationBookCode
+		dataType: string
+		lineageTag: 05a9a26d-7eee-4cd0-8e80-dc58559de673
+		summarizeBy: none
+		sourceColumn: depreciationBookCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column salvageValue
+		dataType: double
+		lineageTag: 078b10ed-9801-4a3c-8833-05d7d2a3a590
+		summarizeBy: sum
+		sourceColumn: salvageValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deprUntilFAPostingDate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0d8d0a03-e7be-4add-a42d-9f241d36b3a6
+		summarizeBy: none
+		sourceColumn: deprUntilFAPostingDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column deprAcquisitionCost
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 509cc3d9-505d-4e0c-914a-23e0297af90c
+		summarizeBy: none
+		sourceColumn: deprAcquisitionCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column maintenanceCode
+		dataType: string
+		lineageTag: f7d0b853-a1e8-41e7-bfee-30e8dcaa4693
+		summarizeBy: none
+		sourceColumn: maintenanceCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column insuranceNo
+		dataType: string
+		lineageTag: 91b8bd32-68e2-4569-99a4-08a2eb587a24
+		summarizeBy: none
+		sourceColumn: insuranceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column budgetedFANo
+		dataType: string
+		lineageTag: a3842079-3eec-4a35-bedd-41e92b1b0ac6
+		summarizeBy: none
+		sourceColumn: budgetedFANo
+
+		annotation SummarizationSetBy = Automatic
+
+	column duplicateInDepreciationBook
+		dataType: string
+		lineageTag: 957dc4f8-f8c0-49a8-8d8e-c5802f852f64
+		summarizeBy: none
+		sourceColumn: duplicateInDepreciationBook
+
+		annotation SummarizationSetBy = Automatic
+
+	column useDuplicationList
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a56b7a7d-2461-44c2-a219-c70c24c4c44c
+		summarizeBy: none
+		sourceColumn: useDuplicationList
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsibilityCenter
+		dataType: string
+		lineageTag: a4ab38ea-d70d-4e52-af42-eb2ba2baea45
+		summarizeBy: none
+		sourceColumn: responsibilityCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemCategoryCode
+		dataType: string
+		lineageTag: 8e8d8146-ec96-4cb1-b732-83c49b01f8d4
+		summarizeBy: none
+		sourceColumn: itemCategoryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column nonstock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 82734348-8dc0-4e1b-8471-a9f87d74d536
+		summarizeBy: none
+		sourceColumn: nonstock
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchasingCode
+		dataType: string
+		lineageTag: 575e4df8-a1ee-4ff7-8cda-82c59d75ae00
+		summarizeBy: none
+		sourceColumn: purchasingCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column specialOrderSalesNo
+		dataType: string
+		lineageTag: 4ab9d2f4-d61f-4078-a45e-235bc65088dd
+		summarizeBy: none
+		sourceColumn: specialOrderSalesNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column specialOrderSalesLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 992175b8-a09c-4943-a185-8838c1658b20
+		summarizeBy: sum
+		sourceColumn: specialOrderSalesLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemReferenceNo
+		dataType: string
+		lineageTag: b3260db8-1e0f-43df-9e55-ed5bd84cf5bc
+		summarizeBy: none
+		sourceColumn: itemReferenceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemReferenceUnitOfMeasure
+		dataType: string
+		lineageTag: 63cab24a-ea21-41a6-8ddb-8ef3f633a50a
+		summarizeBy: none
+		sourceColumn: itemReferenceUnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemReferenceType
+		dataType: string
+		lineageTag: 9d94db6f-5ea0-4c56-b643-8f992f9d3a3b
+		summarizeBy: none
+		sourceColumn: itemReferenceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemReferenceTypeNo
+		dataType: string
+		lineageTag: 5f9d5a24-dc18-4573-9122-45c2edbaa86b
+		summarizeBy: none
+		sourceColumn: itemReferenceTypeNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column requestedReceiptDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f47a5266-c3b3-4cd7-9ea5-5344de804a6b
+		summarizeBy: none
+		sourceColumn: requestedReceiptDate
+
+		variation Variation
+			isDefault
+			relationship: 0a3cdd97-ee63-4e97-ba29-671c20c1b738
+			defaultHierarchy: LocalDateTable_a0ac6951-abd4-4803-b1f1-165cdc984661.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column promisedReceiptDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ebbdd05-4b6b-424c-b917-942e9936b489
+		summarizeBy: none
+		sourceColumn: promisedReceiptDate
+
+		variation Variation
+			isDefault
+			relationship: 4085f78a-ba4d-4048-b656-9b0cddea4a21
+			defaultHierarchy: LocalDateTable_d76acf72-803a-414d-a8f3-2f8060f4923e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column leadTimeCalculation
+		dataType: string
+		lineageTag: e306395b-419b-4e7b-978b-52b0618b657f
+		summarizeBy: none
+		sourceColumn: leadTimeCalculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column inboundWhseHandlingTime
+		dataType: string
+		lineageTag: 0609614c-a884-4034-bdcb-f9deb6ad9ee7
+		summarizeBy: none
+		sourceColumn: inboundWhseHandlingTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column plannedReceiptDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6bf16fe5-82ce-4a9d-a22d-bfaa9479df33
+		summarizeBy: none
+		sourceColumn: plannedReceiptDate
+
+		variation Variation
+			isDefault
+			relationship: 34eef23b-277e-4683-9aa4-51656f5039c3
+			defaultHierarchy: LocalDateTable_1b265a88-805c-4d0a-a99a-8985deea6946.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1324de5d-217b-478f-959f-5dd64817aa3a
+		summarizeBy: none
+		sourceColumn: orderDate
+
+		variation Variation
+			isDefault
+			relationship: a556327e-3a26-4dae-b578-600af06edef2
+			defaultHierarchy: LocalDateTable_d856158b-f807-4ab9-86c7-b31bfe66258c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column itemChargeBaseAmount
+		dataType: double
+		lineageTag: fd7b35f0-9baf-41ea-bf37-bea4b7a85dd4
+		summarizeBy: sum
+		sourceColumn: itemChargeBaseAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column correction
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 460a8714-d6e0-482f-966e-baa7ae5c84c3
+		summarizeBy: none
+		sourceColumn: correction
+
+		annotation SummarizationSetBy = Automatic
+
+	column returnReasonCode
+		dataType: string
+		lineageTag: 47affb51-7a95-4aa9-a651-0e29e377761d
+		summarizeBy: none
+		sourceColumn: returnReasonCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column priceCalculationMethod
+		dataType: string
+		lineageTag: 2fb89fa2-70c0-4385-ac49-43f57315a398
+		summarizeBy: none
+		sourceColumn: priceCalculationMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column documentId
+		dataType: string
+		lineageTag: 4878b2c5-eec5-47a2-bd5f-3dff3c4d2d0b
+		summarizeBy: none
+		sourceColumn: documentId
+
+		annotation SummarizationSetBy = Automatic
+
+	column overReceiptQuantity
+		dataType: double
+		lineageTag: fc06e3c5-6458-431a-81ce-10ce5e2c99b0
+		summarizeBy: sum
+		sourceColumn: overReceiptQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column overReceiptCode2
+		dataType: string
+		lineageTag: 298359c4-3e73-4ac9-9530-3422b47c25f8
+		summarizeBy: none
+		sourceColumn: overReceiptCode2
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension3Code
+		dataType: string
+		lineageTag: 4bd00f0a-cdad-40b0-8c13-34779fd15503
+		summarizeBy: none
+		sourceColumn: shortcutDimension3Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension4Code
+		dataType: string
+		lineageTag: d808bfac-1923-4b2e-b615-0c052e961c64
+		summarizeBy: none
+		sourceColumn: shortcutDimension4Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension5Code
+		dataType: string
+		lineageTag: ddcbbd24-a259-4ed6-855a-624286284a78
+		summarizeBy: none
+		sourceColumn: shortcutDimension5Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension6Code
+		dataType: string
+		lineageTag: 0ccebb0b-b5be-480d-8d81-9a4798490989
+		summarizeBy: none
+		sourceColumn: shortcutDimension6Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension7Code
+		dataType: string
+		lineageTag: 1d7bb8fb-5177-4a72-b668-391a16dc9b3d
+		summarizeBy: none
+		sourceColumn: shortcutDimension7Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension8Code
+		dataType: string
+		lineageTag: 028187d1-2bed-44ca-96db-81f020e8265f
+		summarizeBy: none
+		sourceColumn: shortcutDimension8Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension9Code
+		dataType: string
+		lineageTag: e2b8953c-92c3-4c60-9ef1-d3ca8376e91b
+		summarizeBy: none
+		sourceColumn: shortcutDimension9Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension10Code
+		dataType: string
+		lineageTag: 225d69b8-1d20-4acb-800f-47e36e1daf6a
+		summarizeBy: none
+		sourceColumn: shortcutDimension10Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension11Code
+		dataType: string
+		lineageTag: ea5e98e3-bd3b-489e-96d4-a5958d7c58f5
+		summarizeBy: none
+		sourceColumn: shortcutDimension11Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension12Code
+		dataType: string
+		lineageTag: 0d07606a-a490-4ffd-911b-b3ad6f39cff1
+		summarizeBy: none
+		sourceColumn: shortcutDimension12Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension13Code
+		dataType: string
+		lineageTag: e3b0b8a0-1118-439b-925a-b6346263df10
+		summarizeBy: none
+		sourceColumn: shortcutDimension13Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension14Code
+		dataType: string
+		lineageTag: 9e04498e-5b87-4e5a-9c0a-5febc9124d6f
+		summarizeBy: none
+		sourceColumn: shortcutDimension14Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension15Code
+		dataType: string
+		lineageTag: ce5f41c2-c5a9-4e40-aa2a-9a0a8132d300
+		summarizeBy: none
+		sourceColumn: shortcutDimension15Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension16Code
+		dataType: string
+		lineageTag: 86f50505-9ebf-48af-9fdc-3f4a00117f3b
+		summarizeBy: none
+		sourceColumn: shortcutDimension16Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension17Code
+		dataType: string
+		lineageTag: b79ed6ed-a073-49e0-b277-2db7cae53d63
+		summarizeBy: none
+		sourceColumn: shortcutDimension17Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension18Code
+		dataType: string
+		lineageTag: 0417a2bb-d8ff-4dd7-85cf-f6ccfb1ff810
+		summarizeBy: none
+		sourceColumn: shortcutDimension18Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension19Code
+		dataType: string
+		lineageTag: 3056ec98-bdd7-4c2f-86d4-2d9cc32669cc
+		summarizeBy: none
+		sourceColumn: shortcutDimension19Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortcutDimension20Code
+		dataType: string
+		lineageTag: daf45bd2-533b-4754-8bc4-2854b313f6ef
+		summarizeBy: none
+		sourceColumn: shortcutDimension20Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column serialNo
+		dataType: string
+		lineageTag: a46abc2d-aaba-4b26-b7cf-d1657e3a62ef
+		summarizeBy: none
+		sourceColumn: serialNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column routingNo
+		dataType: string
+		lineageTag: 513701b2-8269-4d80-b519-16b191029c02
+		summarizeBy: none
+		sourceColumn: routingNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column operationNo
+		dataType: string
+		lineageTag: a11ac5f6-efc3-4d51-a4f8-f398f5ef8885
+		summarizeBy: none
+		sourceColumn: operationNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column workCenterNo
+		dataType: string
+		lineageTag: 8b5110a1-ecc2-4bb1-a24b-cf9a239733da
+		summarizeBy: none
+		sourceColumn: workCenterNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column prodOrderLineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: eebd77d1-9511-41a9-b828-63aca52c343f
+		summarizeBy: sum
+		sourceColumn: prodOrderLineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column overheadRate
+		dataType: double
+		lineageTag: 20de63a6-ae3c-4304-acdd-c7dea8a5be49
+		summarizeBy: sum
+		sourceColumn: overheadRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column routingReferenceNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d7f9bfa-c843-408c-9a69-6509915eb035
+		summarizeBy: sum
+		sourceColumn: routingReferenceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendorShipmentNo
+		dataType: string
+		lineageTag: 042719f9-30f5-450d-9f50-3cc0b5b9e624
+		summarizeBy: none
+		sourceColumn: vendorShipmentNo
 
 		annotation SummarizationSetBy = Automatic
 
@@ -482,9 +1302,9 @@ table BC_PostedPurchaseReceiptLines
 				    Company = Envirnoment{[Name=BC_Company]}[Data],
 				    WebServices = Company{[Name="WebServices"]}[Data],
 				    Table = WebServices{[Name="cossPostedPurchaseReceiptLines",Signature="table"]}[Data],
-				    #"Filtered Rows1" = Table.SelectRows(Table, each ([Buy_from_Vendor_No] <> "MISC")),
-				    #"Filtered Rows" = Table.SelectRows(#"Filtered Rows1", each ([COSS_Buy_from_Vendor_Name] <> "")),
-				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"Document_No"})
+				    #"Filtered Rows1" = Table.SelectRows(Table, each ([buyFromVendorNo] <> "MISC")),
+				    #"Filtered Rows" = Table.SelectRows(#"Filtered Rows1", each ([buyFromVendorName] <> "")),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"documentNo"})
 				in
 				    #"Removed Duplicates"
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a4974666527481d8d5bb",
   "position": {
     "x": 51.7752808988764,
@@ -89,6 +89,21 @@
               },
               "queryRef": "PBI_WOStatusRpt.LineItemType",
               "nativeQueryRef": "LineItemType",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WOStatusRpt"
+                    }
+                  },
+                  "Property": "Phantom Status"
+                }
+              },
+              "queryRef": "PBI_WOStatusRpt.Phantom Status",
+              "nativeQueryRef": "Phantom Status1",
               "active": true
             },
             {
@@ -327,6 +342,24 @@
                     }
                   },
                   "Property": "LineItemType"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PBI_WOStatusRpt.Phantom Status"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_WOStatusRpt"
+                    }
+                  },
+                  "Property": "Phantom Status"
                 }
               }
             ],

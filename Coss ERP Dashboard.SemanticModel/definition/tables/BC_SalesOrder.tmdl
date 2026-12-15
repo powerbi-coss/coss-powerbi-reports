@@ -90,7 +90,7 @@ table BC_SalesOrder
 				    Envirnoment = Source{[Name=BC_Enviroment]}[Data],
 				    Company = Envirnoment{[Name=BC_Company]}[Data],
 				    WebServices = Company{[Name="WebServices"]}[Data],
-				    Table = WebServices{[Name="ERP_SalesOrder",Signature="table"]}[Data],
+				    Table = WebServices{[Name="SalesOrder",Signature="table"]}[Data],
 				    #"Renamed Columns1" = Table.RenameColumns(Table,{{"Ship_to_City", "shipToCity"}, {"Ship_to_County", "shipToState"}, {"Ship_to_Post_Code", "shipToPostCode"}, {"Requested_Delivery_Date", "requestedDeliveryDate"}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Renamed Columns1",{{"No", "number"}, {"External_Document_No", "externalDocumentNumber"}, {"Order_Date", "orderDate"}, {"Sell_to_Customer_Name", "customerName"}}),
 				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"number", "externalDocumentNumber", "orderDate", "customerName", "shipToCity", "shipToState", "shipToPostCode","requestedDeliveryDate"}),

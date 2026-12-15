@@ -18,7 +18,7 @@ queryGroup General
 
 	annotation PBI_QueryGroupOrder = 2
 
-annotation PBI_QueryOrder = ["PBI_WorkOrderHeader","PBI_EstimateHeader","PBI_WOStatusRpt","Date","Last Refreash Date","BC_Enviroment","BC_Company","Server","Database","CompanyName","Dashboard_Version","BC_Items_Qty","BC_Item_LOT_BIN","BC_ItemLedgerEntries","BC_SalesOrder","PBI_CurrentlyWorking","PBI_WOLogins","PBI_ManInvAnalysis","PBI_BOMHeader","BC_SalesOrderLineQuery","BC_PurchaseOrderLine","BC_PostedPurchaseReceiptLines","PBI_BOMDetail","PBI_ScheduleDetail","PBI_QuotationHeader","PBI_CompletionDates","PBI_WOTranHist","PBI_LotCustomAttributes","PBI_WoEstCompGroupedPhantom","CompanyNameTable","The Measures","PBI_WOwithNextOps","PBI_WOwithNextOps_Matrix","BC_PostedSalesInvoice","BC_SalesInvoiceLine","BC_Cust_LedgerEntries","BC_SalesCreditMemolines","BC_PostedPurchaseReceiptLinesforSM","PBI_ExternalOperations","DashboardVersion","PBI_ManInvAnalysis (2)","BC_ItemOnHand","BC_PurchaseOrder (2)","BC_PurchaseOrderLine (2)","PBI_WOSchQty","BC_SalesPrice","PBI_CossPayRollLines","PBI_CossPayRollHeaders","PBI_AdminEMP","PBI_PhantomWOs","BC_Items_Vessels","BC_SalesOrderLineQueryforWO","PBI_WOCompletions","PBI_QuotationDetails","PBI_Workcenters","PBI_WOTranHist - Dim","BC_OnHandByLocation","BC_OnHandByLotLocation","BC_OnHandByBinLocation","BC_OnHandByLotBinLocation","PBI_ItemProcessAttributes","BC_ProgressBilling","Slicer_Projects"]
+annotation PBI_QueryOrder = ["PBI_WorkOrderHeader","PBI_EstimateHeader","PBI_WOStatusRpt","Date","Last Refreash Date","BC_Enviroment","BC_Company","Server","Database","CompanyName","Dashboard_Version","BC_Items_Qty","BC_Item_LOT_BIN","BC_ItemLedgerEntries","BC_SalesOrder","PBI_CurrentlyWorking","PBI_WOLogins","PBI_ManInvAnalysis","PBI_BOMHeader","BC_SalesOrderLineQuery","BC_PurchaseOrderLine","BC_PostedPurchaseReceiptLines","PBI_BOMDetail","PBI_ScheduleDetail","PBI_QuotationHeader","PBI_CompletionDates","PBI_WOTranHist","PBI_LotCustomAttributes","PBI_WoEstCompGroupedPhantom","CompanyNameTable","The Measures","PBI_WOwithNextOps","PBI_WOwithNextOps_Matrix","BC_PostedSalesInvoice","BC_SalesInvoiceLine","BC_Cust_LedgerEntries","BC_SalesCreditMemolines","BC_PostedPurchaseReceiptLinesforSM","PBI_ExternalOperations","DashboardVersion","PBI_ManInvAnalysis (2)","BC_ItemOnHand","BC_PurchaseOrder (2)","BC_PurchaseOrderLine (2)","PBI_WOSchQty","BC_SalesPrice","PBI_CossPayRollLines","PBI_CossPayRollHeaders","PBI_AdminEMP","PBI_PhantomWOs","BC_SalesOrderLineQueryforWO","PBI_WOCompletions","PBI_QuotationDetails","PBI_Workcenters","PBI_WOTranHist - Dim","BC_OnHandByLocation","BC_OnHandByLotLocation","BC_OnHandByBinLocation","BC_OnHandByLotBinLocation","PBI_ItemProcessAttributes"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -121,11 +121,7 @@ ref table LocalDateTable_0e0127df-c0e5-4a39-b875-250d23611ad5
 ref table LocalDateTable_8e5ea1bf-47c2-43d9-abf8-05ed00ed2157
 ref table LocalDateTable_1d12aca1-ed09-4978-b4c1-faec3b6d35f5
 ref table BC_SalesCreditMemolines
-ref table LocalDateTable_e9e27e26-b11c-43fd-84ee-d31f0d52ff8a
-ref table LocalDateTable_c2616e83-b3ed-409c-bb42-6e68ed07621d
 ref table BC_PostedPurchaseReceiptLinesforSM
-ref table LocalDateTable_80dfb969-2ab7-4418-b04e-0139192e49a2
-ref table LocalDateTable_52a109ce-904d-4e55-813a-c31c524544fe
 ref table PBI_ExternalOperations
 ref table LocalDateTable_453e414a-2952-4b66-aa65-fe111c0ef003
 ref table LocalDateTable_e1784962-1ca6-4744-9ea0-fb9d427135dc
@@ -135,7 +131,6 @@ ref table LocalDateTable_91484140-e82e-4ce5-9592-e9557069896d
 ref table LocalDateTable_a8d9c1f1-080e-48d5-a2d6-b373ab277dda
 ref table DashboardVersion
 ref table 'PBI_ManInvAnalysis (2)'
-ref table LocalDateTable_bc1e3a57-e16c-402c-98ec-57ebdf2dee62
 ref table LocalDateTable_2823659d-2856-4972-aa63-6d20e883a296
 ref table BC_ItemOnHand
 ref table 'BC_PurchaseOrder (2)'
@@ -172,7 +167,6 @@ ref table LocalDateTable_66adf0a5-ecb6-4bfc-8bb0-966e7ae0e360
 ref table LocalDateTable_9b46d7cf-9bad-401b-986e-6cf6dbe6505a
 ref table LocalDateTable_e84ade0c-9351-45aa-a41f-931e6c0af1ef
 ref table LocalDateTable_a40d6efd-7395-4e25-8c63-e6345e4132b9
-ref table BC_Items_Vessels
 ref table BC_SalesOrderLineQueryforWO
 ref table LocalDateTable_2fa0ed7d-dfcd-469f-8d52-febf62780ac7
 ref table LocalDateTable_8459bcd4-aa7b-480e-a1f5-8b83d82cfffc
@@ -195,17 +189,25 @@ ref table LocalDateTable_b4f370fc-92a0-40d7-b429-5b5b747a761b
 ref table LocalDateTable_edff5cbc-fa04-4a73-ade6-1cbdece167a7
 ref table LocalDateTable_80550784-5519-40a4-b01d-b228b9c45f26
 ref table 'PBI_WOTranHist - Dim'
+ref table LocalDateTable_481e488e-0420-401c-bfa4-03beec66408d
+ref table LocalDateTable_dfb330ab-9c0f-4da3-872b-e63b8d0badff
+ref table LocalDateTable_bcfb9c5e-ef19-4210-a1ee-3b03a074a4e3
+ref table LocalDateTable_a0ac6951-abd4-4803-b1f1-165cdc984661
+ref table LocalDateTable_d76acf72-803a-414d-a8f3-2f8060f4923e
+ref table LocalDateTable_1b265a88-805c-4d0a-a99a-8985deea6946
+ref table LocalDateTable_d856158b-f807-4ab9-86c7-b31bfe66258c
+ref table LocalDateTable_048594df-56d6-4a3a-897e-c42394356f0b
+ref table LocalDateTable_9cce606c-6384-4389-b005-24e801dc9265
+ref table LocalDateTable_9ba57850-8de1-484d-9dee-b16ec9c903b7
+ref table LocalDateTable_b8dd9cff-b86f-4dbb-9745-b3a992ed2891
+ref table LocalDateTable_66e7aa03-df05-429c-82c0-31d176157a76
+ref table LocalDateTable_9ab1ea00-b670-4b0b-ac61-2e4a65a18a73
+ref table LocalDateTable_8e5432c2-4e5a-4b5b-b4b0-f058bebc4fd9
+ref table LocalDateTable_8db8454d-354a-4ece-af4d-9bc948525f6b
 ref table BC_OnHandByLocation
 ref table BC_OnHandByLotLocation
 ref table BC_OnHandByBinLocation
 ref table BC_OnHandByLotBinLocation
-ref table PBI_ItemProcessAttributes
-ref table WorkOrderLineDim
-ref table Slicer_Projects
-ref table BC_ProgressBilling
-ref table LocalDateTable_f01678b0-b26b-4732-bd1f-598f22e4eeb5
-ref table LocalDateTable_727b2ee5-ba92-44ae-a604-1c4ff702bb74
-ref table LocalDateTable_5bf4316e-b27b-4766-bca6-f982618def07
 ref table 'Picked Filter'
 
 ref cultureInfo en-US

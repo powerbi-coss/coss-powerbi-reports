@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "9c213091f2a1f862d124",
   "position": {
     "x": 57.3879142300195,
@@ -82,11 +82,11 @@
                       "Entity": "BC_PostedPurchaseReceiptLines"
                     }
                   },
-                  "Property": "COSS_Buy_from_Vendor_Name"
+                  "Property": "buyFromVendorName"
                 }
               },
-              "queryRef": "BC_PostedPurchaseReceiptLines.COSS_Buy_from_Vendor_Name",
-              "nativeQueryRef": "Vendor Name",
+              "queryRef": "BC_PostedPurchaseReceiptLines.buyFromVendorName",
+              "nativeQueryRef": "Vendor Name1",
               "displayName": "Vendor Name"
             },
             {
@@ -140,23 +140,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "BC_ItemLedgerEntries"
-                  }
-                },
-                "Property": "itemNo"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -246,12 +229,6 @@
       ],
       "columnWidth": [
         {
-          "properties": {},
-          "selector": {
-            "metadata": "BC_PostedPurchaseReceiptLines.COSS_Buy_from_Vendor_Name"
-          }
-        },
-        {
           "properties": {
             "value": {
               "expr": {
@@ -272,7 +249,15 @@
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.44808647004558D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "BC_ItemLedgerEntries.itemNo"
           }

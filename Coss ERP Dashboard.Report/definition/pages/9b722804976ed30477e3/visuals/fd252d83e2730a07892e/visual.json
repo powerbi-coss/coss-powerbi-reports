@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "fd252d83e2730a07892e",
   "position": {
     "x": 56.099342585829071,
@@ -34,64 +34,12 @@
                       "Hierarchy": "Date Hierarchy"
                     }
                   },
-                  "Level": "Year"
-                }
-              },
-              "queryRef": "PBI_ManInvAnalysis (2).Planned Start Date.Variation.Date Hierarchy.Year",
-              "nativeQueryRef": "Planned Start Date Year",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_ManInvAnalysis (2)"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Planned Start Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
                   "Level": "Month"
                 }
               },
               "queryRef": "PBI_ManInvAnalysis (2).Planned Start Date.Variation.Date Hierarchy.Month",
               "nativeQueryRef": "Planned Start Date Month",
               "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "PBI_ManInvAnalysis (2)"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "Planned Start Date"
-                        }
-                      },
-                      "Hierarchy": "Date Hierarchy"
-                    }
-                  },
-                  "Level": "Day"
-                }
-              },
-              "queryRef": "PBI_ManInvAnalysis (2).Planned Start Date.Variation.Date Hierarchy.Day",
-              "nativeQueryRef": "Planned Start Date Day",
-              "active": false
             }
           ]
         },
@@ -420,13 +368,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "columnAdjustment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'growToFit'"
                 }
               }
             }
@@ -10152,20 +10093,6 @@
             "levelSubtotalEnabled": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "PBI_ManInvAnalysis (2).Planned Start Date.Variation.Date Hierarchy.Year"
-          }
-        },
-        {
-          "properties": {
-            "levelSubtotalEnabled": {
-              "expr": {
-                "Literal": {
                   "Value": "false"
                 }
               }
@@ -10258,7 +10185,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

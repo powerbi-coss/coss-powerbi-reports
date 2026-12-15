@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "3f42ba25cec8a447eeed",
   "position": {
     "x": 53.46184738955823,
@@ -118,46 +118,6 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "BC_PostedPurchaseReceiptLinesforSM"
-                        }
-                      },
-                      "Property": "Buy_from_Vendor_No"
-                    }
-                  },
-                  "Function": 4
-                }
-              },
-              "queryRef": "Min(BC_PostedPurchaseReceiptLinesforSM.Buy_from_Vendor_No)",
-              "nativeQueryRef": "Last Vendor",
-              "displayName": "Last Vendor"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "BC_PostedPurchaseReceiptLinesforSM"
-                        }
-                      },
-                      "Property": "Posted_Date"
-                    }
-                  },
-                  "Function": 4
-                }
-              },
-              "queryRef": "Min(BC_PostedPurchaseReceiptLinesforSM.Posted_Date)",
-              "nativeQueryRef": "Latest Receipt Date",
-              "displayName": "Latest Receipt Date"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
                           "Entity": "PBI_ManInvAnalysis"
                         }
                       },
@@ -207,7 +167,7 @@
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(cossOnHandByLocation.quantityBase)",
+              "queryRef": "Sum(BC_OnHandByLocation.quantityBase)",
               "nativeQueryRef": "Qty On Hand",
               "displayName": "Qty On Hand"
             },
@@ -259,11 +219,11 @@
                       "Entity": "The Measures"
                     }
                   },
-                  "Property": "Projected Stock Level"
+                  "Property": "#Projected Stock Level"
                 }
               },
               "queryRef": "PBI_ManInvAnalysis.#Projected Stock Level",
-              "nativeQueryRef": "Projected Stock Level"
+              "nativeQueryRef": "#Projected Stock Level"
             }
           ]
         }

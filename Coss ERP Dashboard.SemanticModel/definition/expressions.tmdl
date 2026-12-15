@@ -1,5 +1,5 @@
 /// Put the BC Enviroment Name
-expression BC_Enviroment = "DEMO" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression BC_Enviroment = "PRODUCTION" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 4c2c756e-9218-4eec-95fb-bafee9515302
 	queryGroup: General
 
@@ -7,7 +7,7 @@ expression BC_Enviroment = "DEMO" meta [IsParameterQuery=true, Type="Text", IsPa
 
 	annotation PBI_ResultType = Text
 
-expression Server = "SRV-COSS01" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression Server = "PCOServer" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: cb415d2d-2317-4c8d-ad30-7dadbb39deae
 	queryGroup: General
 
@@ -15,7 +15,7 @@ expression Server = "SRV-COSS01" meta [IsParameterQuery=true, Type="Text", IsPar
 
 	annotation PBI_ResultType = Text
 
-expression Database = "COSSMANU" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression Database = "PNEUDATA" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: bac12875-e815-4de2-8946-701f8b667869
 	queryGroup: General
 
@@ -24,16 +24,16 @@ expression Database = "COSSMANU" meta [IsParameterQuery=true, Type="Text", IsPar
 	annotation PBI_ResultType = Text
 
 /// Add company name will be showing on title
-expression CompanyName = "COSS Manufacturing" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+expression CompanyName = "Pneumercator Co. Inc." meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
 	lineageTag: cc155642-75a2-4e38-af7f-48258507990f
 	queryGroup: General
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Text
 
 /// Put the BC Company Name
-expression BC_Company = "COSSMANU" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression BC_Company = "Training Company" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: f9aa91d7-b70e-4f00-b18f-4084e38c3220
 	queryGroup: General
 
@@ -47,7 +47,7 @@ expression Dashboard_Version = "V.3.1.0" meta [IsParameterQuery=true, Type="Any"
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Text
 
 expression BC_SalesPrice =
 		let
@@ -64,6 +64,23 @@ expression BC_SalesPrice =
 		    #"Merged Columns"
 	lineageTag: e49a1533-9855-4f1e-bb08-790a450da870
 	queryGroup: 'Business Central'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+
+expression PBI_ItemProcessAttributes =
+		let
+		    Source = Sql.Database(Server, Database),
+		    dbo_PBI_WOTranHist = Source{[Schema="dbo",Item="PBI_ItemProcessAttributes"]}[Data],
+		    #"Trimmed Text" = Table.TransformColumns(dbo_PBI_WOTranHist,{{"WorkOrder", Text.Trim, type text}}),
+		    #"Duplicated Column" = Table.DuplicateColumn(#"Trimmed Text", "WorkOrder", "WorkOrder - Copy"),
+		    #"Duplicated Column1" = Table.DuplicateColumn(#"Duplicated Column", "LineNumber", "LineNumber - Copy"),
+		    #"Merged Columns" = Table.CombineColumns(#"Duplicated Column1",{"WorkOrder - Copy", "LineNumber - Copy"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"WO-Line")
+		in
+		    #"Merged Columns"
+	lineageTag: 794010c3-314a-4eb2-9c2f-124737cbbb58
+	queryGroup: SQL-Query-WO
 
 	annotation PBI_NavigationStepName = Navigation
 

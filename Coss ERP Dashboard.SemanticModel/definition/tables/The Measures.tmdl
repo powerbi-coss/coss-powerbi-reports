@@ -499,45 +499,21 @@ table 'The Measures'
 		lineageTag: d78b1359-0cdf-46d5-9348-bc6af986c93e
 
 	/// Projects stock levels by combining on-hand, purchase orders, work orders, allocations, and sales orders
-	measure 'Projected Stock Level' = ```
-			
-			VAR _No =
-			    SELECTEDVALUE ( PBI_ManInvAnalysis[InvItemIdNumber] )
-			
-			VAR TotalQtyOnHand =
-			    CALCULATE (
-			        SUM ( BC_Item_LOT_BIN[qtyBase] ),
-			        TREATAS ( { _No }, BC_Items_Qty[No] )
-			    )
+	measure '#Projected Stock Level' =
 			
 			VAR TotalQtyOnPO =
-			    CALCULATE (
-			        AVERAGE ( PBI_ManInvAnalysis[Qty_on_Purch_Order] ),
-			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
-			    )
-			
+			    CALCULATE(AVERAGE(PBI_ManInvAnalysis[Qty_on_Purch_Order]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
 			VAR TotalQtyOnWO =
-			    CALCULATE (
-			        SUM ( PBI_ManInvAnalysis[Qty_On_WO] ),
-			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
-			    )
-			
+			    CALCULATE(SUM(PBI_ManInvAnalysis[Qty_On_WO]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
+			VAR TotalQtyOnHand =
+			    CALCULATE(SUM(BC_OnHandByLocation[quantityBase]), ALLEXCEPT(BC_OnHandByLocation, BC_OnHandByLocation[itemNo]))
 			VAR TotalQtyAllocatedWO =
-			    CALCULATE (
-			        SUM ( PBI_ManInvAnalysis[Qty_Allocated_WO] ),
-			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
-			    )
-			
+			    CALCULATE(SUM(PBI_ManInvAnalysis[Qty_Allocated_WO]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
 			VAR TotalQtyOnSO =
-			    CALCULATE (
-			        AVERAGE ( PBI_ManInvAnalysis[Qty_on_Sales_Order] ),
-			        ALLEXCEPT ( PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber] )
-			    )
+			    CALCULATE(AVERAGE(PBI_ManInvAnalysis[Qty_on_Sales_Order]), ALLEXCEPT(PBI_ManInvAnalysis, PBI_ManInvAnalysis[InvItemPartNumber]))
 			
 			RETURN
 			    TotalQtyOnPO + TotalQtyOnWO + TotalQtyOnHand - TotalQtyAllocatedWO - TotalQtyOnSO
-			
-			```
 		displayFolder: Inventory
 		lineageTag: 51eb825e-c16b-4947-890c-b3f107d1858d
 

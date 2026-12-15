@@ -330,11 +330,6 @@ relationship 8f4954e7-530a-8562-551c-b478aa535919
 	fromColumn: BC_PurchaseOrderLine.No
 	toColumn: BC_Items_Qty.No
 
-relationship 4188f073-cdd0-c520-09e8-9cd84b42ffda
-	crossFilteringBehavior: bothDirections
-	fromColumn: BC_ItemLedgerEntries.documentNo
-	toColumn: BC_PostedPurchaseReceiptLines.Document_No
-
 relationship d260fed8-3aa5-1550-9a00-f7d6965a3965
 	crossFilteringBehavior: bothDirections
 	fromColumn: BC_Item_LOT_BIN.itemNo
@@ -450,31 +445,6 @@ relationship fdcd172f-f60c-b964-6ca0-bc8faa6cab68
 	fromColumn: BC_SalesCreditMemolines.DocumentNo
 	toColumn: BC_Cust_LedgerEntries.Document_No
 
-relationship 88dadf31-7eda-4c85-b391-bfe1472df899
-	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_PostedPurchaseReceiptLines.Posted_Date
-	toColumn: LocalDateTable_e9e27e26-b11c-43fd-84ee-d31f0d52ff8a.Date
-
-relationship d0e68ca8-9389-472b-b8b2-5b9a24940839
-	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_PostedPurchaseReceiptLines.Expected_Receipt_Date
-	toColumn: LocalDateTable_c2616e83-b3ed-409c-bb42-6e68ed07621d.Date
-
-relationship 086e9b0e-f78e-4228-a5b6-e8384061cd4d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_PostedPurchaseReceiptLinesforSM.Posted_Date
-	toColumn: LocalDateTable_80dfb969-2ab7-4418-b04e-0139192e49a2.Date
-
-relationship 2929ad2c-039a-4ddf-a583-9e92a9b95340
-	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_PostedPurchaseReceiptLinesforSM.Expected_Receipt_Date
-	toColumn: LocalDateTable_52a109ce-904d-4e55-813a-c31c524544fe.Date
-
-relationship 660fecd3-eb50-eb84-c5f7-6a955a9b13fc
-	crossFilteringBehavior: bothDirections
-	fromColumn: BC_PostedPurchaseReceiptLinesforSM.No
-	toColumn: BC_Items_Qty.No
-
 relationship 8c95e7ae-4613-4410-8403-785c6489b2af
 	joinOnDateBehavior: datePartOnly
 	fromColumn: PBI_ExternalOperations.ExpectDate
@@ -504,11 +474,6 @@ relationship d5e2c9a9-ab27-40e9-8e7b-1500407a1dec
 	joinOnDateBehavior: datePartOnly
 	fromColumn: PBI_ExternalOperations.'WO Planned Start Date'
 	toColumn: LocalDateTable_a8d9c1f1-080e-48d5-a2d6-b373ab277dda.Date
-
-relationship 3cca507b-474b-4402-af13-585d4eb9a40d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'PBI_ManInvAnalysis (2)'.'Planned Start Date'
-	toColumn: LocalDateTable_bc1e3a57-e16c-402c-98ec-57ebdf2dee62.Date
 
 relationship ee27db48-75c1-4b3b-b8cd-f07c0bdd8613
 	joinOnDateBehavior: datePartOnly
@@ -685,16 +650,6 @@ relationship 35d79f54-1ecb-45ba-bce8-5addb8974683
 	fromColumn: PBI_WOStatusRpt.'Phantom Planned End Date'
 	toColumn: LocalDateTable_a40d6efd-7395-4e25-8c63-e6345e4132b9.Date
 
-relationship 841c0a19-6b60-3feb-d373-9b2517797711
-	fromColumn: BC_SalesInvoiceLine.PartNo
-	toColumn: BC_Items_Vessels.No
-
-relationship f06068c6-4ce8-c275-c66a-66fa88a65010
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: BC_Items_Vessels.No
-	toColumn: BC_Items_Qty.No
-
 relationship a5f093a4-fd99-4de8-ad55-8470a2b2c9bf
 	joinOnDateBehavior: datePartOnly
 	fromColumn: BC_SalesOrderLineQueryforWO.Promised_Delivery_Date
@@ -799,49 +754,88 @@ relationship 3536ed6d-9134-a5c4-8aef-62275b403632
 	fromColumn: PBI_WOTranHist.Key
 	toColumn: 'PBI_WOTranHist - Dim'.Key
 
-relationship 94ae897b-fbf2-776a-534a-3117b87ca928
-	crossFilteringBehavior: bothDirections
-	fromColumn: BC_OnHandByLotLocation.itemNo
-	toColumn: BC_Items_Qty.No
-
-relationship b566d153-c9e1-e7f6-a5a2-9f7ea1b56c89
-	crossFilteringBehavior: bothDirections
-	fromColumn: BC_OnHandByBinLocation.partNo
-	toColumn: BC_Items_Qty.No
-
-relationship 863c9f81-72f9-fb3e-e49e-414e42d767f2
-	crossFilteringBehavior: bothDirections
-	fromColumn: BC_OnHandByLotBinLocation.partNo
-	toColumn: BC_Items_Qty.No
-
-relationship 77088045-d46a-2528-f292-dbf006718012
-	crossFilteringBehavior: bothDirections
-	fromColumn: PBI_WOStatusRpt.WO-Line
-	toColumn: PBI_ItemProcessAttributes.WO-Line
-
-relationship f8128617-e6e5-23e0-4a9f-8b5d666eae9b
-	crossFilteringBehavior: bothDirections
-	fromColumn: BC_OnHandByLocation.itemNo
-	toColumn: BC_Items_Qty.No
-
-relationship 78164d60-f9aa-468d-b024-de292dc5e88b
+relationship 7d3020f1-7eee-4c77-bfc8-48b561a9ede4
 	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_ProgressBilling.shipmentDate
-	toColumn: LocalDateTable_f01678b0-b26b-4732-bd1f-598f22e4eeb5.Date
+	fromColumn: BC_PostedPurchaseReceiptLines.expectedReceiptDate
+	toColumn: LocalDateTable_481e488e-0420-401c-bfa4-03beec66408d.Date
 
-relationship e4c69446-b8c0-4108-a235-834d7a9d2e59
+relationship 9f8a2501-0ba7-4c01-9688-261de61cae2f
 	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_ProgressBilling.orderDate
-	toColumn: LocalDateTable_727b2ee5-ba92-44ae-a604-1c4ff702bb74.Date
+	fromColumn: BC_PostedPurchaseReceiptLines.postingDate
+	toColumn: LocalDateTable_dfb330ab-9c0f-4da3-872b-e63b8d0badff.Date
 
-relationship d9d1532d-e225-4fb5-b158-1420a89f6577
+relationship 291fb698-3b45-4830-9789-9811e2d98c8e
 	joinOnDateBehavior: datePartOnly
-	fromColumn: BC_ProgressBilling.lastModifiedDateTime
-	toColumn: LocalDateTable_5bf4316e-b27b-4766-bca6-f982618def07.Date
+	fromColumn: BC_PostedPurchaseReceiptLines.faPostingDate
+	toColumn: LocalDateTable_bcfb9c5e-ef19-4210-a1ee-3b03a074a4e3.Date
 
-relationship 9107acff-d35c-499d-e20c-e2c4a2f7018c
+relationship 0a3cdd97-ee63-4e97-ba29-671c20c1b738
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLines.requestedReceiptDate
+	toColumn: LocalDateTable_a0ac6951-abd4-4803-b1f1-165cdc984661.Date
+
+relationship 4085f78a-ba4d-4048-b656-9b0cddea4a21
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLines.promisedReceiptDate
+	toColumn: LocalDateTable_d76acf72-803a-414d-a8f3-2f8060f4923e.Date
+
+relationship 34eef23b-277e-4683-9aa4-51656f5039c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLines.plannedReceiptDate
+	toColumn: LocalDateTable_1b265a88-805c-4d0a-a99a-8985deea6946.Date
+
+relationship a556327e-3a26-4dae-b578-600af06edef2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLines.orderDate
+	toColumn: LocalDateTable_d856158b-f807-4ab9-86c7-b31bfe66258c.Date
+
+relationship bb95b272-25d7-410a-a6ee-e1294ba9a701
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.expectedReceiptDate
+	toColumn: LocalDateTable_048594df-56d6-4a3a-897e-c42394356f0b.Date
+
+relationship 95014343-0708-4858-ad4f-b01c2f9bed7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.postingDate
+	toColumn: LocalDateTable_9cce606c-6384-4389-b005-24e801dc9265.Date
+
+relationship 53a920cd-b770-46de-b494-dc577d96ae1b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.faPostingDate
+	toColumn: LocalDateTable_9ba57850-8de1-484d-9dee-b16ec9c903b7.Date
+
+relationship db722ba3-a6d8-428a-bf1a-d733690dd087
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.requestedReceiptDate
+	toColumn: LocalDateTable_b8dd9cff-b86f-4dbb-9745-b3a992ed2891.Date
+
+relationship 700fa7c8-52fc-45ca-9827-7a28f1db1bd9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.promisedReceiptDate
+	toColumn: LocalDateTable_66e7aa03-df05-429c-82c0-31d176157a76.Date
+
+relationship 94839d6c-a390-4109-9444-3fbf51cc6543
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.plannedReceiptDate
+	toColumn: LocalDateTable_9ab1ea00-b670-4b0b-ac61-2e4a65a18a73.Date
+
+relationship 40ebdc0d-efcd-4d54-b9d4-d272ffaba975
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BC_PostedPurchaseReceiptLinesforSM.orderDate
+	toColumn: LocalDateTable_8e5432c2-4e5a-4b5b-b4b0-f058bebc4fd9.Date
+
+relationship 914a088d-2807-46b4-9564-d82e097d8308
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'PBI_ManInvAnalysis (2)'.'Planned Start Date'
+	toColumn: LocalDateTable_8db8454d-354a-4ece-af4d-9bc948525f6b.Date
+
+relationship 10a4f28f-e9b4-b25a-a3f1-942341c3f488
 	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: BC_ProgressBilling.'SO Num-Lines'
-	toColumn: BC_SalesOrderLineQueryforWO.'SO-Line WO'
+	fromColumn: BC_ItemLedgerEntries.documentNo
+	toColumn: BC_PostedPurchaseReceiptLines.documentNo
+
+relationship 1b278c7b-ba88-9250-f40e-adaa1226033e
+	crossFilteringBehavior: bothDirections
+	fromColumn: BC_OnHandByLocation.partNo
+	toColumn: BC_Items_Qty.No
 

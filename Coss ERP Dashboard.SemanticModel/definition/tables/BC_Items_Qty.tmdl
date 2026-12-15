@@ -1551,23 +1551,6 @@ table BC_Items_Qty
 
 		annotation SummarizationSetBy = Automatic
 
-	column Vessel
-		dataType: string
-		lineageTag: ea93f9e9-1bbe-4aa9-a6e0-a93116805f1d
-		summarizeBy: none
-		sourceColumn: Vessel
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Case Pack Size'
-		dataType: int64
-		formatString: 0
-		lineageTag: d889e284-21fe-41b9-af41-848668c93a52
-		summarizeBy: sum
-		sourceColumn: Case Pack Size
-
-		annotation SummarizationSetBy = Automatic
-
 	column EUDR_Relevant
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -1596,14 +1579,11 @@ table BC_Items_Qty
 				    WebServices = Company{[Name="WebServices"]}[Data],
 				    Table = WebServices{[Name="ERP_InventoryItemCard",Signature="table"]}[Data],
 				    #"Removed Columns" = Table.RemoveColumns(Table,{"Sales_Unit_of_Measure_Link", "Purch_Unit_of_Measure_Link", "Item_Tracking_Code_Link", "Serial_Nos_Link", "Lot_Nos_Link", "Put_away_Unit_of_Measure_Code_Link", "ETag"}),
-				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each [No] <> null and [No] <> ""),
-				        #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"No"}, BC_Items_Vessels, {"No"}, "BC_Items_Vessels", JoinKind.LeftOuter),
-				    #"Expanded BC_Items_Vessels" = Table.ExpandTableColumn(#"Merged Queries", "BC_Items_Vessels", {"Vessel", "Case Pack Size"}, {"Vessel", "Case Pack Size"}),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded BC_Items_Vessels",{{"Case Pack Size", Int64.Type}})
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each [No] <> null and [No] <> "")
 				in
-				    #"Changed Type"
+				    #"Filtered Rows"
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navigation
 

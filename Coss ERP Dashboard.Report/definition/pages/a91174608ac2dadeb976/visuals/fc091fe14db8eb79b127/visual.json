@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "fc091fe14db8eb79b127",
   "position": {
     "x": 50.670506610812929,
@@ -615,5 +615,193 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "17e0652329d8aae10b51",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "TransType_Display"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c6686e93b0ab73b1b62b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "WO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "abb3d758b78cd4173e06",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "WO Part number"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "73e8e8c2ac7275b55219",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "WO Status"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PBI_ExternalOperations",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "WO Status"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ACTIVE'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "c0f4bf1ed902b7690288",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "Service"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "601a374da913d611086d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "TransDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "760f7d9b0cac5eb66501",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "ExpectDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "05a2eb80b2071d5c257b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "TransPoNumber"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bd99ce2db04040083c88",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_ExternalOperations"
+              }
+            },
+            "Property": "Outstanding Qty"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1076b8da5c5665d7c0dd",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PBI_ExternalOperations"
+                  }
+                },
+                "Property": "TransQuantity"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

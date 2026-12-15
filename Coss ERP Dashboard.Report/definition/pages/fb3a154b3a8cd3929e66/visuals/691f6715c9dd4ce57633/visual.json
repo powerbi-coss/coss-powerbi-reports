@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "691f6715c9dd4ce57633",
   "position": {
     "x": 50.377510040160644,
@@ -310,13 +310,6 @@
                   }
                 }
               }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
@@ -438,27 +431,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "147.60236039614475D"
+                  "Value": "89.94174757281553D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "PBI_WOStatusRpt.LineNumber"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "91.52089793153138D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "PBI_WOStatusRpt.WO"
           }
         }
       ]
@@ -521,191 +500,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "57bed736c5c1020c71e1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "WO"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "274613dea4446f7d4d35",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "LineNumber"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "27dba5c818aed17ae6ae",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "Item"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7c03f978850eaceaeaa1",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "PBI_WOStatusRpt"
-                  }
-                },
-                "Property": "Required Qty"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0fa970550a7e0977b691",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "PBI_WOStatusRpt"
-                  }
-                },
-                "Property": "Qty Completed"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "540accc9124a72334366",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "The Measures"
-              }
-            },
-            "Property": "Item Completed %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9d8d8efc3f2678e1aaba",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "PONum"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f3677551469b0bc9ccca",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "Started"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "45f83d35a426ac312945",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "Completed"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5a8fb962636f1d31339b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WorkOrderHeader"
-              }
-            },
-            "Property": "Operation Currently Working"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "fef7b0a87ae9bdced616",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "PBI_WOStatusRpt"
-                  }
-                },
-                "Property": "LineItem Qty"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0edc3c70127fb74ebe49",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "PBI_WOStatusRpt"
-              }
-            },
-            "Property": "Comment"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
-  }
+  "isHidden": true
 }

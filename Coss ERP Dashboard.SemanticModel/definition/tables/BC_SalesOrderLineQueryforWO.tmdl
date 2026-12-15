@@ -580,11 +580,11 @@ table BC_SalesOrderLineQueryforWO
 
 		annotation SummarizationSetBy = Automatic
 
-	column Project
+	column cossShortcutDimensionTenId
 		dataType: string
 		lineageTag: caef14e5-c423-4074-b0f6-916840c824df
 		summarizeBy: none
-		sourceColumn: Project
+		sourceColumn: cossShortcutDimensionTenId
 
 		annotation SummarizationSetBy = Automatic
 
@@ -842,10 +842,9 @@ table BC_SalesOrderLineQueryforWO
 				        #"Merged Queries1" = Table.NestedJoin(#"Changed Type1", {"SO-Line WO"}, PBI_WorkOrderHeader, {"SalesOrder-Line"}, "PBI_WorkOrderHeader", JoinKind.LeftOuter),
 				    #"Added Index" = Table.AddIndexColumn(#"Merged Queries1", "Index", 1, 1, Int64.Type),
 				    #"Expanded PBI_WorkOrderHeader" = Table.ExpandTableColumn(#"Added Index", "PBI_WorkOrderHeader", {"Work Order", "Completed Quantity", "Last Completion Date", "Operation Currently Working", "Inspection Required"}, {"Work Order", "Completed Quantity", "Last Completion Date", "Operation Currently Working", "Inspection Required"}),
-				    #"Removed Duplicates1" = Table.Distinct(#"Expanded PBI_WorkOrderHeader", {"SO-Line WO"}),
-				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Duplicates1",{{"cossShortcutDimensionTenId", "Project"}})
+				    #"Removed Duplicates1" = Table.Distinct(#"Expanded PBI_WorkOrderHeader", {"SO-Line WO"})
 				in
-				    #"Renamed Columns2"
+				    #"Removed Duplicates1"
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "ce89721fecb54c2bd025",
   "position": {
     "x": 49.090909090909086,
@@ -182,7 +182,7 @@
                     "Entity": "PBI_EstimateHeader"
                   }
                 },
-                "Property": "Status"
+                "Property": "Drawing Name"
               }
             },
             "direction": "Ascending"
@@ -253,13 +253,6 @@
                   "Value": "'Calibri'"
                 }
               }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
@@ -291,7 +284,15 @@
       ],
       "columnWidth": [
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "222.81280744981353D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_EstimateHeader.Drawing Name"
           }
@@ -311,7 +312,15 @@
           }
         },
         {
-          "properties": {},
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "154.12025664633126D"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "PBI_EstimateHeader.Customer Name"
           }
@@ -375,5 +384,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

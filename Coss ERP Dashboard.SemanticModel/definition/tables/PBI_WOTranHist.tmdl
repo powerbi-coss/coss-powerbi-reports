@@ -40,18 +40,19 @@ table PBI_WOTranHist
 			)
 		lineageTag: bb27cbfc-7db9-4471-886f-92db93e08527
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Total Cost' =
 			
 			VAR CurrentWeek =
 			    MAX(PBI_WOTranHist[Week Start])
 			
-			VAR CurrentWeekCost = [Total Cost Current Week]
+			VAR CurrentWeekCost =
+			    CALCULATE(
+			        SUM(PBI_WOTranHist[TotalCost])
+			    )
 			
 			VAR RunningCost =
 			    CALCULATE(
-			        [Total Cost Current Week],
+			        SUM(PBI_WOTranHist[TotalCost]),
 			        FILTER(
 			            ALL(PBI_WOTranHist[Week Start]),
 			            PBI_WOTranHist[Week Start] <= CurrentWeek
@@ -64,8 +65,9 @@ table PBI_WOTranHist
 			    BLANK(),
 			    RunningCost
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: c2f5dc83-fafc-4dbe-9cf6-0b8236f3dd0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Hrs Change' =
 			
@@ -101,8 +103,9 @@ table PBI_WOTranHist
 			    REMOVEFILTERS(PBI_WOTranHist[LineItemType]),
 			    PBI_WOTranHist[LineItemType] = "Service"
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		lineageTag: 2eb2a6be-e829-450e-827a-0e6fb681a579
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Material Cost' =
 			
@@ -127,10 +130,11 @@ table PBI_WOTranHist
 			    BLANK(),
 			    RunningMaterial
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 405b8d58-cbee-4db8-bcb2-e7509357ab5a
 
-	measure 'Service Cost2' =
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Service Cost (project)' =
 			
 			VAR CurrentWeek =
 			    MAX(PBI_WOTranHist[Week Start])
@@ -180,13 +184,14 @@ table PBI_WOTranHist
 			    BLANK(),
 			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 043a27e5-5fb1-4149-990a-2319cb4088dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Material Cost Base' =
 			
-			CALCULATE (
-			    SUM ( PBI_WOTranHist[TotalCost] ),
+			CALCULATE(
+			    SUM(PBI_WOTranHist[TotalCost]),
 			    PBI_WOTranHist[LineItemType] = "Inventory"
 			)
 		lineageTag: e7b865d8-880c-495a-ad03-6feff032eb86
@@ -216,13 +221,14 @@ table PBI_WOTranHist
 			    BLANK(),
 			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 72a1be5b-596a-4a4b-9bbc-4679efe22bfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Labor/Overhead Cost Base' =
 			
 			SUM(PBI_WOTranHist[Labor])
-			    +sum(PBI_WOTranHist[Overhead])
+			    + SUM(PBI_WOTranHist[Overhead])
 		lineageTag: 2ac0f9aa-56f1-462a-8f46-548dfc70019e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -241,10 +247,10 @@ table PBI_WOTranHist
 			            ALL(PBI_WOTranHist[Week Start]),
 			            PBI_WOTranHist[Week Start] <= CurrentWeek
 			        )
-			    )
-			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			  ))
 		lineageTag: 0a073fe0-3a00-495a-8434-66dc56f52bdd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Labor/Overhead Change' =
 			
@@ -268,8 +274,9 @@ table PBI_WOTranHist
 			    BLANK(),
 			    CurrentRunning - COALESCE(PreviousRunning, CurrentRunning)
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: b74d20f5-b43a-482b-a0bc-5bb6e04fe085
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'BCItem 2' =
 			
@@ -296,8 +303,9 @@ table PBI_WOTranHist
 			    )
 			RETURN
 			IF(ISBLANK(RunningCost), BLANK(), RunningCost)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 5dd287ab-f6da-4c80-b951-459ad240a802
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Item/Operation/Service 2' =
 			
@@ -330,8 +338,9 @@ table PBI_WOTranHist
 			    BLANK(),
 			    CurrentRunning - COALESCE(PreviousRunning, 0)
 			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 1d2a2889-b21e-4d8c-bb26-438427510c33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Trans Payables Number 2' =
 			
@@ -340,240 +349,6 @@ table PBI_WOTranHist
 			    ALL(PBI_WOTranHist[Week Start])
 			)
 		lineageTag: 4ada40a7-9c74-4173-af25-36886d3801a1
-
-	measure 'Inventory Cost' =
-			
-			CALCULATE(
-			    SUM(PBI_WOStatusRpt[ActualTotalCost]),
-			    PBI_WOStatusRpt[LineItemType] = "Inventory",
-			    TREATAS(
-			        VALUES(PBI_WOTranHist[WorkOrder]),
-			        PBI_WOStatusRpt[WO]
-			    ),
-			    TREATAS(
-			        VALUES(PBI_WOTranHist[LineNumber]),
-			        PBI_WOStatusRpt[LineNumber]
-			    )
-			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 04bd715d-1a17-4848-8dbd-1eb62c202bde
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
-
-	measure 'Qty Completed Adj' =
-			
-			SUM ( PBI_WOTranHist[Qty Completed/Transacted] )
-		lineageTag: 442140ff-f482-467f-b830-57d662cbaa25
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Revenue Base' =
-			
-			CALCULATE(
-			    SUM('BC_SalesInvoiceLine-for-WO'[Amount]),
-			    REMOVEFILTERS('BC_SalesInvoiceLine-for-WO'[PostingDate])
-			)
-		lineageTag: b000305d-7549-4b1b-8bac-b8bc4360e554
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Service Change 2' =
-			
-			VAR CurrentWeek =
-			    MAX(PBI_WOTranHist[Week Start])
-			
-			VAR CurrentRunning =
-			    [Service Cost]
-			
-			VAR PreviousRunning =
-			    CALCULATE(
-			        [Service Cost Base],
-			        FILTER(
-			            ALL(PBI_WOTranHist[Week Start]),
-			            PBI_WOTranHist[Week Start] <= CurrentWeek - 7
-			        )
-			    )
-			
-			RETURN
-			IF(
-			    ISBLANK(CurrentRunning),
-			    BLANK(),
-			    CurrentRunning - COALESCE(PreviousRunning, 0)
-			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 5874e639-e312-4c12-b1ba-7d92b10c1630
-
-	measure 'Total Cost Current Week' = SUM ( PBI_WOTranHist[TotalCost] )
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 792c9df3-7ed3-4eeb-b162-5917ba59061b
-
-	measure 'Trans Date 2' =
-			
-			VAR CurrentWO =
-			    SELECTEDVALUE('PBI_WOTranHist - Dim'[WorkOrder])
-			VAR CurrentLine =
-			    SELECTEDVALUE('PBI_WOTranHist - Dim'[LineNumber])
-			RETURN
-			CALCULATE(
-			    MAX(PBI_WOTranHist[TransDate]),
-			    REMOVEFILTERS('PBI_WOTranHist - Dim'),
-			    REMOVEFILTERS(PBI_WOTranHist[Week Start]),
-			    TREATAS(
-			        { CurrentWO },
-			        PBI_WOTranHist[WorkOrder]
-			    ),
-			    TREATAS(
-			        { CurrentLine },
-			        PBI_WOTranHist[LineNumber]
-			    )
-			)
-		formatString: Short Date
-		lineageTag: f069b36a-18cd-44e3-b30c-676f8ecc751e
-
-	measure 'Cost By Trans Date' =
-			
-			VAR CurrentWeek =
-			    CALCULATE(
-			        MAX(PBI_WOTranHist[Week Start]),
-			        ALL('PBI_WOTranHist - Dim')
-			    )
-			RETURN
-			SUMX(
-			    FILTER(
-			        VALUES(WOLineDate[TransDay]),
-			        WOLineDate[TransDay] >= INT(CurrentWeek) - 7
-			            && WOLineDate[TransDay] < INT(CurrentWeek) + 7
-			    ),
-			    VAR d = WOLineDate[TransDay]
-			    RETURN
-			        CALCULATE(
-			            SUM(PBI_WOTranHist[TotalCost]),
-			            REMOVEFILTERS(PBI_WOTranHist[Week Start]),
-			            FILTER(ALL(PBI_WOTranHist[TransDate]), INT(PBI_WOTranHist[TransDate]) = d)
-			        )
-			)
-		lineageTag: 465da172-b2ec-4a30-bc38-153cc526c80d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Cumulative Cost' =
-			
-			VAR CurrentWeek =
-			    CALCULATE(
-			        MAX(PBI_WOTranHist[Week Start]),
-			        ALL(WorkOrderLineDim)
-			    )
-			VAR RunningCost =
-			    CALCULATE(
-			        SUM(PBI_WOTranHist[TotalCost]),
-			        FILTER(
-			            ALL(PBI_WOTranHist[Week Start]),
-			            PBI_WOTranHist[Week Start] <= CurrentWeek
-			        )
-			    )
-			RETURN
-			IF(ISBLANK(RunningCost), BLANK(), RunningCost)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 36dbaf13-bcfc-40e0-8331-0873df51db68
-
-	measure 'Cumulative Cost 3' =
-			
-			VAR CurrentWeek =
-			    CALCULATE(
-			        MAX(PBI_WOTranHist[Week Start]),
-			        ALL('PBI_WOTranHist - Dim')
-			    )
-			RETURN
-			SUMX(
-			    VALUES('PBI_WOTranHist - Dim'[Key]),
-			    VAR RunningCost =
-			        CALCULATE(
-			            SUM(PBI_WOTranHist[TotalCost]),
-			            FILTER(
-			                ALL(PBI_WOTranHist[Week Start]),
-			                PBI_WOTranHist[Week Start] <= CurrentWeek
-			            )
-			        )
-			    VAR SerialCount =
-			        CALCULATE(
-			            DISTINCTCOUNTNOBLANK(PBI_WOTranHist[Serial]),
-			            REMOVEFILTERS(PBI_WOTranHist[Week Start])
-			        )
-			    RETURN
-			        DIVIDE(RunningCost, MAX(SerialCount, 1))
-			)
-		lineageTag: f93e0994-0a0d-40e9-af87-89b58953cc11
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Inventory change 3' =
-			
-			CALCULATE(
-			    [Material Change 2],
-			    KEEPFILTERS(
-			        PBI_WOTranHist[Trans Payables Number] = BLANK()
-			            || PBI_WOTranHist[Trans Payables Number] = "null"
-			    )
-			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: 1c6e13c0-3d6d-4b0f-b100-d01832ffaf10
-
-	measure 'Material Change 3' =
-			
-			CALCULATE(
-			    [Material Change 2],
-			    KEEPFILTERS(
-			        PBI_WOTranHist[Trans Payables Number] <> BLANK()
-			    )
-			)
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		lineageTag: a5b9d1ef-c074-4d4f-a443-12963a1aac65
-
-	measure 'Total Cost 2' =
-			
-			VAR CurrentWeek =
-			    MAX(PBI_WOTranHist[Week Start])
-			
-			VAR CurrentWeekCost =
-			    CALCULATE(
-			        SUM(PBI_WOTranHist[TotalCost])
-			    )
-			
-			VAR Lines =
-			    CALCULATETABLE(
-			        VALUES(PBI_WOTranHist[Key]),
-			        REMOVEFILTERS(PBI_WOTranHist[Week Start])
-			    )
-			
-			VAR RunningCost =
-			    SUMX(
-			        Lines,
-			        VAR LineCost =
-			            CALCULATE(
-			                SUM(PBI_WOTranHist[TotalCost]),
-			                FILTER(
-			                    ALL(PBI_WOTranHist[Week Start]),
-			                    PBI_WOTranHist[Week Start] <= CurrentWeek
-			                )
-			            )
-			        VAR SerialCount =
-			            CALCULATE(
-			                DISTINCTCOUNTNOBLANK(PBI_WOTranHist[Serial]),
-			                REMOVEFILTERS(PBI_WOTranHist[Week Start])
-			            )
-			        RETURN
-			            DIVIDE(LineCost, MAX(SerialCount, 1))
-			    )
-			
-			RETURN
-			IF(
-			    ISBLANK(CurrentWeekCost),
-			    BLANK(),
-			    RunningCost
-			)
-		lineageTag: 529bf1f5-8639-4e61-913a-1e83b025f8d5
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column WorkOrder
 		dataType: string

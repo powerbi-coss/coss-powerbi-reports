@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "5578d0c1319e06b501d0",
   "position": {
     "x": 53.206650831353919,
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "BC_OnHandByLocation"
+                      "Entity": "BC_Item_LOT_BIN"
                     }
                   },
                   "Property": "locationCode"
                 }
               },
-              "queryRef": "BC_OnHandByLocation.locationCode",
-              "nativeQueryRef": "locationCode"
+              "queryRef": "BC_Item_LOT_BIN.locationCode",
+              "nativeQueryRef": "Loc Code",
+              "displayName": "Loc Code"
             },
             {
               "field": {
@@ -46,7 +47,7 @@
                 }
               },
               "queryRef": "Sum(BC_OnHandByLocation.quantityBase)",
-              "nativeQueryRef": "Qty On Hand",
+              "nativeQueryRef": "Qty On Hand1",
               "displayName": "Qty On Hand"
             }
           ]
@@ -135,6 +136,22 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.52959569635973D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "BC_Item_LOT_BIN.locationCode"
           }
         }
       ]
